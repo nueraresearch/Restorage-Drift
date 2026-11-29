@@ -8,7 +8,7 @@ rather than against a page that may have been cached.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **24 files,
-1,890,260 bytes**:
+1,892,534 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
@@ -16,7 +16,7 @@ without anything untracked or ignored. This release's tree is **24 files,
 | `.gitignore` | 455 | `8518d42240c1c067b0e27fc1f71f24d4055119e82a66714c555ef07482b7e2c7` |
 | `.zenodo.json` | 2,578 | `39037cd1ff8f4a2f646716a41a2da2a01354849e241cbe70d31dbf5d818f909d` |
 | `BUILDING.md` | 3,458 | `526fc6c8ed881bc03158d78264ccba4a20e896a5bb87098f5b0cec62706d42d2` |
-| `CHANGELOG.md` | 51,960 | `1a6579261cff268f7fc40fec46009ac0c9acda0d7b4e900d257f216692628f8e` |
+| `CHANGELOG.md` | 52,165 | `3197581aa6b4a144e4fa9bdaa27036860f1a89140ca970e4b46e89153e3ccd80` |
 | `DEPOSIT.md` | 13,851 | — |
 | `Iterative-Summarization Protocol.docx` | 34,931 | `e4c8b37b4bb0d6422a1aaa9ee6256262ce38bfc717ad50bcf695f657bf84feab` |
 | `Iterative-Summarization Protocol.md` | 50,667 | `32aa08fb64e246a8bb178334122c8239ce4636f6dd13cf2d0385dceecdac2267` |
@@ -34,9 +34,9 @@ without anything untracked or ignored. This release's tree is **24 files,
 | `figures/fig2-drift.png` | 190,526 | `0e081be4b901d6768395b52d2b21e83604f21c6401f2a3967f766bedc0b562c1` |
 | `figures/make_figures.py` | 12,184 | `0385928b54f87c100805dabfa0c5ebfd73dd4771ba28d5a66c488821c4b2d211` |
 | `make_docx.py` | 7,829 | `da46066aabd2f9396aa38ad6c9eee4ac9bb26a9867f6c357d64fcbcd44f3f98e` |
-| `tests/mutation_check.py` | 15,005 | `1996b2d593715c87441f88db476b5aa4ad7a6932ce4ab509073df1786988e511` |
+| `tests/mutation_check.py` | 17,074 | `31721a48a1abf4303a282e7e1a6cb6749e9fc6d2cb346092003baee16d788b12` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **1,890,260** | |
+| **Total** | **1,892,534** | |
 
 Reproduce the count and the total:
 

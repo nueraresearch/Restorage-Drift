@@ -266,6 +266,51 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
     return out
 
 
+def passes(missed: int, skipped: int, rc: int) -> bool:
+    """The verdict: every fault caught, none skipped, and the tree green after restore."""
+    return missed == 0 and skipped == 0 and rc == 0
+
+
+def run_fault(path: Path, old: str, new: str, expect: str,
+              flags: tuple[str, ...], reachable: bool) -> tuple[str, str]:
+    """Apply one fault, run the checker, restore the file, and say what happened."""
+    if "--archive" in flags and not reachable:
+        return "skipped", "no network"
+    if not path.exists():
+        return "skipped", "file absent"
+    backup = path.read_bytes()
+    if not apply(path, old, new):
+        return "skipped", f"{old!r} not found"
+    try:
+        rc, out = run_checker(*flags)
+    finally:
+        path.write_bytes(backup)
+    return ("caught", "") if rc != 0 and expect in out else ("missed", "")
+
+
+def self_test() -> list[str]:
+    """Prove the skip rule on every run rather than once by hand.
+
+    A fault that cannot be applied proves nothing, so it has to be reported as skipped and
+    a skipped fault has to fail the run. Both halves are exercised: the skip path itself,
+    through run_fault() on a real file with text it cannot contain, and the verdict on
+    counts, including the two ways a run can be red for a reason other than a skip.
+    """
+    out: list[str] = []
+    kind, detail = run_fault(PAPER, "\x00 text no document contains", "x", "unused", (), True)
+    if kind != "skipped":
+        out.append(f"an unfindable fault came back {kind!r} instead of skipped")
+    elif "not found" not in detail:
+        out.append(f"an unfindable fault was skipped for the wrong reason: {detail}")
+    if passes(0, 1, 0):
+        out.append("a run with a skipped fault still passes")
+    for missed, skipped, rc, want in ((0, 0, 0, True), (1, 0, 0, False), (0, 1, 0, False),
+                                      (0, 0, 1, False)):
+        if passes(missed, skipped, rc) is not want:
+            out.append(f"passes({missed}, {skipped}, {rc}) is not {want}")
+    return out
+
+
 def main() -> int:
     only = None
     if "-k" in sys.argv:
@@ -292,32 +337,29 @@ def main() -> int:
             print("archive: the record could not be reached - network-dependent mutations "
                   "cannot run, so this harness fails rather than passes")
 
+    problems = self_test()
+    if problems:
+        print("self-test failed - the harness cannot trust its own verdict:")
+        for problem in problems:
+            print(f"  - {problem}")
+        return 2
+    print("  self-test: an unfindable fault is skipped, and a skipped fault fails the run")
+
     caught = missed = skipped = 0
     for title, path, old, new, expect, flags in selected:
-        if "--archive" in flags and not reachable:
-            print(f"  {title}: skipped (no network)")
-            skipped += 1
-            continue
-        if not path.exists():
-            print(f"  {title}: skipped (file absent)")
-            skipped += 1
-            continue
-        backup = path.read_bytes()
-        if not apply(path, old, new):
-            print(f"  {title}: SKIPPED - {old!r} not found")
-            skipped += 1
-            continue
-        try:
-            rc, out = run_checker(*flags)
-        finally:
-            path.write_bytes(backup)
-        hit = [ln.strip() for ln in out.splitlines() if expect in ln]
-        if rc != 0 and hit:
+        kind, detail = run_fault(path, old, new, expect, flags, reachable)
+        if kind == "caught":
             print(f"  {title}: caught")
             caught += 1
-        else:
+        elif kind == "missed":
             print(f"  {title}: MISSED - the checker accepted it")
             missed += 1
+        else:
+            if detail in ("no network", "file absent"):
+                print(f"  {title}: skipped ({detail})")
+            else:
+                print(f"  {title}: SKIPPED - {detail}")
+            skipped += 1
 
     after = digest_tree()
     changed = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
@@ -327,8 +369,9 @@ def main() -> int:
     rc, out = run_checker()
     print(f"restored: {caught} caught, {missed} missed, {skipped} skipped; "
           f"checker exit {rc} after restore")
-    # A fault that could not run proves nothing, so a skipped fault fails the run too.
-    return 0 if missed == 0 and skipped == 0 and rc == 0 else 1
+    # A fault that could not run proves nothing, so a skipped fault fails the run too;
+    # self_test() holds both halves of that rule to account above.
+    return 0 if passes(missed, skipped, rc) else 1
 
 
 if __name__ == "__main__":
