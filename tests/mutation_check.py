@@ -121,6 +121,26 @@ def deposit_self_digest() -> tuple[str, str] | None:
             f"| `DEPOSIT.md` | {m.group(1)} | `{'0' * 64}` |")
 
 
+def deposit_artifact_row() -> tuple[str, str, str] | None:
+    """A built file's row in the artifact table, which the inventory block does not replace.
+
+    Nudging it proves `--inventory --verify` reads the whole pasted document and not only the
+    block it just wrote: the paste cannot overwrite this row, so only a check of the pasted
+    copy against the tag can see it.
+    """
+    text = DEPOSIT.read_text(encoding="utf-8")
+    m = re.search(r"\| File \| Bytes \| SHA-256 \|\n\| :---- \| ----: \| :---- \|\n"
+                  r"\| `Restorage Drift\.pdf` \| ([\d,]+) \|", text)
+    if not m:
+        return None
+    size = m.group(1)
+    bumped = f"{int(size.replace(',', '')) + 1:,}"
+    if len(bumped) != len(size):
+        return None
+    return (m.group(0), m.group(0).replace(f"| {size} |", f"| {bumped} |"),
+            f"Restorage Drift.pdf reads {bumped} bytes")
+
+
 def inventory_emission() -> tuple[str, str] | None:
     """The line that writes the block, and the print() that adds a byte the block lacks.
 
@@ -215,6 +235,10 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
     if emission is not None:
         out.append(("inventory emission drift", CHECKER, emission[0], emission[1],
                     "the block written out is", ("--inventory", ref)))
+    artifact = deposit_artifact_row()
+    if artifact is not None:
+        out.append(("DEPOSIT row past the block", DEPOSIT, artifact[0], artifact[1], artifact[2],
+                    ("--inventory", ref, "--verify")))
     header = inventory_header()
     if header is not None:
         # `--inventory` prints a table sized for the file it will be pasted into, so without

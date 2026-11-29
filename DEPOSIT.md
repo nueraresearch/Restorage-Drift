@@ -67,6 +67,9 @@ check_thresholds.py --inventory v1.1.0` prints the whole block — the sentence 
 every row's size and SHA-256 read from the tag, the total, and `DEPOSIT.md`'s own row already at
 its fixed point for this file. Paste that block, amend the commit, move the tag to it, and run
 the checker: it confirms the 22 members, and the tag it confirms is the one the deposit pushes.
+`--inventory v1.1.0 --verify` asks that question before the commit, by pasting the block into a
+copy of this file in memory and holding the copy to the tag, so a failing paste is seen without
+committing or moving anything.
 
 The row for `DEPOSIT.md` is this file's own size in the tree, so the table and the total
 include the page that reports them. Line endings are fixed by `.gitattributes`, so the

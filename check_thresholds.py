@@ -880,12 +880,16 @@ def check_registration_draft() -> list[str]:
 DEPOSIT_DOC = ROOT / "DEPOSIT.md"
 
 
-def check_deposit_inventory() -> list[str]:
-    """The inventory table, its total row and the sentence above it must match the tag."""
-    if not DEPOSIT_DOC.exists():
+def check_deposit_inventory(document: str | None = None) -> list[str]:
+    """The inventory table, its total row and the sentence above it must match the tag.
+
+    `document` reads the table from that text instead of the file, which is how
+    `--inventory --verify` holds the pasted copy to the tag without writing it anywhere.
+    """
+    if document is None and not DEPOSIT_DOC.exists():
         print("    (no DEPOSIT.md - inventory not checked)")
         return []
-    text = DEPOSIT_DOC.read_text(encoding="utf-8")
+    text = document if document is not None else DEPOSIT_DOC.read_text(encoding="utf-8")
     m = re.search(r"git ls-tree -r --long (\S+)", text)
     ref = m.group(1) if m else "v1.0.0"
     if subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=ROOT,
@@ -1261,7 +1265,7 @@ INVENTORY_BLOCK = re.compile(
     r"\| File \| Bytes \| SHA-256 \|\n\| :---- \| ----: \| :---- \|\n(?:\|.*\n)+")
 
 
-def print_inventory(ref: str) -> int:
+def print_inventory(ref: str, verify: bool = False) -> int:
     """Print the inventory block for a tag, ready to paste into DEPOSIT.md.
 
     The block is the sentence that states the count and the total, then the table. Generating
@@ -1336,7 +1340,8 @@ def print_inventory(ref: str) -> int:
               f"measured is {len(measured.encode()):,}; pasting it would be "
               f"{len(emitted.encode()) - len(measured.encode()):+d} bytes off")
         return 1
-    pasted = len((text[:found.start()] + emitted + text[found.end():]).encode())
+    pasted_text = text[:found.start()] + emitted + text[found.end():]
+    pasted = len(pasted_text.encode())
     if pasted != size:
         print(f"inventory: the block written out would make the file {pasted:,} bytes, but its "
               f"own row states {size:,}")
@@ -1347,6 +1352,17 @@ def print_inventory(ref: str) -> int:
     else:
         print(f"# DEPOSIT.md's row is {size:,} bytes at its fixed point; {ref} holds "
               f"{tag_sizes[CARRYING_FILE]:,}, so paste, amend, and move the tag")
+    if verify:
+        # The rehearsal asked this with a branch, two commits and a moved tag. The question is
+        # only whether the pasted file satisfies the inventory check, and a string can answer it.
+        problems = check_deposit_inventory(pasted_text)
+        if problems:
+            print(f"inventory --verify: pasting the block into this tree would not describe {ref}:")
+            for problem in problems:
+                print(f"  - {problem}")
+            return 1
+        print(f"# --verify: rows, total row and sentence of the pasted copy agree with "
+              f"git ls-tree -r --long {ref}")
     return 0
 
 
@@ -1358,7 +1374,10 @@ def main() -> int:
         if i + 1 == len(argv) or argv[i + 1].startswith("--"):
             print("inventory: --inventory needs a tag, e.g. --inventory v1.1.0")
             return 2
-        return print_inventory(argv[i + 1])
+        return print_inventory(argv[i + 1], "--verify" in flags)
+    if "--verify" in flags:
+        print("inventory: --verify is only meaningful with --inventory REF")
+        return 2
     if "--counts" in flags:
         for label, src, pdf in (("paper", PAPER_MD, PAPER_PDF), ("S1", PROTOCOL, S1_PDF)):
             pages = page_count(pdf)
