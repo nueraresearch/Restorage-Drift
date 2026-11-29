@@ -107,6 +107,20 @@ def deposit_digest_row() -> tuple[str, str] | None:
     return f"`{digest}`", f"`{flipped}`"
 
 
+def deposit_self_digest() -> tuple[str, str] | None:
+    """The carrying file's row with a digest put back where the placeholder belongs.
+
+    The row keeps its byte count, so the size comparison still holds and only the rule can
+    catch it; a fault that broke the size too would prove nothing about the placeholder.
+    """
+    m = re.search(r"^\| `DEPOSIT\.md` \| ([\d,]+) \| (—|-) \|$",
+                  DEPOSIT.read_text(encoding="utf-8"), re.M)
+    if not m:
+        return None
+    return (f"| `DEPOSIT.md` | {m.group(1)} | {m.group(2)} |",
+            f"| `DEPOSIT.md` | {m.group(1)} | `{'0' * 64}` |")
+
+
 def deposit_ref() -> str:
     """The tag DEPOSIT.md's inventory describes, read from its own reproduce line.
 
@@ -162,6 +176,11 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
     if archive is not None:
         out.append(("DEPOSIT archive MD5", DEPOSIT, archive[0], archive[1],
                     "the served file hashes to", ("--archive",)))
+    self_row = deposit_self_digest()
+    if self_row is not None:
+        out.append(("DEPOSIT self-digest", DEPOSIT, self_row[0], self_row[1],
+                    "carries the table", ()))
+
     ref = deposit_ref()
     if f"git ls-tree -r --long {ref}" in DEPOSIT.read_text(encoding="utf-8"):
         # The guard that matters most is the one that fires when the comparison cannot happen:

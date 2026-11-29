@@ -683,7 +683,8 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
 - `DEPOSIT.md`'s own inventory row now records its byte count and no digest, because a file
   cannot contain its own SHA-256. `check_archive` verifies that row's size and requires the
   placeholder, so a self-digest cannot be slipped back in, and the count is iterated to a fixed
-  point against the tag rather than guessed. The table's other rows are still generated from the
+  point against the tag rather than guessed. The harness proves it: a seeded fault puts a digest
+  back into that row and expects the refusal. The table's other rows are still generated from the
   tag, and `DEPOSIT.md` states the procedure for the next deposit.
 - The deposit is verified whole rather than by its four binaries. `DEPOSIT.md`'s inventory now
   carries each of the 22 files' SHA-256 as served, `check_thresholds.py` compares all 22 against
