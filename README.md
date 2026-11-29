@@ -138,7 +138,7 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 
 | File | What it is |
 |---|---|
-| `Restorage Drift.md` | The theory paper, source text, 7,500 words |
+| `Restorage Drift.md` | The theory paper, source text, 7,499 words |
 | `Restorage Drift.pdf` `.docx` | The paper as built at `v1.1.0`: 17 pp |
 | `Iterative-Summarization Protocol.md` | Supplementary Material S1, the proposed validation protocol, source text |
 | `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.1.0`: 14 pp |
@@ -183,7 +183,7 @@ re-downloads the served archive, checks its MD5 against the record's, and compar
 with the same rows; the record it reads is the frozen `v1.0.0` one, so in this tree it reports
 every member as differing until `v1.1.0` is deposited.
 
-Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 7,500 words, at the 7,500-word journal limit.
+Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 7,499 words, at the 7,500-word journal limit.
 
 A single file by hand:
 

@@ -158,9 +158,9 @@ Restorage drift builds upon several established traditions in cognitive science,
 
 ## **5\. A Unified Formal Model**
 
-This section exhibits one explicit instantiation of the framework. It is deliberately minimal, and it is offered as a representative member of the class of compression–reconstruction systems restorage drift addresses, not as a claim that any biological, cultural, or artificial system compresses by these rules. The general framework asserts only that some $C$ and some $R$ operate under the Resource Constraint Principle; which functions they are in any given system is an empirical question.
+This section exhibits one explicit instantiation of the framework. It is deliberately minimal, offered as a representative member of the class of compression–reconstruction systems restorage drift addresses, not as a claim that any biological, cultural, or artificial system compresses by these rules. The general framework asserts only that some $C$ and some $R$ operate under the Resource Constraint Principle; which functions they are in any given system is an empirical question.
 
-The instantiation separates three things the framework would otherwise risk conflating: which candidates a system can still represent, how much evidence survives for each of them, and how much reconstructed probability each receives. In practice two of these may move together, but they are separate mechanisms with separate observable consequences, and only the last of them is reconstruction.
+The instantiation separates three things the framework would otherwise risk conflating: which candidates a system can still represent, how much evidence survives for each of them, and how much reconstructed probability each receives. In practice two of these may move together, but they are separate mechanisms, and only the last is reconstruction.
 
 ### **5.1 State Variables**
 
@@ -182,13 +182,13 @@ Let $D_n \subseteq K_n$ be the candidates removed during cycle $n$, and define
 
 $$K_{n+1} = K_n \setminus D_n.$$
 
-Removal is irreversible: a candidate removed from $K_n$ is not reintroduced at a later cycle. A removal list supplied from outside makes the trajectory an input, so the instantiation fixes its own rule. A system that re-stores a normalized state within a fixed capacity discards the candidates that carry least of its reconstruction. With a resolution floor $\theta \in (0,1)$,
+Removal is irreversible — nothing removed from $K_n$ returns — and the rule reads $S_n$ at the start of the cycle, so $D_0$ acts on $S_0$, the record, before any reconstruction. A removal list supplied from outside makes the trajectory an input, so the instantiation fixes its rule. A system that re-stores a normalized state within a fixed capacity discards the candidates carrying least of its reconstruction. With a resolution floor $\theta \in (0,1)$,
 
 $$D_n = \left\{\, x \in A_n : S_n(x) < \theta \max_{y \in A_n} S_n(y) \,\right\},$$
 
-so a candidate is dropped for falling a fixed factor behind the leading one rather than for falling below a fixed number: the rule is scale-free, it acts on the state, and it is confined to $A_n$ so that removal stays distinct from the evidence pathway of Section 5.3. A candidate that loses its evidence becomes unavailable without leaving $K_n$.
+so a candidate is dropped for falling a fixed factor behind the leading one rather than below a fixed number: it is scale-free and confined to $A_n$, so removal stays distinct from the evidence pathway of Section 5.3. A candidate that loses its evidence becomes unavailable without leaving $K_n$.
 
-The leading candidate is never removed, so this rule cannot by itself empty the active set. Because the threshold is relative, a candidate can be retained for many cycles and then dropped, which fixed-$k$ truncation cannot produce (Section 5.8). The mechanism is not thereby derived: another system may compress by another rule, and $D_n$ must still be specified in any application. Proposition 4 states the consequences.
+The leading candidate is never removed, so this rule cannot by itself empty the active set. Because the threshold is relative, a candidate can be retained for many cycles and then dropped, which fixed-$k$ truncation cannot (5.8). The mechanism is not thereby derived: another system may compress by another rule. Proposition 4 states the consequences.
 
 ### **5.3 Evidence Degradation**
 
@@ -238,13 +238,13 @@ with limiting mass zero for $x \notin A_\infty$.
 
 *Proof.* Once the active set is fixed the update is $S_{n+1}(x) \propto S_n(x)^{\alpha} P(x)^{\beta}$ on that set, and iterating gives the finite-cycle expression. Since $0 < \alpha < 1$, the exponent $\alpha^{\,n-N} \to 0$ while the geometric sum converges to $1/(1-\alpha)$; normalizing the limiting weights gives the stated distribution. $\square$
 
-The proposition is conditional on eventual stabilization and positivity. It does not establish that any empirical system has those properties.
+It is conditional on eventual stabilization and positivity, and establishes neither for any empirical system.
 
-Proposition 3 is where the attractor construct earns its place. Once the active set stops changing, the recursion has a single attracting distribution on that set, and its location is fixed by the prior and the exponent $\beta/(1-\alpha)$ rather than by where the chain began. That the starting state disappears from the limit is a property of any contraction toward a fixed point, and it is not a result of this paper: Griffiths and Kalish (2007) establish the corresponding result for iterated Bayesian learning, in which transmission converges to a distribution determined entirely by the prior, regardless of the initial distribution and regardless of how much data each learner receives. The recursion above is a tempered member of that family, with $\beta/(1-\alpha)$ acting as a temperature on the prior and $\alpha$ fixing how many cycles of evidence the system effectively retains, $1/(1-\alpha)$. What this paper adds is not the convergence but the support over which it is taken: the limit runs over whatever survived. Where removal follows the relative floor of Section 5.2, Proposition 4 fixes that support as a prior-mass cutoff, so systems reach different attractors when their floors differ or when an external deletion removes candidates the rule would have kept.
+Proposition 3 is where the attractor construct earns its place. Once the active set stops changing, the recursion has a single attracting distribution on that set, and its location is fixed by the prior and the exponent $\beta/(1-\alpha)$ rather than by where the chain began. That the starting state disappears from the limit is a property of any contraction toward a fixed point, not a result of this paper: Griffiths and Kalish (2007) establish the corresponding result for iterated Bayesian learning, in which transmission converges to a distribution determined entirely by the prior, regardless of the initial distribution. The recursion above is a tempered member of that family, with $\beta/(1-\alpha)$ acting as a temperature on the prior and $\alpha$ fixing how many cycles of evidence the system retains, $1/(1-\alpha)$. What this paper adds is not the convergence but the support over which it is taken: the limit runs over whatever survived. Where removal follows the relative floor of Section 5.2, Proposition 4 fixes that support as a prior-mass cutoff, so systems reach different attractors when their floors differ or when an external deletion removes candidates the rule would have kept.
 
-Two consequences follow for measurement. Tempering is monotone in the prior's mass, so it preserves the ordering of candidates: whenever the prior's mode is unique, the attractor's mode is that same candidate, whatever $\beta/(1-\alpha)$ is. The distance between the attractor and the prior is not preserved in the same way. It grows with the exponent—0.07 in total variation at $\beta = 0.3$ and 0.29 at $\beta = 1.5$, for the illustrative parameters of Figure 2—so a study that asks whether the attractor's mode is the prior's mode is testing something the model fixes, while a study that asks how far the attractor sits from the prior is testing something the model leaves free until $\beta$ and $\alpha$ are estimated.
+Two consequences follow for measurement. Tempering is monotone in the prior's mass, so it preserves the ordering of candidates: whenever the prior's mode is unique, the attractor's mode is that same candidate, whatever $\beta/(1-\alpha)$ is. The distance between the attractor and the prior is not preserved in the same way. It grows with the exponent—0.07 in total variation at $\beta = 0.3$ and 0.29 at $\beta = 1.5$, for the illustrative parameters of Figure 2—so a study that asks whether the attractor's mode is the prior's mode tests something the model fixes, while one that asks how far the attractor sits from the prior tests something the model leaves free until $\beta$ and $\alpha$ are estimated.
 
-**Proposition 4 (Endogenous removal is prior-determined).** Let $A_N$ be the active set at cycle $N$, let $m \in A_N$ have maximal prior mass and carry the largest reconstructed mass from $N$ on, and suppose no evidence level crosses $\varepsilon$ after $N$, so that the support changes only through removal. Put $r_n(x) = \log\left(S_n(x)/S_n(m)\right)$ and
+**Proposition 4 (Endogenous removal is prior-determined).** Let $A_N$ be the active set at cycle $N$, let $m \in A_N$ carry the largest reconstructed mass from $N$ on, and suppose no evidence level crosses $\varepsilon$ after $N$, so that the support changes only through removal. Put $r_n(x) = \log\left(S_n(x)/S_n(m)\right)$ and
 
 $$\rho(x) = \frac{\beta}{1-\alpha}\log\left(\frac{P(x)}{P(m)}\right).$$
 
@@ -252,9 +252,11 @@ Then for $n \ge N$,
 
 $$r_n(x) = \rho(x) + \alpha^{\,n-N}\left(r_N(x) - \rho(x)\right),$$
 
-and the rule of Section 5.2 with floor $\theta$ removes $x$ at a finite cycle if and only if $\rho(x) < \log\theta$, that is, if and only if
+and for $x \in A_N$ with $r_N(x) \ge \log\theta$ the rule of Section 5.2 removes $x$ at a finite cycle if and only if $\rho(x) < \log\theta$, that is, if and only if
 
 $$P(x) < \theta^{(1-\alpha)/\beta}P(m).$$
+
+A candidate already below the floor at $N$ is removed there whatever its $\rho$; the cutoff covers only those above the floor at $N$, and one the record ranks far below its leader leaves at cycle 0 despite its prior mass.
 
 Where that holds, the removal cycle is the least $k \ge 0$ with $\alpha^{k}\left(r_N(x)-\rho(x)\right) < \log\theta - \rho(x)$, namely $0$ when $r_N(x) < \log\theta$ and otherwise
 
@@ -264,7 +266,7 @@ where it fails, no cycle removes $x$. The floor and increment follow the strict 
 
 *Proof.* On a fixed support the update gives $r_{n+1}(x) = \alpha\, r_n(x) + \beta\log(P(x)/P(m))$, a contraction with fixed point $\rho(x)$ and error $\alpha^{n-N}(r_N-\rho)$, so $r_n(x)$ approaches $\rho(x)$ monotonically. The event $S_n(x) < \theta S_n(m)$ is $r_n(x) < \log\theta$, and its distance from the boundary is $(\rho(x)-\log\theta) + \alpha^{n-N}(r_N(x)-\rho(x))$, which is negative in the limit exactly when $\rho(x) < \log\theta$ and stays negative once it crosses. Exponentiating that inequality gives the cutoff. $\square$
 
-Proposition 4 divides the terminal from the transient. The terminal support is the cutoff $P(x) \ge \theta^{(1-\alpha)/\beta}P(m)$, so which candidates survive is fixed by the floor, $\alpha$, $\beta$ and the prior, and the cutoff tightens as $\beta$ rises or as $\theta$ rises. The cycles at which they are lost are not fixed that way: $r_N$ enters the removal time, so two systems matched on prior and parameters lose the same candidates at different cycles. With $\theta \le \tfrac{1}{2}$ removal cannot precede majority loss, so $T_d \le T_A$ holds under this rule.
+Proposition 4 divides the terminal from the transient. Among candidates that reach the end above the floor, which survive is fixed by the floor, $\alpha$, $\beta$ and the prior, and the cutoff tightens as $\beta$ or $\theta$ rises. The cycles at which they are lost are not fixed that way: $r_N$ enters the removal time, so two systems matched on prior and parameters lose the same candidates at different cycles. With $\theta \le \tfrac{1}{2}$ removal cannot precede majority loss, so $T_d \le T_A$ holds under this rule.
 
 ### **5.6 Three Distinguishable Drift Outcomes**
 

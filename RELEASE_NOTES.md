@@ -4,7 +4,7 @@ Theory paper and its companion test protocol. No empirical data.
 
 ## Contents
 
-- `Restorage Drift.md` — the theory paper, source text, 7,500 words.
+- `Restorage Drift.md` — the theory paper, source text, 7,499 words.
 - `Restorage Drift.pdf` `.docx` — the paper as built at `v1.1.0`, 17 pp.
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
 - `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.1.0`, 14 pp.
