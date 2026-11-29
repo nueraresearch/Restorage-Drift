@@ -71,6 +71,13 @@ the checker: it confirms the 22 members, and the tag it confirms is the one the 
 copy of this file in memory and holding the copy to the tag, so a failing paste is seen without
 committing or moving anything.
 
+Rehearsing this on a scratch branch ends with `git checkout -f`, which discards uncommitted work
+in the branch it returns to, so a rehearsal starts with `python tests/rehearsal_guard.py`: it
+aborts unless `git status --porcelain` is empty, untracked files included, and prints the branch
+the cleanup will return to. The restore itself stays in the rehearsal; the guard only refuses a
+starting point it could destroy. Commit or stash before rehearsing: a rehearsal that begins dirty
+can lose the edit it is rehearsing, and this one did.
+
 The row for `DEPOSIT.md` is this file's own size in the tree, so the table and the total
 include the page that reports them. Line endings are fixed by `.gitattributes`, so the
 bytes an archive holds are the bytes a checkout holds; a working copy converted to CRLF
