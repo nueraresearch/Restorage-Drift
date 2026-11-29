@@ -704,6 +704,10 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
   removal rule and holds the formula to it over a parameter grid and at both boundaries,
   `r_N = log theta` and an exact tie at an integer cycle, and the harness puts the ceiling
   back to show the check catches it.
+- That paragraph's cycle-zero clause is pinned as well: the check requires `r_N < log theta`
+  and rejects the old `r_N <= rho`, and the harness reverts it to show the pin holds. The
+  harness now takes its Proposition 4 fixtures from the checker instead of copying them, and
+  a fault it cannot run fails the run rather than passing quietly.
 - The deposit is verified whole rather than by its four binaries. `DEPOSIT.md`'s inventory now
   carries each of the 22 files' SHA-256 as served, `check_thresholds.py` compares all 22 against
   tag `v1.0.0`, and `--archive` re-downloads the served file, checks its MD5 against the

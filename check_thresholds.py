@@ -1249,6 +1249,8 @@ P4_STATED = (r"\max\left(0,\ \left\lfloor "
 P4_CEILING = (r"\left\lceil "
               r"\frac{\log\left((\log\theta - \rho(x))/(r_N(x) - \rho(x))\right)}"
               r"{\log\alpha} \right\rceil ;")
+P4_CLAUSE = r"namely $0$ when $r_N(x) < \log\theta$ and otherwise"
+P4_OLD_CLAUSE = r"namely $0$ when $r_N(x) \le \rho(x)$ and otherwise"
 
 
 def removal_cycle(alpha: Fraction, rho: Fraction, log_theta: Fraction,
@@ -1291,6 +1293,12 @@ def check_prop4_cycle() -> list[str]:
     if P4_CEILING in text:
         out.append("Proposition 4: the paper states the ceiling removal cycle, which "
                    "removes a boundary case one cycle early")
+    if P4_CLAUSE not in text:
+        out.append("Proposition 4: the paper no longer gives r_N < log theta as the "
+                   "condition for cycle zero")
+    if P4_OLD_CLAUSE in text:
+        out.append("Proposition 4: the paper states the old cycle-zero clause, r_N <= rho, "
+                   "which is not the condition the rule uses")
 
     # rho and log theta are fixed and their difference is the whole parameter the cycle
     # depends on; rN is then placed relative to them.

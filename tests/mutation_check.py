@@ -31,12 +31,10 @@ DRAFT = ROOT / "Registration Fields Draft.md"
 MANIFEST = ROOT / "registration-pack" / "pilot" / "items.real.manifest.json"
 CHECKER = ROOT / "check_thresholds.py"
 PAPER = ROOT / "Restorage Drift.md"
-P4_FLOOR = (r"\max\left(0,\ \left\lfloor "
-            r"\frac{\log\left((\log\theta - \rho(x))/(r_N(x) - \rho(x))\right)}"
-            r"{\log\alpha} \right\rfloor + 1\right);")
-P4_CEIL = (r"\left\lceil "
-           r"\frac{\log\left((\log\theta - \rho(x))/(r_N(x) - \rho(x))\right)}"
-           r"{\log\alpha} \right\rceil ;")
+# The Proposition 4 fixtures are the checker's own constants: a copy of a formula here could
+# drift from the string the check reads and the fault would stop testing anything.
+sys.path.insert(0, str(ROOT))
+from check_thresholds import P4_CEILING, P4_CLAUSE, P4_OLD_CLAUSE, P4_STATED
 
 
 def run_checker(*flags: str) -> tuple[int, str]:
@@ -210,11 +208,13 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
         ("tie rule removed", S1, "tie for the largest share", "tie for the largest count",
          "tie rule", ()),
     ]
-    if PAPER.exists() and P4_FLOOR in PAPER.read_text(encoding="utf-8"):
-        # The correction that made Proposition 4 exact at both boundaries: put the ceiling
-        # back and the check has to notice, or the boundary cases are decorative.
-        out.append(("Proposition 4 ceiling restored", PAPER, P4_FLOOR, P4_CEIL,
+    if PAPER.exists() and P4_STATED in PAPER.read_text(encoding="utf-8"):
+        # The two corrections that made Proposition 4 exact: put either back the way it was
+        # and the check has to notice, or its boundary cases and clause are decorative.
+        out.append(("Proposition 4 ceiling restored", PAPER, P4_STATED, P4_CEILING,
                     "states the ceiling removal cycle", ()))
+        out.append(("Proposition 4 cycle-zero clause reverted", PAPER, P4_CLAUSE,
+                    P4_OLD_CLAUSE, "states the old cycle-zero clause", ()))
     row = inventory_row()
     if row is not None:
         out.append(("DEPOSIT inventory row", DEPOSIT, f"| {row[0]} |", f"| {row[1]} |",
@@ -289,7 +289,8 @@ def main() -> int:
         _, probe = run_checker("--archive")
         if "could not be read" in probe:
             reachable = False
-            print("archive: the record could not be reached - network-dependent mutations skip")
+            print("archive: the record could not be reached - network-dependent mutations "
+                  "cannot run, so this harness fails rather than passes")
 
     caught = missed = skipped = 0
     for title, path, old, new, expect, flags in selected:
@@ -326,7 +327,8 @@ def main() -> int:
     rc, out = run_checker()
     print(f"restored: {caught} caught, {missed} missed, {skipped} skipped; "
           f"checker exit {rc} after restore")
-    return 0 if missed == 0 and rc == 0 else 1
+    # A fault that could not run proves nothing, so a skipped fault fails the run too.
+    return 0 if missed == 0 and skipped == 0 and rc == 0 else 1
 
 
 if __name__ == "__main__":

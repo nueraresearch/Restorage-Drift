@@ -8,7 +8,7 @@ rather than against a page that may have been cached.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **24 files,
-1,889,152 bytes**:
+1,890,260 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
@@ -16,27 +16,27 @@ without anything untracked or ignored. This release's tree is **24 files,
 | `.gitignore` | 455 | `8518d42240c1c067b0e27fc1f71f24d4055119e82a66714c555ef07482b7e2c7` |
 | `.zenodo.json` | 2,578 | `39037cd1ff8f4a2f646716a41a2da2a01354849e241cbe70d31dbf5d818f909d` |
 | `BUILDING.md` | 3,458 | `526fc6c8ed881bc03158d78264ccba4a20e896a5bb87098f5b0cec62706d42d2` |
-| `CHANGELOG.md` | 51,617 | `addc5431a2f0eae2905fa5dc6713cdeeacd03cb7a04e6eeb29d3bcb5dd63e2af` |
+| `CHANGELOG.md` | 51,960 | `1a6579261cff268f7fc40fec46009ac0c9acda0d7b4e900d257f216692628f8e` |
 | `DEPOSIT.md` | 13,851 | — |
 | `Iterative-Summarization Protocol.docx` | 34,931 | `e4c8b37b4bb0d6422a1aaa9ee6256262ce38bfc717ad50bcf695f657bf84feab` |
 | `Iterative-Summarization Protocol.md` | 50,667 | `32aa08fb64e246a8bb178334122c8239ce4636f6dd13cf2d0385dceecdac2267` |
 | `Iterative-Summarization Protocol.pdf` | 260,378 | `3994067ac6c935336ed3ee1c19698236de6b07b7fb85939cf4f8ed9ee573b9ee` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
-| `README.md` | 15,698 | `86761cb10c463a789122fc88c19eb502c72dd13a06ec416b5af8d76bc537f9d1` |
+| `README.md` | 15,680 | `2fc384680c07de982ec4a0097261dfa8e8499ad8d857378f7d365bce4397eddd` |
 | `RELEASE_NOTES.md` | 4,429 | `89a6240009b9a941f11ed895f7dd7aa27dcf88b228a353782235cb21b49c0c74` |
 | `Restorage Drift.docx` | 323,559 | `dd8528a1fec786cbcdfeeed59fa8a922ce27247359826f6c6497e7ffa18e7690` |
 | `Restorage Drift.md` | 53,371 | `1eeafd71eaaacd6fc59fbf6e754ed4bd5dfbea83a81d27dec1a36f2e96ebdf2b` |
 | `Restorage Drift.pdf` | 633,931 | `ebb24b1196dced58d99a79a56197dafb5c8ff30ae6e422a2f9e5fa09998c2bbc` |
 | `build.py` | 11,395 | `b42fb8bea20d6ad8db63fad18b7f39880e5fe7d71a2aff846f51ec4a55013df6` |
-| `check_thresholds.py` | 81,676 | `559a4b49ba5a8e2ab259e249b424655890fb53a4607a13efcd7ff0d3010d6892` |
+| `check_thresholds.py` | 82,162 | `e738917f2d0c1f047ae4fcbaf2ede8cfe4e0e14f07be5718b1c8baf108e67da7` |
 | `fig-header.tex` | 200 | `ae7a1117341dda5f45d2bc8c81b400afc9f0f9716598d2c08d5924fbeb97420f` |
 | `figures/fig1-cycle.png` | 116,678 | `bf577138d0a255c194eee2fbed22071d0e45016688389dc8b66ecceeef247397` |
 | `figures/fig2-drift.png` | 190,526 | `0e081be4b901d6768395b52d2b21e83604f21c6401f2a3967f766bedc0b562c1` |
 | `figures/make_figures.py` | 12,184 | `0385928b54f87c100805dabfa0c5ebfd73dd4771ba28d5a66c488821c4b2d211` |
 | `make_docx.py` | 7,829 | `da46066aabd2f9396aa38ad6c9eee4ac9bb26a9867f6c357d64fcbcd44f3f98e` |
-| `tests/mutation_check.py` | 14,708 | `f9ad2691d9ea88a0d24470c1c2bf92f294b840199b011f2b4a08ae05da36b4d2` |
+| `tests/mutation_check.py` | 15,005 | `1996b2d593715c87441f88db476b5aa4ad7a6932ce4ab509073df1786988e511` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **1,889,152** | |
+| **Total** | **1,890,260** | |
 
 Reproduce the count and the total:
 
