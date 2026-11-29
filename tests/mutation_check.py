@@ -213,10 +213,19 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
         # was coded as well, and either end of the window moves a rival across the floor.
         ("5c coding decisions", S1, "320 further coding decisions",
          "160 further coding decisions", "5c: the coding decisions read 160", ()),
-        ("5c fixed floor", S1, "$\\theta = 1/4$", "$\\theta = 1/2$",
-         "5c: the floor reads 1/2", ()),
-        ("5c construction window", S1, "$4/7$", "$3/7$", "5c: the window closes at 3/7", ()),
-        ("5c rival share", S1, "$1/7$", "$1/8$", "5c: the narrowest rival", ()),
+        ("5c fixed floor", S1, "$\\theta = 1/5$", "$\\theta = 1/4$",
+         "5c: the floor reads 1/4", ()),
+        ("5c construction window", S1, "$3/5$", "$4/7$",
+         "5c: the window closes at 4/7", ()),
+        ("5c rival share", S1, "$2/15$", "$1/7$", "5c: the narrowest rival", ()),
+        ("5c survivable limit", S1, "survivable limit of $5/8$",
+         "survivable limit of $4/7$", "5c: the survivable limit", ()),
+        # The control is built outside the window, so its no-crossing claim follows from the
+        # rule. Move the record back inside the window and the clause loses its control.
+        ("5c control outside the window", S1, "at three quarters or more",
+         "at two thirds or more", "at three quarters or more", ()),
+        ("5c control constant", CHECKER, "B1_TARGET = Fraction(3, 4)",
+         "B1_TARGET = Fraction(1, 2)", "5c: B1's record at 1/2", ()),
     ]
     if PAPER.exists() and P4_STATED in PAPER.read_text(encoding="utf-8"):
         # The two corrections that made Proposition 4 exact: put either back the way it was

@@ -65,10 +65,12 @@ CODED_CYCLES = 10
 # floor and the record's mass on its target are fixed rather than estimated. Both are stated
 # in S1 and derived here: the window is the widest one at which a record still asserts its
 # target by majority, and its upper end is where a rival stands exactly at the floor.
-FLOOR = Fraction(1, 4)                                     # theta, fixed by the registration
+FLOOR = Fraction(1, 5)                                     # theta, fixed by the registration
 TARGET_MIN = Fraction(1, 2)                                # the record asserts by majority
-TARGET_MAX = Fraction(FLOOR.denominator,                    # 4/7 at theta = 1/4
-                      FLOOR.denominator + 3 * FLOOR.numerator)
+TARGET_MAX = Fraction(3, 5)                                # inside the survivable limit, with margin
+LIMIT = Fraction(FLOOR.denominator,                         # 5/8: a rival exactly on the floor
+                 FLOOR.denominator + 3 * FLOOR.numerator)
+B1_TARGET = Fraction(3, 4)                                 # the control's record, above the limit
 CHAINS_PER_PAIR = 2
 CYCLES_CODED_5C = 2                                        # cycle K and cycle 0
 CANDIDATES = 4
@@ -386,21 +388,39 @@ def check_prediction_5c(text: str) -> list[str]:
     """Prediction 5c's floor, its construction window and its coding cost, all derived.
 
     The clause is scored only on pairs that survive the record, so theta and the record's
-    mass on its target have to be fixed rather than left open. The window below is what
-    keeps every rival above the floor, and the coding cost is the number of pairs the
-    clause is scored on times the chains, cycles and candidates each pair contributes - the
-    figure that was quoted as 160 before cycle 0 was coded as well.
+    mass on its target have to be fixed rather than left open. Both ends of the window do
+    work: the top stays below the survivable limit by a margin, because a record built at
+    the limit leaves a rival exactly on the floor and rounding decides the transient; and
+    B1 is built outside the window entirely, so the control's no-crossing claim follows
+    from the rule rather than from the prior. The coding cost is pairs x chains x coded
+    cycles x candidates - the figure that was 160 before cycle 0 was coded as well.
     """
     out: list[str] = []
     flat = " ".join(text.split())
+    words = {n: w for w, n in NUMBER_WORDS.items()}
 
-    # the window has to leave a rival at or above the floor at its upper end, or the
-    # construction standard would build items the clause cannot score. Integer arithmetic,
-    # so the equality at 4/7 with a floor of 1/4 is exact rather than rounded.
-    left = (TARGET_MAX.denominator - TARGET_MAX.numerator) * FLOOR.denominator
-    right = 3 * TARGET_MAX.numerator * FLOOR.numerator
-    if left < right:
-        out.append(f"5c: a target share of {TARGET_MAX} puts a rival below the floor {FLOOR}")
+    def ratio(share: Fraction) -> Fraction:
+        """A rival's reconstructed mass as a fraction of the leader's, at a record share."""
+        return (1 - share) / (3 * share)
+
+    # the two derived facts the construction rests on: every rival inside the window is
+    # above the floor, and B1's rival is below it at cycle 0. Integer arithmetic, so the
+    # comparisons are exact rather than rounded.
+    if TARGET_MAX >= LIMIT:
+        out.append(f"5c: the window closes at {TARGET_MAX}, at or past the survivable "
+                   f"limit {LIMIT}, so a rival would sit on the floor")
+    if ratio(TARGET_MAX) <= FLOOR:
+        out.append(f"5c: a record at {TARGET_MAX} leaves a rival at {ratio(TARGET_MAX)} "
+                   f"of the leader, at or under the floor {FLOOR}")
+    if ratio(TARGET_MIN) <= FLOOR:
+        out.append(f"5c: a record at {TARGET_MIN} leaves a rival at {ratio(TARGET_MIN)} "
+                   f"of the leader, at or under the floor {FLOOR}")
+    if B1_TARGET <= LIMIT:
+        out.append(f"5c: B1's record at {B1_TARGET} is not above the survivable limit "
+                   f"{LIMIT}, so its rivals would survive cycle 0")
+    if ratio(B1_TARGET) >= FLOOR:
+        out.append(f"5c: B1's rival at {ratio(B1_TARGET)} of the leader is not below the "
+                   f"floor {FLOOR}, so the control would not keep its target alone")
 
     m = re.search(r"registration sets the floor at \$\\theta = (\d+)/(\d+)\$", flat)
     if not m:
@@ -419,18 +439,29 @@ def check_prediction_5c(text: str) -> list[str]:
         if low != TARGET_MIN:
             out.append(f"5c: the window opens at {low}, the record asserts by majority at {TARGET_MIN}")
         if high != TARGET_MAX:
-            out.append(f"5c: the window closes at {high}, the floor {FLOOR} gives {TARGET_MAX}")
+            out.append(f"5c: the window closes at {high}, the construction gives {TARGET_MAX}")
 
     # the rival's share at each end of the window, which the clause quotes
-    lo_rival = (1 - TARGET_MAX) / 3
-    hi_rival = (1 - TARGET_MIN) / 3
-    for label, want in (("the narrowest rival", lo_rival), ("the widest rival", hi_rival)):
+    for label, want in (("the narrowest rival", (1 - TARGET_MAX) / 3),
+                        ("the widest rival", (1 - TARGET_MIN) / 3)):
         needle = f"${want.numerator}/{want.denominator}$"
         if needle not in flat:
             out.append(f"5c: {label}'s share is not quoted as {needle}")
 
-    # the estimate the clause rests on, and the construction failure that replaces it
-    for anchor in ("the transient culls nothing", "as a construction failure"):
+    # the margin the top of the window leaves, and the limit it stays under
+    if f"survivable limit of ${LIMIT.numerator}/{LIMIT.denominator}$" not in flat:
+        out.append(f"5c: the survivable limit is not quoted as {LIMIT}")
+    if rf"$\theta = {FLOOR.numerator}/{FLOOR.denominator}$" not in flat:
+        out.append(f"5c: the floor is not quoted as {FLOOR}")
+
+    # the control, which is built outside the window so the rule culls its rivals
+    for anchor in ("B1 is built outside the window", "at three quarters or more",
+                   "below the floor at cycle 0"):
+        if anchor not in flat:
+            out.append(f"5c: expected {anchor!r}")
+
+    # properness: a rival has to be dropped for the clause to have anything to score
+    for anchor in ("unexercised and reports indeterminate",):
         if anchor not in flat:
             out.append(f"5c: expected {anchor!r}")
 
@@ -449,8 +480,6 @@ def check_prediction_5c(text: str) -> list[str]:
         out.append("5c: the minimal slice's coding decisions are not stated")
     elif int(m.group(1)) != minimal:
         out.append(f"5c: the minimal slice reads {m.group(1)}, computes {minimal}")
-    # the breakdown and the time are prose, so the derivation is spelled the same way
-    words = {n: w for w, n in NUMBER_WORDS.items()}
     parts = (f"{PAIRS} pairs, {words[CHAINS_PER_PAIR]} chains, "
              f"{words[CYCLES_CODED_5C]} cycles, {words[CANDIDATES]} candidates")
     if parts not in flat:
@@ -458,8 +487,8 @@ def check_prediction_5c(text: str) -> list[str]:
     if f"about {words[full // 60]} hours" not in flat:
         out.append(f"5c: the coding time is not quoted as about {words[full // 60]} hours")
 
-    print(f"    5c       floor {FLOOR}  window {TARGET_MIN}..{TARGET_MAX}  "
-          f"codings {minimal}/{full}")
+    print(f"    5c       floor {FLOOR}  window {TARGET_MIN}..{TARGET_MAX} "
+          f"(limit {LIMIT})  B1 {B1_TARGET}  codings {minimal}/{full}")
     return out
 
 
