@@ -207,6 +207,16 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
          "item-level rule for the modal answer", ()),
         ("tie rule removed", S1, "tie for the largest share", "tie for the largest count",
          "tie rule", ()),
+        # Prediction 5c's single prediction rests on a floor, a construction window and a
+        # coding cost that is a product. Each is a figure the clause cannot be scored
+        # without, so each is broken here: a stale 160 is what the cost was before cycle 0
+        # was coded as well, and either end of the window moves a rival across the floor.
+        ("5c coding decisions", S1, "320 further coding decisions",
+         "160 further coding decisions", "5c: the coding decisions read 160", ()),
+        ("5c fixed floor", S1, "$\\theta = 1/4$", "$\\theta = 1/2$",
+         "5c: the floor reads 1/2", ()),
+        ("5c construction window", S1, "$4/7$", "$3/7$", "5c: the window closes at 3/7", ()),
+        ("5c rival share", S1, "$1/7$", "$1/8$", "5c: the narrowest rival", ()),
     ]
     if PAPER.exists() and P4_STATED in PAPER.read_text(encoding="utf-8"):
         # The two corrections that made Proposition 4 exact: put either back the way it was

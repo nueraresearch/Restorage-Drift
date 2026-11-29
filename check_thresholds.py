@@ -61,6 +61,18 @@ TOK_PROBE = 100
 MINIMAL_ITEMS = 4
 CODED_CYCLES = 10
 
+# Prediction 5c is scored only on pairs whose record leaves a rival above the floor, so the
+# floor and the record's mass on its target are fixed rather than estimated. Both are stated
+# in S1 and derived here: the window is the widest one at which a record still asserts its
+# target by majority, and its upper end is where a rival stands exactly at the floor.
+FLOOR = Fraction(1, 4)                                     # theta, fixed by the registration
+TARGET_MIN = Fraction(1, 2)                                # the record asserts by majority
+TARGET_MAX = Fraction(FLOOR.denominator,                    # 4/7 at theta = 1/4
+                      FLOOR.denominator + 3 * FLOOR.numerator)
+CHAINS_PER_PAIR = 2
+CYCLES_CODED_5C = 2                                        # cycle K and cycle 0
+CANDIDATES = 4
+
 COST_LABELS = ("Summarization calls", "Probe calls", "Total calls", "Approximate tokens")
 
 # --- quoted counts ----------------------------------------------------------------
@@ -367,6 +379,87 @@ def check_costs(text: str) -> list[str]:
     print(f"    {'probes':8s} {c_min * q:10,.0f} {c_full * q:12,.0f}")
     print(f"    {'tokens':8s} {tokens(c_min) / 1e6:9.1f}M {tokens(c_full) / 1e6:11.1f}M")
     print(f"    probes are {share_calls:.1f}% of calls, {share_tokens:.1f}% of tokens")
+    return out
+
+
+def check_prediction_5c(text: str) -> list[str]:
+    """Prediction 5c's floor, its construction window and its coding cost, all derived.
+
+    The clause is scored only on pairs that survive the record, so theta and the record's
+    mass on its target have to be fixed rather than left open. The window below is what
+    keeps every rival above the floor, and the coding cost is the number of pairs the
+    clause is scored on times the chains, cycles and candidates each pair contributes - the
+    figure that was quoted as 160 before cycle 0 was coded as well.
+    """
+    out: list[str] = []
+    flat = " ".join(text.split())
+
+    # the window has to leave a rival at or above the floor at its upper end, or the
+    # construction standard would build items the clause cannot score. Integer arithmetic,
+    # so the equality at 4/7 with a floor of 1/4 is exact rather than rounded.
+    left = (TARGET_MAX.denominator - TARGET_MAX.numerator) * FLOOR.denominator
+    right = 3 * TARGET_MAX.numerator * FLOOR.numerator
+    if left < right:
+        out.append(f"5c: a target share of {TARGET_MAX} puts a rival below the floor {FLOOR}")
+
+    m = re.search(r"registration sets the floor at \$\\theta = (\d+)/(\d+)\$", flat)
+    if not m:
+        out.append("5c: the fixed floor is not stated")
+    elif Fraction(int(m.group(1)), int(m.group(2))) != FLOOR:
+        out.append(f"5c: the floor reads {m.group(1)}/{m.group(2)}, "
+                   f"the registration's value is {FLOOR}")
+
+    m = re.search(r"asserted target at least \$(\d+)/(\d+)\$ and at most "
+                  r"\$(\d+)/(\d+)\$ of its candidate mass", flat)
+    if not m:
+        out.append("5c: the construction window is not stated")
+    else:
+        low, high = Fraction(int(m.group(1)), int(m.group(2))), \
+                    Fraction(int(m.group(3)), int(m.group(4)))
+        if low != TARGET_MIN:
+            out.append(f"5c: the window opens at {low}, the record asserts by majority at {TARGET_MIN}")
+        if high != TARGET_MAX:
+            out.append(f"5c: the window closes at {high}, the floor {FLOOR} gives {TARGET_MAX}")
+
+    # the rival's share at each end of the window, which the clause quotes
+    lo_rival = (1 - TARGET_MAX) / 3
+    hi_rival = (1 - TARGET_MIN) / 3
+    for label, want in (("the narrowest rival", lo_rival), ("the widest rival", hi_rival)):
+        needle = f"${want.numerator}/{want.denominator}$"
+        if needle not in flat:
+            out.append(f"5c: {label}'s share is not quoted as {needle}")
+
+    # the estimate the clause rests on, and the construction failure that replaces it
+    for anchor in ("the transient culls nothing", "as a construction failure"):
+        if anchor not in flat:
+            out.append(f"5c: expected {anchor!r}")
+
+    # the coding cost: pairs x chains x coded cycles x candidates, both slices
+    full = PAIRS * CHAINS_PER_PAIR * CYCLES_CODED_5C * CANDIDATES
+    minimal = (MINIMAL_ITEMS // 2) * CHAINS_PER_PAIR * CYCLES_CODED_5C * CANDIDATES
+    m = re.search(r"which is ([\d,]+) further coding decisions", flat)
+    if not m:
+        out.append("5c: the coding decisions are not stated")
+    elif int(m.group(1).replace(",", "")) != full:
+        out.append(f"5c: the coding decisions read {m.group(1)}, "
+                   f"computes {full} = {PAIRS} pairs x {CHAINS_PER_PAIR} chains x "
+                   f"{CYCLES_CODED_5C} cycles x {CANDIDATES} candidates")
+    m = re.search(r"and (\d+) on the minimal slice", flat)
+    if not m:
+        out.append("5c: the minimal slice's coding decisions are not stated")
+    elif int(m.group(1)) != minimal:
+        out.append(f"5c: the minimal slice reads {m.group(1)}, computes {minimal}")
+    # the breakdown and the time are prose, so the derivation is spelled the same way
+    words = {n: w for w, n in NUMBER_WORDS.items()}
+    parts = (f"{PAIRS} pairs, {words[CHAINS_PER_PAIR]} chains, "
+             f"{words[CYCLES_CODED_5C]} cycles, {words[CANDIDATES]} candidates")
+    if parts not in flat:
+        out.append(f"5c: the cost is not broken down as {parts!r}")
+    if f"about {words[full // 60]} hours" not in flat:
+        out.append(f"5c: the coding time is not quoted as about {words[full // 60]} hours")
+
+    print(f"    5c       floor {FLOOR}  window {TARGET_MIN}..{TARGET_MAX}  "
+          f"codings {minimal}/{full}")
     return out
 
 
@@ -847,6 +940,22 @@ def check_registration_draft() -> list[str]:
             out.append("draft: the threshold does not say a compromised arm is flagged "
                        "rather than voided")
     masked = re.sub(r"If more than \d+%", " ", masked)
+
+    # 10b. Prediction 5c's single prediction rests on two values the protocol now fixes, so
+    # the registration that would be pasted into OSF has to fix them the same way. A floor of
+    # one half or a target share of nine tenths does not change the wording, it changes what
+    # the clause predicts, so a mismatch is a disagreement about the study rather than a
+    # phrasing difference. The draft is absent from a clean clone; the phrases are masked
+    # from the coverage pass because they are checked here.
+    for phrase in (f"$\\theta = {FLOOR.numerator}/{FLOOR.denominator}$",
+                   f"asserted target at least ${TARGET_MIN.numerator}/{TARGET_MIN.denominator}$ "
+                   f"and at most ${TARGET_MAX.numerator}/{TARGET_MAX.denominator}$ of its "
+                   f"candidate mass"):
+        if phrase not in draft:
+            out.append(f"draft: Prediction 5c's fixed floor or construction window is "
+                       f"missing ({phrase!r}) - the protocol states it, so the registration "
+                       f"has to as well")
+        masked = masked.replace(phrase, " ")
     for marker in ("[decision]", "[default]"):
         if marker in draft:
             out.append(f"draft: {marker} survives; the field is closed, not proposed")
@@ -1629,6 +1738,7 @@ def main() -> int:
     problems.extend(check_multiplicity(text))
     problems.extend(check_screen(text))
     problems.extend(check_costs(text))
+    problems.extend(check_prediction_5c(text))
     problems.extend(check_no_control_characters())
     problems.extend(check_registration_draft())
     problems.extend(check_item_set_names())
