@@ -55,14 +55,18 @@ One row has no digest. `DEPOSIT.md`'s own row carries its byte count and `—`, 
 cannot contain its own SHA-256; `check_archive` verifies that row's size and requires the
 placeholder, so a self-digest cannot be recorded by mistake. That count is also the only value
 in the table that depends on the table: writing it changes the file's length, so it is iterated
-to a fixed point — write the size, commit, measure the tagged blob, write the size again —
-until the row and the tag agree. That takes two or three passes, because only the digit count
-moves.
+to a fixed point — `--inventory` solves it against the working file, and by hand it is a write,
+a commit and a measurement per pass — until the row and the tag agree. A rehearsal on a scratch tag settled after one correction —
+the row stated 13,100 bytes, the tag held 13,103, and the second pass agreed — because a pass
+can move the count only by the digits it adds or removes. The same run generated all 22 rows
+from the tag and ended with `deposit inventory: 22 files, 1,903,366 bytes match v1.1.0` and
+`archive: 22 members match v1.1.0`.
 
-For a new deposit the rest of the table is generated from the tag itself: `git ls-tree -r
---long v1.1.0` for the sizes, `git cat-file blob v1.1.0:<path>` for the digests, and their sum
-for the total; tag the table, run `python check_thresholds.py`, and write the size its own
-message names for `DEPOSIT.md` until there is nothing left to write.
+For a new deposit the table is one command. Tag the tree provisionally, then `python
+check_thresholds.py --inventory v1.1.0` prints every row's size and SHA-256 read from the tag,
+the total, and `DEPOSIT.md`'s own row already at its fixed point for this file. Paste it, amend
+the commit, move the tag to it, and run the checker: it confirms the 22 members, and the tag it
+confirms is the one the deposit pushes.
 
 The row for `DEPOSIT.md` is this file's own size in the tree, so the table and the total
 include the page that reports them. Line endings are fixed by `.gitattributes`, so the
