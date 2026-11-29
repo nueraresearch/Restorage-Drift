@@ -165,6 +165,7 @@ That rebuilds `Restorage Drift.pdf` and `Iterative-Summarization Protocol.pdf`. 
 
 ```bash
 python check_thresholds.py        # the numbers, the inventory, and every quoted count
+python check_thresholds.py --archive  # also re-download the served archive and hash every member
 python tests/mutation_check.py    # 11 seeded faults; all must be caught
 python check_thresholds.py --counts
 ```

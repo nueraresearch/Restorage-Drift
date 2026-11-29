@@ -16,7 +16,8 @@ too, so changing a replicate count in one place and not the other fails the chec
 The word and page counts are checked the same way, against README, CHANGELOG,
 RELEASE_NOTES and .zenodo.json, and the four built artifacts against the sizes and digests
 DEPOSIT.md records for the deposit (skipped by --rebuilt, which build.py passes after it has
-replaced them).
+replaced them). All 22 files of the deposit are held to the same manifest against tag
+v1.0.0, and --archive repeats that against the served archive itself.
 
 The OSF registration draft is working material that is deliberately kept out of the
 repository, so nothing else can see it drift from the protocol. check_registration_draft()
@@ -886,7 +887,7 @@ def check_deposit_inventory() -> list[str]:
         meta, path = line.split("\t", 1)
         tree[path] = int(meta.split()[3])
     rows = {m.group(1): int(m.group(2).replace(",", ""))
-            for m in re.finditer(r"^\| `([^`]+)` \| ([\d,]+) \|$", text, re.M)}
+            for m in re.finditer(r"^\| `([^`]+)` \| ([\d,]+) \|", text, re.M)}
 
     out: list[str] = []
     if not rows:
@@ -1049,6 +1050,111 @@ def check_binaries(released: bool = True) -> list[str]:
             out.append(f"{name}: hashes to {got[:16]}..., the deposit's is {digest[:16]}...")
     if not out:
         print(f"    artifacts: {len(ARTIFACTS)} builds match the deposit's sizes and digests")
+    return out
+
+
+ARCHIVE_RECORD = re.compile(r"^\| Zenodo record \| (https://zenodo\.org/records/(\d+)) \|$",
+                             re.M)
+ARCHIVE_FILE = re.compile(r"^\| File \| `([^`]+\.zip)`, ([\d,]+) bytes \|$", re.M)
+ARCHIVE_MD5 = re.compile(r"^\| File MD5 \| `([0-9a-f]{32})` \|$", re.M)
+
+
+def check_archive(fetch: bool = False) -> list[str]:
+    """Every member of the deposit must hold the bytes the inventory records for it.
+
+    Against git the reference is the tag: a tree tagged differently from the one that was
+    served is exactly the drift this catches, and comparing 22 digests against `v1.0.0` needs
+    no network. `--archive` adds the other end of the chain - it downloads the served file,
+    checks its MD5 against the record's, and holds every member to the same rows - so
+    archive, table and tag are verified against each other rather than one against itself.
+    """
+    if not DEPOSIT_DOC.exists():
+        print("    (no DEPOSIT.md - archive not checked)")
+        return []
+    text = DEPOSIT_DOC.read_text(encoding="utf-8")
+    rows = {m.group(1): (int(m.group(2).replace(",", "")), m.group(3))
+            for m in re.finditer(r"^\| `([^`]+)` \| ([\d,]+) \| `([0-9a-f]{64})` \|$",
+                                 text, re.M)}
+    if not rows:
+        return ["DEPOSIT.md: the inventory table carries no digests"]
+    m = re.search(r"git ls-tree -r --long (\S+)", text)
+    ref = m.group(1) if m else "v1.0.0"
+    out: list[str] = []
+    compared_with_tag = False
+
+    if subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=ROOT,
+                      capture_output=True).returncode != 0:
+        print("    (not a git checkout - archive not compared with the tag)")
+    elif subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
+                        cwd=ROOT, capture_output=True).returncode != 0:
+        print(f"    ({ref} is not in this clone - run `git fetch --tags` to compare the "
+              "archive with the tag)")
+    else:
+        compared_with_tag = True
+        listing = subprocess.run(["git", "ls-tree", "-r", "--name-only", ref], cwd=ROOT,
+                                 capture_output=True, text=True)
+        tracked = {ln for ln in listing.stdout.splitlines() if ln}
+        for path in sorted(tracked ^ set(rows)):
+            where = "the tag" if path in tracked else "the table"
+            out.append(f"DEPOSIT.md: {path} is in {where} only")
+        for path in sorted(tracked & set(rows)):
+            blob = subprocess.run(["git", "cat-file", "blob", f"{ref}:{path}"], cwd=ROOT,
+                                  capture_output=True).stdout
+            digest = hashlib.sha256(blob).hexdigest()
+            if digest != rows[path][1]:
+                out.append(f"{path}: at {ref} hashes to {digest[:16]}..., the table records "
+                           f"{rows[path][1][:16]}...")
+
+    if fetch:
+        record, served, md5_row = (ARCHIVE_RECORD.search(text), ARCHIVE_FILE.search(text),
+                                   ARCHIVE_MD5.search(text))
+        if not (record and served and md5_row):
+            out.append("DEPOSIT.md: the record URL, the archive name or its MD5 was not found")
+        else:
+            import io
+            import urllib.request
+            import zipfile
+            url = (f"https://zenodo.org/api/records/{record.group(2)}"
+                   f"/files/{served.group(1)}/content")
+            try:
+                with urllib.request.urlopen(url, timeout=180) as response:
+                    data = response.read()
+            except Exception as exc:                      # network, DNS, 404
+                return out + [f"archive: {url} could not be read ({exc})"]
+            got_md5 = hashlib.md5(data).hexdigest()
+            if got_md5 != md5_row.group(1):
+                out.append(f"archive: the served file hashes to {got_md5}, "
+                           f"the record has {md5_row.group(1)}")
+            if len(data) != int(served.group(2).replace(",", "")):
+                out.append(f"archive: the served file is {len(data):,} bytes, "
+                           f"DEPOSIT.md says {served.group(2)}")
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                members = {}
+                for info in z.infolist():
+                    if info.filename.endswith("/"):
+                        continue
+                    head, _, tail = info.filename.partition("/")
+                    if not tail:
+                        out.append(f"archive: member outside the archive root: {head}")
+                        continue
+                    members[tail] = z.read(info.filename)
+            for path in sorted(set(members) ^ set(rows)):
+                where = "the archive" if path in members else "the table"
+                out.append(f"DEPOSIT.md: {path} is in {where} only")
+            for path in sorted(set(members) & set(rows)):
+                if len(members[path]) != rows[path][0]:
+                    out.append(f"{path}: the archive holds {len(members[path]):,} bytes, "
+                               f"the table says {rows[path][0]:,}")
+                digest = hashlib.sha256(members[path]).hexdigest()
+                if digest != rows[path][1]:
+                    out.append(f"{path}: the archive hashes to {digest[:16]}..., "
+                               f"the table records {rows[path][1][:16]}...")
+            if not out:
+                print(f"    archive: {len(members)} members of the served file match the table"
+                      + (f" and {ref}" if compared_with_tag else ""))
+
+    if not out and compared_with_tag and not fetch:
+        print(f"    archive: {len(rows)} members match {ref}")
     return out
 
 
@@ -1232,6 +1338,7 @@ def main() -> int:
     problems.extend(check_item_set_names())
     problems.extend(check_deposit_inventory())
     problems.extend(check_binaries("--rebuilt" not in flags))
+    problems.extend(check_archive("--archive" in flags))
     problems.extend(check_analysis_specs(text))
     problems.extend(check_quotes("--skip-pages" not in flags))
 

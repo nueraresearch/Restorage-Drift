@@ -665,6 +665,11 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
   tree, so a rebuild cannot pass as the deposited build; `build.py`'s post-build pass is
   exempt (`--rebuilt`), since there the binaries are the ones it has just written. Power for 5c is now stated as assuming all twenty pairs exercise
   the cutoff, and that sentence is anchored in the checker.
+- The deposit is verified whole rather than by its four binaries. `DEPOSIT.md`'s inventory now
+  carries each of the 22 files' SHA-256 as served, `check_thresholds.py` compares all 22 against
+  tag `v1.0.0`, and `--archive` re-downloads the served file, checks its MD5 against the
+  record's and hashes every member against the same rows. The four-artifact check stays,
+  because it is the one that covers a working tree whose tag has not been fetched.
 - The PDFs and .docx files are not rebuilt here, and the tree now says so wherever they are
   described: README, RELEASE_NOTES and `.zenodo.json` name them as the `v1.0.0` builds beside
   the 1.1.0 sources, and `check_thresholds.py` holds those labels and the page counts beside
