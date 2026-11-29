@@ -1270,6 +1270,8 @@ def print_inventory(ref: str) -> int:
     rows come from the tag; the carrying row is solved against this file, so the whole block is
     pasted once rather than written, measured and written again.
     """
+    import contextlib
+    import io
     if subprocess.run(["git", "rev-parse", "--verify", "-q", f"refs/tags/{ref}^{{commit}}"],
                       cwd=ROOT, capture_output=True).returncode != 0:
         print(f"inventory: {ref} is not a tag in this clone, so a table generated from it "
@@ -1320,9 +1322,26 @@ def print_inventory(ref: str) -> int:
     else:
         print(f"inventory: the carrying row did not settle (last tried {size:,} bytes)")
         return 1
-    # Written, not printed: print() adds a newline, and the block must be exactly the bytes
-    # that will be pasted or the carrying row is one off.
-    sys.stdout.write(block(size))
+    # The block written out must be the block that was measured. print() adds a newline the
+    # measurement never saw, and that one byte leaves the pasted file off by one - a drift that
+    # a hand rehearsal caught and no test did, so the emission is captured and compared rather
+    # than trusted.
+    measured = block(size)
+    buffer = io.StringIO()
+    with contextlib.redirect_stdout(buffer):
+        sys.stdout.write(measured)
+    emitted = buffer.getvalue()
+    if emitted != measured:
+        print(f"inventory: the block written out is {len(emitted.encode()):,} bytes, the block "
+              f"measured is {len(measured.encode()):,}; pasting it would be "
+              f"{len(emitted.encode()) - len(measured.encode()):+d} bytes off")
+        return 1
+    pasted = len((text[:found.start()] + emitted + text[found.end():]).encode())
+    if pasted != size:
+        print(f"inventory: the block written out would make the file {pasted:,} bytes, but its "
+              f"own row states {size:,}")
+        return 1
+    sys.stdout.write(emitted)
     if size == tag_sizes[CARRYING_FILE]:
         print(f"# DEPOSIT.md's row already agrees with {ref} at {size:,} bytes")
     else:

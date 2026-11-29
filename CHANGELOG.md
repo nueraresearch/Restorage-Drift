@@ -690,7 +690,9 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
   the sentence above the table, every size and SHA-256 read from the tag, the total, and
   `DEPOSIT.md`'s own row solved to its fixed point against the file it will be pasted into, so one
   paste completes the inventory rather than a hand-run loop. It refuses a ref that is not a tag,
-  and a block it cannot locate, instead of printing one that would not match the deposit.
+  and a block it cannot locate, instead of printing one that would not match the deposit, and it
+  compares the block it writes with the block it measured: a `print()` newline made the two differ
+  by one byte, and only a hand rehearsal caught it.
 - The deposit is verified whole rather than by its four binaries. `DEPOSIT.md`'s inventory now
   carries each of the 22 files' SHA-256 as served, `check_thresholds.py` compares all 22 against
   tag `v1.0.0`, and `--archive` re-downloads the served file, checks its MD5 against the

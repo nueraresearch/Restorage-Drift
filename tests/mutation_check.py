@@ -121,6 +121,19 @@ def deposit_self_digest() -> tuple[str, str] | None:
             f"| `DEPOSIT.md` | {m.group(1)} | `{'0' * 64}` |")
 
 
+def inventory_emission() -> tuple[str, str] | None:
+    """The line that writes the block, and the print() that adds a byte the block lacks.
+
+    This is the one fault that edits the checker rather than a document: the drift it guards
+    against was in the tool - print() appended a newline the measurement never saw - so breaking
+    a document could not reach it.
+    """
+    line = "        sys.stdout.write(measured)"
+    if CHECKER.read_text(encoding="utf-8").count(line) != 1:
+        return None
+    return line, "        print(measured)"
+
+
 def inventory_header() -> tuple[str, str] | None:
     """The inventory table's header row, which the generator needs to recognise the table."""
     header = "| File | Bytes | SHA-256 |"
@@ -198,6 +211,10 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
         out.append(("DEPOSIT tag absent", DEPOSIT, f"git ls-tree -r --long {ref}",
                     "git ls-tree -r --long v0.0.0-missing",
                     "so none of the deposit has been verified", ()))
+    emission = inventory_emission()
+    if emission is not None:
+        out.append(("inventory emission drift", CHECKER, emission[0], emission[1],
+                    "the block written out is", ("--inventory", ref)))
     header = inventory_header()
     if header is not None:
         # `--inventory` prints a table sized for the file it will be pasted into, so without
