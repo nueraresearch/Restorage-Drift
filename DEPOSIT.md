@@ -62,11 +62,11 @@ can move the count only by the digits it adds or removes. The same run generated
 from the tag and ended with `deposit inventory: 22 files, 1,903,366 bytes match v1.1.0` and
 `archive: 22 members match v1.1.0`.
 
-For a new deposit the table is one command. Tag the tree provisionally, then `python
-check_thresholds.py --inventory v1.1.0` prints every row's size and SHA-256 read from the tag,
-the total, and `DEPOSIT.md`'s own row already at its fixed point for this file. Paste it, amend
-the commit, move the tag to it, and run the checker: it confirms the 22 members, and the tag it
-confirms is the one the deposit pushes.
+For a new deposit the inventory is one command. Tag the tree provisionally, then `python
+check_thresholds.py --inventory v1.1.0` prints the whole block — the sentence above the table,
+every row's size and SHA-256 read from the tag, the total, and `DEPOSIT.md`'s own row already at
+its fixed point for this file. Paste that block, amend the commit, move the tag to it, and run
+the checker: it confirms the 22 members, and the tag it confirms is the one the deposit pushes.
 
 The row for `DEPOSIT.md` is this file's own size in the tree, so the table and the total
 include the page that reports them. Line endings are fixed by `.gitattributes`, so the

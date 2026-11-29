@@ -1253,17 +1253,22 @@ def check_analysis_specs(text: str) -> list[str]:
     return out
 
 
-INVENTORY_TABLE = re.compile(
+# The sentence, its blank line and the table are one paste: the sentence states the same total
+# the table does, and the checker holds both, so printing the table alone left a second edit -
+# one the rehearsal found by pasting the table and getting a single complaint about the sentence.
+INVENTORY_BLOCK = re.compile(
+    r"This release's tree is \*\*\d+ files,\n[\d,]+ bytes\*\*:\n\n"
     r"\| File \| Bytes \| SHA-256 \|\n\| :---- \| ----: \| :---- \|\n(?:\|.*\n)+")
 
 
 def print_inventory(ref: str) -> int:
-    """Print the inventory table for a tag, ready to paste into DEPOSIT.md.
+    """Print the inventory block for a tag, ready to paste into DEPOSIT.md.
 
-    Generating this by hand meant `git ls-tree`, a `cat-file` per file, a sum, and then
-    iterating `DEPOSIT.md`'s own row because the table states the size of the file that
-    carries it. The rows and the total come from the tag; the carrying row is solved against
-    this file, so the table is pasted once rather than written, measured and written again.
+    The block is the sentence that states the count and the total, then the table. Generating
+    it by hand meant `git ls-tree`, a `cat-file` per file, a sum, and then iterating
+    `DEPOSIT.md`'s own row because the table states the size of the file that carries it. The
+    rows come from the tag; the carrying row is solved against this file, so the whole block is
+    pasted once rather than written, measured and written again.
     """
     if subprocess.run(["git", "rev-parse", "--verify", "-q", f"refs/tags/{ref}^{{commit}}"],
                       cwd=ROOT, capture_output=True).returncode != 0:
@@ -1282,12 +1287,12 @@ def print_inventory(ref: str) -> int:
     text = DEPOSIT_DOC.read_text(encoding="utf-8")
     # Two tables in this file use the same header - the inventory and the four built files - so
     # the inventory is the one whose body names the carrying file.
-    tables = [m for m in INVENTORY_TABLE.finditer(text) if f"`{CARRYING_FILE}`" in m.group(0)]
-    if len(tables) != 1:
-        print("inventory: DEPOSIT.md's inventory table could not be located unambiguously, so "
+    blocks = [m for m in INVENTORY_BLOCK.finditer(text) if f"`{CARRYING_FILE}`" in m.group(0)]
+    if len(blocks) != 1:
+        print("inventory: DEPOSIT.md's inventory block could not be located unambiguously, so "
               "the carrying row cannot be set at its fixed point")
         return 1
-    table = tables[0]
+    found = blocks[0]
     tag_sizes = dict(files)
     if CARRYING_FILE not in tag_sizes:
         print(f"inventory: {ref} does not contain {CARRYING_FILE}")
@@ -1302,20 +1307,22 @@ def print_inventory(ref: str) -> int:
         rows = [f"| `{path}` | {(size if path == CARRYING_FILE else held):,} | "
                 f"{'—' if path == CARRYING_FILE else chr(96) + digests[path] + chr(96)} |"
                 for path, held in files]
-        return ("| File | Bytes | SHA-256 |\n| :---- | ----: | :---- |\n"
+        return (f"This release's tree is **{len(files)} files,\n{base + size:,} bytes**:\n\n"
+                "| File | Bytes | SHA-256 |\n| :---- | ----: | :---- |\n"
                 + "\n".join(rows) + "\n" + f"| **Total** | **{base + size:,}** | |\n")
 
     size = tag_sizes[CARRYING_FILE]
     for _ in range(12):
-        grown = len((text[:table.start()] + block(size) + text[table.end():]).encode())
+        grown = len((text[:found.start()] + block(size) + text[found.end():]).encode())
         if grown == size:
             break
         size = grown
     else:
         print(f"inventory: the carrying row did not settle (last tried {size:,} bytes)")
         return 1
-    print(block(size))
-    print(f"# {len(files)} files, {base + size:,} bytes")
+    # Written, not printed: print() adds a newline, and the block must be exactly the bytes
+    # that will be pasted or the carrying row is one off.
+    sys.stdout.write(block(size))
     if size == tag_sizes[CARRYING_FILE]:
         print(f"# DEPOSIT.md's row already agrees with {ref} at {size:,} bytes")
     else:

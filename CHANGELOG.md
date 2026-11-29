@@ -686,11 +686,11 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
   point against the tag rather than guessed. The harness proves it: a seeded fault puts a digest
   back into that row and expects the refusal. The table's other rows are still generated from the
   tag, and `DEPOSIT.md` states the procedure for the next deposit.
-- `python check_thresholds.py --inventory v1.1.0` prints a deposit's inventory table for a tag:
-  every size and SHA-256 read from the tag, the total, and `DEPOSIT.md`'s own row solved to its
-  fixed point against the file it will be pasted into, so the next deposit's inventory is one
-  command rather than a hand-run loop. It refuses a ref that is not a tag, and a table it cannot
-  locate, instead of printing a table that would not match the deposit.
+- `python check_thresholds.py --inventory v1.1.0` prints a deposit's inventory block for a tag:
+  the sentence above the table, every size and SHA-256 read from the tag, the total, and
+  `DEPOSIT.md`'s own row solved to its fixed point against the file it will be pasted into, so one
+  paste completes the inventory rather than a hand-run loop. It refuses a ref that is not a tag,
+  and a block it cannot locate, instead of printing one that would not match the deposit.
 - The deposit is verified whole rather than by its four binaries. `DEPOSIT.md`'s inventory now
   carries each of the 22 files' SHA-256 as served, `check_thresholds.py` compares all 22 against
   tag `v1.0.0`, and `--archive` re-downloads the served file, checks its MD5 against the
