@@ -30,6 +30,13 @@ DEPOSIT = ROOT / "DEPOSIT.md"
 DRAFT = ROOT / "Registration Fields Draft.md"
 MANIFEST = ROOT / "registration-pack" / "pilot" / "items.real.manifest.json"
 CHECKER = ROOT / "check_thresholds.py"
+PAPER = ROOT / "Restorage Drift.md"
+P4_FLOOR = (r"\max\left(0,\ \left\lfloor "
+            r"\frac{\log\left((\log\theta - \rho(x))/(r_N(x) - \rho(x))\right)}"
+            r"{\log\alpha} \right\rfloor + 1\right);")
+P4_CEIL = (r"\left\lceil "
+           r"\frac{\log\left((\log\theta - \rho(x))/(r_N(x) - \rho(x))\right)}"
+           r"{\log\alpha} \right\rceil ;")
 
 
 def run_checker(*flags: str) -> tuple[int, str]:
@@ -203,6 +210,11 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
         ("tie rule removed", S1, "tie for the largest share", "tie for the largest count",
          "tie rule", ()),
     ]
+    if PAPER.exists() and P4_FLOOR in PAPER.read_text(encoding="utf-8"):
+        # The correction that made Proposition 4 exact at both boundaries: put the ceiling
+        # back and the check has to notice, or the boundary cases are decorative.
+        out.append(("Proposition 4 ceiling restored", PAPER, P4_FLOOR, P4_CEIL,
+                    "states the ceiling removal cycle", ()))
     row = inventory_row()
     if row is not None:
         out.append(("DEPOSIT inventory row", DEPOSIT, f"| {row[0]} |", f"| {row[1]} |",

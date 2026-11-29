@@ -167,7 +167,7 @@ python check_thresholds.py        # the numbers, the inventory, and every quoted
 python check_thresholds.py --inventory v1.1.0  # print the next deposit's inventory block
 python check_thresholds.py --inventory v1.1.0 --verify  # also hold the pasted copy to the tag
 python check_thresholds.py --archive  # also re-download the served archive and hash every member
-python tests/mutation_check.py    # 18 seeded faults; all must be caught (one needs the record reachable)
+python tests/mutation_check.py    # 19 seeded faults; all must be caught (one needs the record reachable)
 python check_thresholds.py --counts
 ```
 

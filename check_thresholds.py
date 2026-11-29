@@ -33,6 +33,7 @@ import math
 import re
 import subprocess
 import sys
+from fractions import Fraction
 from math import comb
 from pathlib import Path
 
@@ -1234,6 +1235,98 @@ def check_reproduce_block() -> list[str]:
     return out
 
 
+# --- Proposition 4's removal cycle -------------------------------------------
+# The proposition states the cycle in closed form; the rule it solves is a step, so this
+# check steps the rule and compares the two. The boundaries are constructed rather than
+# sampled - a candidate sitting at the floor at cycle N, and one that reaches it at an
+# integer cycle - because that is where a floor and a ceiling part company. The rule is
+# exact in Fractions; only the formula's own logarithms are floating point, and each
+# boundary is chosen so its quotient is an exact integer (or exactly 1) there.
+
+P4_STATED = (r"\max\left(0,\ \left\lfloor "
+             r"\frac{\log\left((\log\theta - \rho(x))/(r_N(x) - \rho(x))\right)}"
+             r"{\log\alpha} \right\rfloor + 1\right);")
+P4_CEILING = (r"\left\lceil "
+              r"\frac{\log\left((\log\theta - \rho(x))/(r_N(x) - \rho(x))\right)}"
+              r"{\log\alpha} \right\rceil ;")
+
+
+def removal_cycle(alpha: Fraction, rho: Fraction, log_theta: Fraction,
+                  rN: Fraction, limit: int = 5000) -> int | None:
+    """Step the rule: the first cycle whose relative mass falls below the floor."""
+    r = rN
+    for k in range(limit):
+        if r < log_theta:
+            return k
+        r = alpha * r + (1 - alpha) * rho
+    return None
+
+
+def p4_cycle(alpha: Fraction, rho: Fraction, log_theta: Fraction, rN: Fraction) -> int:
+    """Proposition 4's closed form, evaluated as written."""
+    if rN <= rho:
+        return 0
+    x = math.log((log_theta - rho) / (rN - rho)) / math.log(alpha)
+    return max(0, math.floor(x) + 1)
+
+
+def p4_cycle_ceiling(alpha: Fraction, rho: Fraction, log_theta: Fraction,
+                     rN: Fraction) -> int:
+    """The form the paper used before the boundary correction, kept so the cases can bite."""
+    if rN <= rho:
+        return 0
+    x = math.log((log_theta - rho) / (rN - rho)) / math.log(alpha)
+    return math.ceil(x)
+
+
+def check_prop4_cycle() -> list[str]:
+    """Hold the stated formula to the rule it solves, at the boundaries as well as inside."""
+    if not PAPER_MD.exists():
+        return [f"missing source: {PAPER_MD.name}"]
+    text = PAPER_MD.read_text(encoding="utf-8")
+    out: list[str] = []
+    if P4_STATED not in text:
+        out.append("Proposition 4: the paper no longer states the floor-and-increment "
+                   "removal cycle")
+    if P4_CEILING in text:
+        out.append("Proposition 4: the paper states the ceiling removal cycle, which "
+                   "removes a boundary case one cycle early")
+
+    # rho and log theta are fixed and their difference is the whole parameter the cycle
+    # depends on; rN is then placed relative to them.
+    rho, log_theta = Fraction(-9), Fraction(0)
+    span = log_theta - rho
+    cases: list[tuple[str, Fraction, Fraction, bool]] = []
+    for alpha in (Fraction(1, 10), Fraction(1, 4), Fraction(1, 2),
+                  Fraction(3, 4), Fraction(9, 10)):
+        for share in (Fraction(1, 2), Fraction(2), Fraction(7), Fraction(100)):
+            cases.append((f"alpha={float(alpha):g}, r_N = log theta + "
+                          f"{float(share):g}(log theta - rho)", alpha,
+                          log_theta + share * span, False))
+        cases.append((f"alpha={float(alpha):g}, r_N = log theta", alpha, log_theta, True))
+    # The ties are built only for powers of two. There alpha^k (rN - rho) = log theta - rho
+    # exactly and the quotient of the two logarithms is an integer in double precision too,
+    # so the case tests the formula; with a non-dyadic alpha it would test log rounding.
+    for alpha in (Fraction(1, 2), Fraction(1, 4)):
+        for k in (1, 2, 12):
+            cases.append((f"alpha={float(alpha):g}, exact tie at k={k}", alpha,
+                          rho + span / alpha ** k, True))
+
+    for label, alpha, rN, boundary in cases:
+        want = removal_cycle(alpha, rho, log_theta, rN)
+        got = p4_cycle(alpha, rho, log_theta, rN)
+        if want is None:
+            out.append(f"Proposition 4: {label}: the rule never crosses the floor")
+            continue
+        if got != want:
+            out.append(f"Proposition 4: {label}: the rule removes at cycle {want}, "
+                       f"the formula gives {got}")
+        if boundary and p4_cycle_ceiling(alpha, rho, log_theta, rN) == want:
+            out.append(f"Proposition 4: {label} no longer separates the floor from the "
+                       f"ceiling, so the boundary case tests nothing")
+    return out
+
+
 def check_analysis_specs(text: str) -> list[str]:
     """The analysis statements that tie a count line to the design must still be there.
 
@@ -1535,6 +1628,7 @@ def main() -> int:
     problems.extend(check_binaries("--rebuilt" not in flags))
     problems.extend(check_archive("--archive" in flags, "--no-archive" in flags))
     problems.extend(check_reproduce_block())
+    problems.extend(check_prop4_cycle())
     problems.extend(check_analysis_specs(text))
     problems.extend(check_quotes("--skip-pages" not in flags))
 
