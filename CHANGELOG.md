@@ -707,4 +707,4 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
   counts are those of the PDFs in the tree, and `python build.py` followed by
   `python make_docx.py` is what refreshes both.
 
-The paper is 7,490 words / 17 pp (was 7,015 / 17 pp); S1 is 8,621 words / 12 pp (was 7,508 / 12 pp).
+The paper is 7,490 words / 17 pp (was 7,015 / 17 pp); S1 is 8,621 words / 14 pp (was 7,508 / 12 pp).
