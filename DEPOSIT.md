@@ -16,7 +16,7 @@ without anything untracked or ignored. This release's tree is **22 files,
 | `.gitignore` | 455 | `8518d42240c1c067b0e27fc1f71f24d4055119e82a66714c555ef07482b7e2c7` |
 | `.zenodo.json` | 2,222 | `96db7bf5ee6bcffbd0aba0e94c8a59e367eef04c3eb9b0a0b8782e2604551b81` |
 | `CHANGELOG.md` | 41,537 | `35f39690e8720f14cfd908b5426e0ff3eda78ef107fd23a9cdb5149b5c32efed` |
-| `DEPOSIT.md` | 6,333 | `9dbd29bdad94ed33460925ed42213b2173a2427ec2ab985541c9ca0630463472` |
+| `DEPOSIT.md` | 6,333 | — |
 | `Iterative-Summarization Protocol.docx` | 31,983 | `e4166932a6c3b35b8e54b669e119fd86eb2cbc8936c789a74f37de657c25b869` |
 | `Iterative-Summarization Protocol.md` | 44,448 | `903a6e0af2596aa238abbf97055dcd7e5759434c4f1f5aa2b7c041457ee19e44` |
 | `Iterative-Summarization Protocol.pdf` | 273,793 | `1ff9d56bde52936cc33c8a3da6e7b07fbcdeef3a90ded1b8eb7dc43efca6c507` |
@@ -50,6 +50,19 @@ record's and comparing all 22 members with these same rows. A clone that does no
 tag fails the check instead of passing without a comparison — shallow checkouts are the case
 that matters — and `--no-archive` is the explicit way to say the comparison is not being
 made, which the output then reports.
+
+One row has no digest. `DEPOSIT.md`'s own row carries its byte count and `—`, because a file
+cannot contain its own SHA-256; `check_archive` verifies that row's size and requires the
+placeholder, so a self-digest cannot be recorded by mistake. That count is also the only value
+in the table that depends on the table: writing it changes the file's length, so it is iterated
+to a fixed point — write the size, commit, measure the tagged blob, write the size again —
+until the row and the tag agree. That takes two or three passes, because only the digit count
+moves.
+
+For a new deposit the rest of the table is generated from the tag itself: `git ls-tree -r
+--long v1.1.0` for the sizes, `git cat-file blob v1.1.0:<path>` for the digests, and their sum
+for the total; tag the table, run `python check_thresholds.py`, and write the size its own
+message names for `DEPOSIT.md` until there is nothing left to write.
 
 The row for `DEPOSIT.md` is this file's own size in the tree, so the table and the total
 include the page that reports them. Line endings are fixed by `.gitattributes`, so the

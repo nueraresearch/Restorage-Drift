@@ -1017,6 +1017,10 @@ def check_item_set_names() -> list[str]:
 
 ARTIFACTS = ("Restorage Drift.pdf", "Restorage Drift.docx",
              "Iterative-Summarization Protocol.pdf", "Iterative-Summarization Protocol.docx")
+# The file that carries the inventory cannot record its own SHA-256. Its row is held to the
+# byte count and required to keep the placeholder, so the impossibility is a rule rather than
+# something each release rediscovers.
+CARRYING_FILE = "DEPOSIT.md"
 
 
 def check_binaries(released: bool = True) -> list[str]:
@@ -1096,14 +1100,35 @@ def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
         print("    (no DEPOSIT.md - archive not checked)")
         return []
     text = DEPOSIT_DOC.read_text(encoding="utf-8")
-    rows = {m.group(1): (int(m.group(2).replace(",", "")), m.group(3))
-            for m in re.finditer(r"^\| `([^`]+)` \| ([\d,]+) \| `([0-9a-f]{64})` \|$",
-                                 text, re.M)}
+    rows: dict[str, tuple[int, str | None]] = {}
+    for m in re.finditer(r"^\| `([^`]+)` \| ([\d,]+) \| (`[0-9a-f]{64}`|—|-) \|$", text, re.M):
+        cell = m.group(3)
+        rows[m.group(1)] = (int(m.group(2).replace(",", "")),
+                            cell.strip("`") if cell.startswith("`") else None)
     if not rows:
         return ["DEPOSIT.md: the inventory table carries no digests"]
     m = re.search(r"git ls-tree -r --long (\S+)", text)
     ref = m.group(1) if m else "v1.0.0"
     out: list[str] = []
+
+    def compare(path: str, data: bytes, where: str) -> None:
+        """Hold one file to its row: size always, digest except for the carrying file."""
+        size, digest = rows[path]
+        if len(data) != size:
+            out.append(f"{path}: {where} is {len(data):,} bytes, the table records {size:,}")
+        if path == CARRYING_FILE:
+            if digest is not None:
+                out.append(f"{path}: records a digest for the file that carries the table; a "
+                           "file cannot hold its own SHA-256, so the cell must be the placeholder")
+            return
+        if digest is None:
+            out.append(f"{path}: no digest recorded")
+            return
+        got = hashlib.sha256(data).hexdigest()
+        if got != digest:
+            out.append(f"{path}: {where} hashes to {got[:16]}..., the table records "
+                       f"{digest[:16]}...")
+
     compared_with_tag = False
 
     if subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=ROOT,
@@ -1127,10 +1152,7 @@ def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
         for path in sorted(tracked & set(rows)):
             blob = subprocess.run(["git", "cat-file", "blob", f"{ref}:{path}"], cwd=ROOT,
                                   capture_output=True).stdout
-            digest = hashlib.sha256(blob).hexdigest()
-            if digest != rows[path][1]:
-                out.append(f"{path}: at {ref} hashes to {digest[:16]}..., the table records "
-                           f"{rows[path][1][:16]}...")
+            compare(path, blob, f"at {ref}")
 
     if fetch:
         record, served, md5_row = (ARCHIVE_RECORD.search(text), ARCHIVE_FILE.search(text),
@@ -1169,13 +1191,7 @@ def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
                 where = "the archive" if path in members else "the table"
                 out.append(f"DEPOSIT.md: {path} is in {where} only")
             for path in sorted(set(members) & set(rows)):
-                if len(members[path]) != rows[path][0]:
-                    out.append(f"{path}: the archive holds {len(members[path]):,} bytes, "
-                               f"the table says {rows[path][0]:,}")
-                digest = hashlib.sha256(members[path]).hexdigest()
-                if digest != rows[path][1]:
-                    out.append(f"{path}: the archive hashes to {digest[:16]}..., "
-                               f"the table records {rows[path][1][:16]}...")
+                compare(path, members[path], "the archive holds")
             if not out:
                 print(f"    archive: {len(members)} members of the served file match the table"
                       + (f" and {ref}" if compared_with_tag else ""))
