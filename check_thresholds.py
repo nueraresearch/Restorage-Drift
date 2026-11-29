@@ -14,7 +14,9 @@ number written into the document cannot drift from the arithmetic behind it. The
 too, so changing a replicate count in one place and not the other fails the check.
 
 The word and page counts are checked the same way, against README, CHANGELOG,
-RELEASE_NOTES and .zenodo.json.
+RELEASE_NOTES and .zenodo.json, and the four built artifacts against the sizes and digests
+DEPOSIT.md records for the deposit (skipped by --rebuilt, which build.py passes after it has
+replaced them).
 
 The OSF registration draft is working material that is deliberately kept out of the
 repository, so nothing else can see it drift from the protocol. check_registration_draft()
@@ -82,6 +84,15 @@ ROWS = [
     {"key": "5b", "label": "5b Pair ordering", "n": PAIRS, "p0": 1 / 3, "p1": 0.75,
      "support": 14, "failure": 9,
      "text": ["at least 14 of the 20 pairs", "At most 9 of 20"]},
+    # 5c is Proposition 4's cutoff clause, scored on the blinded text coding and not on
+    # recovery: the probe answers from the prior, so a recovered set would be prior-shaped
+    # whatever the summary held. Given the size k of the carried set, a null set is uniform
+    # among C(4,k) subsets and exactly one is the prior's top k, so a chain lands on an upper
+    # set with probability at most 1/4 and a pair on the same top k with at most 1/16.
+    {"key": "5c", "label": "5c Support cutoff", "n": PAIRS, "p0": 1 / 16, "p1": 0.75,
+     "support": 14, "failure": 9,
+     "text": ["an upper set of $\\hat P$", "one in sixteen for the cutoff",
+     "The 5c power assumes all twenty pairs exercise the cutoff"]},
     {"key": "7", "label": "7 Mode sensitivity", "n": ITEMS, "p0": 0.50, "p1": 0.80,
      "support": 28, "failure": 23,
      "text": ["at least 28 of 40 items", "Sign agreement in 23 or fewer"]},
@@ -167,7 +178,7 @@ def note_segments(text: str) -> dict[str, str]:
     # swallows "the .01 and .10 ceilings" and reports 0.1 as its beta.
     end = text.find("The largest", i)
     j = end if end != -1 else text.index(NOTE_END, i)
-    parts = re.split(r"\*\*([0-9]+[ab]?)\*\*", text[i:j])
+    parts = re.split(r"\*\*([0-9]+[abc]?)\*\*", text[i:j])
     return {parts[k]: parts[k + 1] for k in range(1, len(parts) - 1, 2)}
 
 
@@ -418,13 +429,20 @@ def check_quotes(include_pages: bool) -> list[str]:
             out.append(f"{where}: {label} says {value:,} {unit}, the source has {want:,}")
 
     readme = read("README.md")
-    m = re.search(r"The theory paper, (\d+) pp, ([\d,]+) words", readme)
+    m = re.search(r"The theory paper, source text, ([\d,]+) words", readme)
     if not m:
-        out.append("README.md: the paper's \"N pp, N words\" line was not found")
+        out.append("README.md: the paper's source word count was not found")
     else:
-        figure("README.md", "paper", m.group(2), words["paper"], "words")
+        figure("README.md", "paper", m.group(1), words["paper"], "words")
+    m = re.search(r"The paper as built at `v([\d.]+)`: (\d+) pp", readme)
+    if not m:
+        out.append("README.md: the built paper's page count was not found")
+    else:
+        if m.group(1) != "1.0.0":
+            out.append(f"README.md: calls the built paper v{m.group(1)}, "
+                       "but this tree's build is v1.0.0")
         if pages["paper"]:
-            figure("README.md", "paper", m.group(1), pages["paper"], "pp")
+            figure("README.md", "paper", m.group(2), pages["paper"], "pp")
     m = re.search(r"Current count: ([\d,]+) words", readme)
     if not m:
         out.append("README.md: the current word count line was not found")
@@ -432,18 +450,29 @@ def check_quotes(include_pages: bool) -> list[str]:
         figure("README.md", "current count", m.group(1), words["paper"], "words")
 
     notes = read("RELEASE_NOTES.md")
-    m = re.search(r"the theory paper, (\d+) pp, ([\d,]+) words", notes)
+    m = re.search(r"the theory paper, source text, ([\d,]+) words", notes)
     if not m:
         out.append("RELEASE_NOTES.md: the paper line was not found")
     else:
-        figure("RELEASE_NOTES.md", "paper", m.group(2), words["paper"], "words")
+        figure("RELEASE_NOTES.md", "paper", m.group(1), words["paper"], "words")
+    m = re.search(r"the paper as built at `v([\d.]+)`, (\d+) pp", notes)
+    if not m:
+        out.append("RELEASE_NOTES.md: the built paper's page line was not found")
+    else:
+        if m.group(1) != "1.0.0":
+            out.append(f"RELEASE_NOTES.md: calls the built paper v{m.group(1)}, "
+                       "but this tree's build is v1.0.0")
         if pages["paper"]:
-            figure("RELEASE_NOTES.md", "paper", m.group(1), pages["paper"], "pp")
-    m = re.search(r"the test protocol, (\d+) pp", notes)
+            figure("RELEASE_NOTES.md", "paper", m.group(2), pages["paper"], "pp")
+    m = re.search(r"S1 as built at `v([\d.]+)`, (\d+) pp", notes)
     if not m:
         out.append("RELEASE_NOTES.md: the S1 page line was not found")
-    elif pages["S1"]:
-        figure("RELEASE_NOTES.md", "protocol", m.group(1), pages["S1"], "pp")
+    else:
+        if m.group(1) != "1.0.0":
+            out.append(f"RELEASE_NOTES.md: calls the built S1 v{m.group(1)}, "
+                       "but this tree's build is v1.0.0")
+        if pages["S1"]:
+            figure("RELEASE_NOTES.md", "protocol", m.group(2), pages["S1"], "pp")
 
     raw = read(".zenodo.json")
     try:
@@ -451,13 +480,17 @@ def check_quotes(include_pages: bool) -> list[str]:
     except Exception as exc:
         out.append(f".zenodo.json: {exc}")
         description = ""
-    m = re.search(r"Theory paper \((\d+) pp, ([\d,]+) words\)", description)
+    m = re.search(r"Theory paper \(source text, ([\d,]+) words; the PDF and DOCX in this "
+                  r"record are the v([\d.]+) builds, (\d+) pp\)", description)
     if not m:
         out.append(".zenodo.json: the description's paper figures were not found")
     else:
-        figure(".zenodo.json", "paper", m.group(2), words["paper"], "words")
+        figure(".zenodo.json", "paper", m.group(1), words["paper"], "words")
+        if m.group(2) != "1.0.0":
+            out.append(f".zenodo.json: calls the record's PDF v{m.group(2)}, "
+                       "but this tree's build is v1.0.0")
         if pages["paper"]:
-            figure(".zenodo.json", "paper", m.group(1), pages["paper"], "pp")
+            figure(".zenodo.json", "paper", m.group(3), pages["paper"], "pp")
     m = re.search(r"(?:a|an) ([a-z]+)-page test protocol", description)
     if not m:
         out.append(".zenodo.json: the S1 page phrase was not found")
@@ -965,6 +998,60 @@ def check_item_set_names() -> list[str]:
     return out
 
 
+ARTIFACTS = ("Restorage Drift.pdf", "Restorage Drift.docx",
+             "Iterative-Summarization Protocol.pdf", "Iterative-Summarization Protocol.docx")
+
+
+def check_binaries(released: bool = True) -> list[str]:
+    """The four built files must be the deposited bytes, not a rebuild of the sources.
+
+    README, RELEASE_NOTES and .zenodo.json call them the v1.0.0 builds, so the claim needs a
+    check and not only a label. DEPOSIT.md records each file's size and SHA-256 as served in
+    the deposit, and a rebuild changes both; the inventory table, also taken from the deposit,
+    is cross-checked for the size so the two records cannot disagree.
+
+    `released` is false for build.py's post-build pass. There the binaries are the ones that
+    build has just written, so holding them to the deposit's digests would fail a legitimate
+    rebuild rather than catch a stale one; the pre-build pass runs before anything is replaced
+    and does check them.
+    """
+    if not released:
+        print("    (artifacts rebuilt by this build - deposit digests not checked)")
+        return []
+    if not DEPOSIT_DOC.exists():
+        print("    (no DEPOSIT.md - artifact digests not checked)")
+        return []
+    text = DEPOSIT_DOC.read_text(encoding="utf-8")
+    rows = {m.group(1): (int(m.group(2).replace(",", "")), m.group(3))
+            for m in re.finditer(r"^\| `([^`]+)` \| ([\d,]+) \| `([0-9a-f]{64})` \|$",
+                                 text, re.M)}
+    inventory = {m.group(1): int(m.group(2).replace(",", ""))
+                 for m in re.finditer(r"^\| `([^`]+)` \| ([\d,]+) \|$", text, re.M)}
+    out: list[str] = []
+    for name in ARTIFACTS:
+        if name not in rows:
+            out.append(f"DEPOSIT.md: no digest row for {name}")
+            continue
+        size, digest = rows[name]
+        if name in inventory and inventory[name] != size:
+            out.append(f"DEPOSIT.md: {name} is {size:,} bytes in the digest table, "
+                       f"{inventory[name]:,} in the inventory")
+        path = ROOT / name
+        if not path.exists():
+            out.append(f"{name}: missing from the tree")
+            continue
+        actual = path.stat().st_size
+        if actual != size:
+            out.append(f"{name}: is {actual:,} bytes, the deposit has {size:,}")
+            continue
+        got = hashlib.sha256(path.read_bytes()).hexdigest()
+        if got != digest:
+            out.append(f"{name}: hashes to {got[:16]}..., the deposit's is {digest[:16]}...")
+    if not out:
+        print(f"    artifacts: {len(ARTIFACTS)} builds match the deposit's sizes and digests")
+    return out
+
+
 def check_analysis_specs(text: str) -> list[str]:
     """The analysis statements that tie a count line to the design must still be there.
 
@@ -1144,6 +1231,7 @@ def main() -> int:
     problems.extend(check_registration_draft())
     problems.extend(check_item_set_names())
     problems.extend(check_deposit_inventory())
+    problems.extend(check_binaries("--rebuilt" not in flags))
     problems.extend(check_analysis_specs(text))
     problems.extend(check_quotes("--skip-pages" not in flags))
 

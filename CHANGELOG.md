@@ -106,8 +106,24 @@ Initial release. Theory paper plus Supplementary Material S1. No empirical data.
 
 - OSF registration of S1 not yet created. The paper describes S1 as prepared
   for pre-registration, not as registered.
-- Preprint not yet posted; no DOI yet. The README citation will be updated when
-  one exists.
+- Preprint not yet posted and no DOI at the time of release. Both were resolved on
+  29 November 2026; see *Deposit* below, and the README citation now carries the DOI.
+
+### Deposit (29 November 2026)
+
+- The GitHub release `v1.0.0` was created and Zenodo archived the tag from it. Record
+  https://zenodo.org/records/24655063; version DOI 10.5281/zenodo.24655063, concept DOI
+  10.5281/zenodo.24655062; registered 2026-11-29T15:24:50Z; published, findable, open
+  access. Zenodo serves GitHub's archive of the tag,
+  `nueraresearch/Restorage-Drift-v1.0.0.zip`, 1,589,955 bytes, md5
+  `abd0027d9c63f5b28450c7d51c85eaa4`.
+- `README.md` now cites the version DOI, `DEPOSIT.md` records the deposit in place of the
+  claim that no DOI exists, and `RELEASE_NOTES.md` carries both DOIs. The record's metadata
+  deposited as written — preprint, issued 2026-11-27, CC BY 4.0, `isDerivedFrom` the tag —
+  so the static metadata check in `build.py` was borne out by the live deposit rather than
+  left as a prediction.
+- The archived record is frozen at `v1.0.0`. Later work takes a new version under the same
+  concept DOI; it does not edit this record.
 
 ### Corrections after first publication (27 November 2026, before deposit)
 
@@ -594,3 +610,66 @@ theory against Section 7 of the protocol.
   excluded each chain to be recorded, and forbids adding a rule after the first chain runs.
 
 The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp (was 6,061 / 10 pp).
+
+## [1.1.0] — 2026-11-29
+
+- Version strings and `.zenodo.json` move to 1.1.0. The recorded deposit stays frozen at
+  `v1.0.0` under version DOI 10.5281/zenodo.24655063, and this tree takes a new version DOI
+  under concept DOI 10.5281/zenodo.24655062 when it is deposited. `DEPOSIT.md` continues to
+  describe the v1.0.0 record rather than this tree, and `README.md` cites that record.
+- Prediction 5 gains a third clause from Proposition 4: within a pair sharing $\hat P$ the
+  retained set must be an upper set of the prior, scored at the shared 14-of-20 line against
+  a $5/16$ null in `check_thresholds.py`, which now also parses a `5c` note row. The
+  conjoint power of the three clauses is about .49, so 20 pairs is the binding constraint on
+  Prediction 5.
+- 5.2 no longer stipulates a removal list. Removal is now a relative-mass floor, $\theta$,
+  applied to the active set: a candidate is dropped when it falls a fixed factor behind the
+  leading one. The rule is scale-free, it is confined to $A_n$ so that removal stays
+  distinct from evidence loss, and it cannot empty the active set because the leader is
+  never removed. This is the endogeneity 5.8 showed fixed-$k$ truncation could not supply:
+  a relative floor does not preserve positivity, so it can fire at any cycle.
+- New Proposition 4: with a fixed support and a leading candidate, the log-ratio to the
+  leader converges geometrically to $\beta/(1-\alpha)$ times the prior log-ratio, so a
+  candidate is removed at a finite cycle exactly when $P(x) < \theta^{(1-\alpha)/\beta}P(m)$,
+  with the removal cycle given in closed form. The terminal support is therefore a
+  prior-mass cutoff, while the cycles at which candidates are lost depend on the starting
+  state; with $\theta \le 1/2$, $T_d \le T_A$ holds under the rule.
+- 5.5, 7 and the README summary are re-pointed accordingly: systems diverge in their
+  attractors when their floors differ or when an external deletion removes candidates, not
+  merely because their starting states differ. 5.6 now attributes removal without a
+  preceding probability decline to an external deletion, which is the only pathway left
+  for it once the floor tracks relative mass.
+- S1 3.1 now specifies the probe call: a three-part user turn with the stored state between
+  `[state]` and `[/state]`, the question, and the numbered labels; the prior measurement
+  omits the state block and changes nothing else; only `label` is rendered. Label order is
+  counterbalanced by rotating the canonical array by $r \bmod 4$ across an item's ten
+  replicates, the prior measurement takes five draws per rotation, and 8 fits presented
+  position as a covariate.
+- S1's 5c clause is re-read from the stored text rather than from recovery. Recovery at cycle
+  $K$ is measured by the probe, and the probe answers from the prior as much as from the text,
+  so a recovery-based retained set is prior-shaped whatever the summary holds: the clause would
+  have passed on the probe's habit of supplying prior-favoured answers and would not have
+  tested the stored state. Arm D's cycle-$K$ summaries are now coded against all four
+  candidates by the coders blind to $\hat P$ and to the target, and the clause requires the
+  same proper, non-empty upper set in both chains, with pairs that exercise no removal reported
+  as unexercised. Its null is exchangeability conditional on the carried set's size: exactly
+  one of the $\binom{4}{k}$ subsets of size $k$ is the prior's top $k$, so a chain lands on an
+  upper set with probability at most $1/4$ and a pair on the same top $k$ with at most $1/16$.
+  At 14 of 20 that puts $\alpha$ at $3.8 \times 10^{-13}$; power (.79) and the failure line are
+  unchanged, and `check_thresholds.py` recomputes the new null and row.
+- The four artifacts are verified against the deposit now, not only labelled as it. The
+  served archive's MD5 matches the record's (`abd0027d9c63f5b28450c7d51c85eaa4`, 1,589,955
+  bytes), and each of the two PDFs and two DOCX files is byte-identical to its member of that
+  archive. `DEPOSIT.md` records each file's size and SHA-256 as served, and
+  `check_thresholds.py` holds the four files to them whenever it runs against the released
+  tree, so a rebuild cannot pass as the deposited build; `build.py`'s post-build pass is
+  exempt (`--rebuilt`), since there the binaries are the ones it has just written. Power for 5c is now stated as assuming all twenty pairs exercise
+  the cutoff, and that sentence is anchored in the checker.
+- The PDFs and .docx files are not rebuilt here, and the tree now says so wherever they are
+  described: README, RELEASE_NOTES and `.zenodo.json` name them as the `v1.0.0` builds beside
+  the 1.1.0 sources, and `check_thresholds.py` holds those labels and the page counts beside
+  them to the files. Source counts are 7,490 words for the paper and 8,619 for S1; the page
+  counts are those of the PDFs in the tree, and `python build.py` followed by
+  `python make_docx.py` is what refreshes both.
+
+The paper is 7,490 words / 17 pp (was 7,015 / 17 pp); S1 is 8,619 words / 12 pp (was 7,508 / 12 pp).

@@ -1,6 +1,6 @@
 # Deposit record
 
-What was checked before this release could be deposited, how, and what a reviewer can
+What was checked before this release was deposited, how, and what a reviewer can
 re-run. Every figure names the tree it belongs to, so it can be checked against Git
 rather than against a page that may have been cached.
 
@@ -122,15 +122,71 @@ to, and `build.py` does not reproduce it. `check_metadata()` there enforces the 
 deposit requires and fails the build when one is missing or malformed, so the claims in
 this section are re-checked on every build rather than resting on a transcript.
 
+## The deposit
+
+The GitHub release was created on 29 November 2026 and Zenodo archived the tag from it.
+
+| | |
+| :---- | :---- |
+| Zenodo record | https://zenodo.org/records/24655063 |
+| Version DOI (this release) | `10.5281/zenodo.24655063` |
+| Concept DOI (all versions) | `10.5281/zenodo.24655062` |
+| Registered | 2026-11-29T15:24:50Z |
+| State | published, findable, open access |
+| Metadata | preprint; issued 2026-11-27; CC BY 4.0; `isDerivedFrom` the tag |
+| File | `nueraresearch/Restorage-Drift-v1.0.0.zip`, 1,589,955 bytes |
+| File MD5 | `abd0027d9c63f5b28450c7d51c85eaa4` |
+
+Zenodo serves GitHub's own archive of the tag, so the deposited file is the tree this
+record inventories, compressed by GitHub: 1,589,955 bytes against the table's 1,850,022
+uncompressed. The two figures describe the same files and are not meant to be equal. A
+listing of the served archive returns exactly the 22 paths in the table above, so the
+inventory can be checked against the deposit as well as against the tag.
+
+The version DOI names this release and is the one to cite; the concept DOI names the
+project and resolves to the newest version, which is what a later release is published
+under. The record is frozen at `v1.0.0`: later work takes a new version, it does not edit
+this one.
+
+## The built artifacts, as deposited
+
+The four binaries in a checkout of the tag are the archived bytes rather than a rebuild. Each
+was compared with its member of the served archive on 29 November 2026, after the archive's
+own MD5 matched both the record and the table above:
+
+| File | Bytes | SHA-256 |
+| :---- | ----: | :---- |
+| `Restorage Drift.pdf` | 664,538 | `8a4e25d827a83dbe4437a5582d8c433a79ceebc5ad0820c3605f4a0cc7c8b8c3` |
+| `Restorage Drift.docx` | 321,243 | `7294d424ba5c95bc9a1fbeae7bc6bc1b78fe5df93f59404b2a562295044efbb9` |
+| `Iterative-Summarization Protocol.pdf` | 273,793 | `1ff9d56bde52936cc33c8a3da6e7b07fbcdeef3a90ded1b8eb7dc43efca6c507` |
+| `Iterative-Summarization Protocol.docx` | 31,983 | `e4166932a6c3b35b8e54b669e119fd86eb2cbc8936c789a74f37de657c25b869` |
+
+Reproduce it on a machine holding the archive and a checkout:
+
+```sh
+md5sum nueraresearch-Restorage-Drift-v1.0.0.zip    # abd0027d9c63f5b28450c7d51c85eaa4
+unzip -p nueraresearch-Restorage-Drift-v1.0.0.zip "*/Restorage Drift.pdf" | sha256sum
+sha256sum "Restorage Drift.pdf"
+```
+
+`check_thresholds.py` holds each of the four files to its size and digest whenever the check
+runs against the released tree, so a rebuilt PDF cannot pass as the deposited one. `build.py`'s
+post-build pass is exempt — it passes `--rebuilt` — because there the files are the ones that
+build has just written, and the pre-build pass, which runs before anything is replaced, is
+where a stale artifact is caught. That is the intent: the table describes the deposit, not the
+working tree, and a rebuild changes it rather than matching it.
+
 ## What this record does not establish
 
-- Nothing here checks the deposit. The Zenodo record exists and holds this tree — DOI
-  10.5281/zenodo.24655063, version 1.0.0, one archive of 22 files — but the comparison was
-  made by hand: each file in the archive hashes to the same git blob as `v1.0.0` does.
-  `check_thresholds.py` verifies this table against the tag, not the tag against Zenodo, so a
-  deposit that drifted from the record would not fail the build. Re-run the hand comparison
-  after any re-deposit; `README.md` carries the citation.
-- The metadata check is static. It shows the file carries the required fields; it does not
-  show that Zenodo's servers accept the deposit. Only a sandbox deposit does that.
+- Only the four built artifacts are machine-checked against the deposit. The digests above hold
+  the two PDFs and two DOCX files to the deposited bytes, and the inventory is checked against
+  tag `v1.0.0`; the eighteen text files are compared against the tag alone, so a deposit that
+  drifted in those would not fail the build. The archive-wide comparison was made by hand, once,
+  and is re-run after any re-deposit.
+- The metadata check is static, and the record above is its receipt for `v1.0.0` only. It
+  shows the file carried the required fields before the deposit was made; it does not cover
+  a later edit to `.zenodo.json` until that edit is itself deposited.
 - An archive hash quoted from a dry-run transcript is not the hash GitHub serves, since it
   depends on the archive prefix and file timestamps. Compare the file list and the total.
+  The MD5 above is the served file's own checksum, read from the record rather than from a
+  dry run, so it is the exception to that caveat rather than an instance of it.

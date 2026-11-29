@@ -50,7 +50,7 @@ RESOURCE_TYPES = {"publication", "software", "dataset", "image", "other"}
 # differ. Pin the clock for the child processes (pdfTeX honours SOURCE_DATE_EPOCH),
 # then replace the /ID with a digest of the finished file so it depends on content
 # only. Override the epoch if a caller needs a different one.
-BUILD_EPOCH = 1795737600  # 2026-11-27T00:00:00Z, the release date
+BUILD_EPOCH = 1795910400  # 2026-11-29T00:00:00Z, the v1.1.0 release date
 ID_PATTERN = re.compile(rb"(/ID\s*\[\s*<)([0-9A-Fa-f]{32})(>\s*<)([0-9A-Fa-f]{32})(>\s*\])")
 
 
@@ -230,9 +230,11 @@ def main():
         note = "" if fixed else "  (no /ID found to normalise)"
         print(f"    -> {out.name}" + (f", {n} pages" if n else "") + note)
 
-    # With the PDFs rebuilt, the page counts every file quotes can be checked as well.
+    # With the PDFs rebuilt, the page counts every file quotes can be checked as well. The
+    # binaries are now this build's, not the deposit's, so --rebuilt tells the check to skip
+    # the deposit digests rather than fail on a legitimate rebuild.
     step("quoted counts")
-    rc = run([sys.executable, ROOT / "check_thresholds.py"])
+    rc = run([sys.executable, ROOT / "check_thresholds.py", "--rebuilt"])
     if rc.returncode != 0:
         print("a quoted count disagrees with the built document", file=sys.stderr)
         return rc.returncode
