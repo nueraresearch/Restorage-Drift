@@ -138,18 +138,17 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 
 | File | What it is |
 |---|---|
-| `Restorage Drift.md` | The theory paper, source text, 7,490 words |
-| `Restorage Drift.pdf` `.docx` | The paper as built at `v1.0.0`: 17 pp |
+| `Restorage Drift.md` | The theory paper, source text, 7,500 words |
+| `Restorage Drift.pdf` `.docx` | The paper as built at `v1.1.0`: 17 pp |
 | `Iterative-Summarization Protocol.md` | Supplementary Material S1, the proposed validation protocol, source text |
-| `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.0.0`: 12 pp |
+| `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.1.0`: 14 pp |
 | `DEPOSIT.md` | The archived tree, file by file, with byte sizes and reproduce commands |
 
-> **Build state.** The `.pdf` and `.docx` files here are the `v1.0.0` builds, the files in the
-> deposited record. They were not rebuilt at `v1.1.0`, so they carry the 1.0.0 version line and
-> predate the rewritten Section 5.2, Proposition 4 and S1's Prediction 5c. Their page counts
-> describe those files, not what a rebuild would produce; the word counts beside each Markdown
-> source are the 1.1.0 text. `python build.py` and `python make_docx.py` bring the artifacts into
-> line, and the version strings and counts move with that rebuild.
+> **Build state.** The `.pdf` and `.docx` files here are the `v1.1.0` builds: 17 pp for the paper
+> and 14 pp for S1, carrying the 1.1.0 version line and the rewritten Section 5.2, Proposition 4
+> with its corrected removal cycle, and S1's Prediction 5c. `python build.py` and
+> `python make_docx.py` reproduce them byte for byte, and `check_thresholds.py` holds them to the
+> sizes and digests `DEPOSIT.md` records. The frozen `v1.0.0` record keeps the earlier builds.
 
 ---
 
@@ -172,18 +171,19 @@ python tests/mutation_check.py    # 18 seeded faults; all must be caught (one ne
 python check_thresholds.py --counts
 ```
 
-That inventory check needs tag `v1.0.0` in the clone: it hashes every file `DEPOSIT.md` lists
+That inventory check needs tag `v1.1.0` in the clone: it hashes every file `DEPOSIT.md` lists
 and compares it with the tag's blob, and a clone without the tag **fails** rather than passing
 without a comparison — a shallow CI checkout is exactly the case that matters. Fetch it once
 with `git fetch --tags`, or, where the clone takes only one branch, with
-`git fetch origin refs/tags/v1.0.0:refs/tags/v1.0.0`. A checkout that carries no tags by design
+`git fetch origin refs/tags/v1.1.0:refs/tags/v1.1.0`. A checkout that carries no tags by design
 — a source archive downloaded from the record, say — opts out explicitly with `--no-archive`,
 which reports in its output that the comparison did not happen; `python build.py --no-archive`
 forwards the flag to both of its checker passes. Adding `--archive` goes further and
 re-downloads the served archive, checks its MD5 against the record's, and compares every member
-with the same rows.
+with the same rows; the record it reads is the frozen `v1.0.0` one, so in this tree it reports
+every member as differing until `v1.1.0` is deposited.
 
-Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 7,490 words, against a 7,500-word journal limit.
+Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 7,500 words, at the 7,500-word journal limit.
 
 A single file by hand:
 
@@ -234,7 +234,7 @@ The current public version is the Zenodo record, [10.5281/zenodo.24655063](https
 }
 ```
 
-Repository: https://github.com/nueraresearch/Restorage-Drift/tree/v1.0.0
+Repository: https://github.com/nueraresearch/Restorage-Drift/tree/v1.1.0
 
 ---
 

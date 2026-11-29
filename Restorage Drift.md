@@ -256,11 +256,11 @@ and the rule of Section 5.2 with floor $\theta$ removes $x$ at a finite cycle if
 
 $$P(x) < \theta^{(1-\alpha)/\beta}P(m).$$
 
-Where that holds, the removal cycle is the least $k \ge 0$ with $\alpha^{k}\left(r_N(x)-\rho(x)\right) < \log\theta - \rho(x)$, namely $0$ when $r_N(x) \le \rho(x)$ and otherwise
+Where that holds, the removal cycle is the least $k \ge 0$ with $\alpha^{k}\left(r_N(x)-\rho(x)\right) < \log\theta - \rho(x)$, namely $0$ when $r_N(x) < \log\theta$ and otherwise
 
-$$\left\lceil \frac{\log\left((\log\theta - \rho(x))/(r_N(x) - \rho(x))\right)}{\log\alpha} \right\rceil ;$$
+$$\max\left(0,\ \left\lfloor \frac{\log\left((\log\theta - \rho(x))/(r_N(x) - \rho(x))\right)}{\log\alpha} \right\rfloor + 1\right);$$
 
-where it fails, no cycle removes $x$.
+where it fails, no cycle removes $x$. The floor and increment follow the strict inequality.
 
 *Proof.* On a fixed support the update gives $r_{n+1}(x) = \alpha\, r_n(x) + \beta\log(P(x)/P(m))$, a contraction with fixed point $\rho(x)$ and error $\alpha^{n-N}(r_N-\rho)$, so $r_n(x)$ approaches $\rho(x)$ monotonically. The event $S_n(x) < \theta S_n(m)$ is $r_n(x) < \log\theta$, and its distance from the boundary is $(\rho(x)-\log\theta) + \alpha^{n-N}(r_N(x)-\rho(x))$, which is negative in the limit exactly when $\rho(x) < \log\theta$ and stays negative once it crosses. Exponentiating that inequality gives the cutoff. $\square$
 

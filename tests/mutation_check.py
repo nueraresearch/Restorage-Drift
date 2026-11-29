@@ -214,7 +214,7 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
     recorded = deposit_digest_row()
     if recorded is not None:
         out.append(("DEPOSIT inventory digest", DEPOSIT, recorded[0], recorded[1],
-                    ".gitignore: at v1.0.0 hashes to", ()))
+                    f".gitignore: at {deposit_ref()} hashes to", ()))
     archive = deposit_archive_md5()
     if archive is not None:
         out.append(("DEPOSIT archive MD5", DEPOSIT, archive[0], archive[1],
