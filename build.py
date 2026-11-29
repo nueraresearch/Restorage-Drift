@@ -180,6 +180,9 @@ def page_count(pdf):
 def main():
     global PANDOC
     skip_figs = "--skip-figures" in sys.argv
+    # A checkout without the tag cannot be compared with the deposit; --no-archive forwards
+    # that choice to the checker instead of failing every build made from a source archive.
+    archive_flag = ["--no-archive"] if "--no-archive" in sys.argv else []
     PANDOC = shutil.which("pandoc")
     if not PANDOC:
         print("pandoc not found on PATH", file=sys.stderr)
@@ -201,7 +204,7 @@ def main():
     print("    .zenodo.json: required fields present")
 
     step("derived numbers")
-    rc = run([sys.executable, ROOT / "check_thresholds.py", "--skip-pages"])
+    rc = run([sys.executable, ROOT / "check_thresholds.py", "--skip-pages", *archive_flag])
     if rc.returncode != 0:
         print("derived numbers disagree with their arithmetic - not building", file=sys.stderr)
         return rc.returncode
@@ -234,7 +237,7 @@ def main():
     # binaries are now this build's, not the deposit's, so --rebuilt tells the check to skip
     # the deposit digests rather than fail on a legitimate rebuild.
     step("quoted counts")
-    rc = run([sys.executable, ROOT / "check_thresholds.py", "--rebuilt"])
+    rc = run([sys.executable, ROOT / "check_thresholds.py", "--rebuilt", *archive_flag])
     if rc.returncode != 0:
         print("a quoted count disagrees with the built document", file=sys.stderr)
         return rc.returncode

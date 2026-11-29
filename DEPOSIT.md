@@ -46,7 +46,10 @@ Each row's SHA-256 is the digest of that file as served in the archive, so the t
 manifest of the deposit and not only a byte count. `check_thresholds.py` hashes every file at
 tag `v1.0.0` and compares it with its row, which needs no network; `python
 check_thresholds.py --archive` adds the served file itself, checking its MD5 against the
-record's and comparing all 22 members with these same rows.
+record's and comparing all 22 members with these same rows. A clone that does not hold the
+tag fails the check instead of passing without a comparison — shallow checkouts are the case
+that matters — and `--no-archive` is the explicit way to say the comparison is not being
+made, which the output then reports.
 
 The row for `DEPOSIT.md` is this file's own size in the tree, so the table and the total
 include the page that reports them. Line endings are fixed by `.gitattributes`, so the
@@ -188,6 +191,8 @@ working tree, and a rebuild changes it rather than matching it.
 - The whole tree is machine-checked against the deposit, but not against a re-deposit. All 22
   files are held to the digests above, against tag `v1.0.0` on every run and against the served
   archive under `--archive`, and the four binaries are additionally held from the working tree.
+  A checkout without the tag fails the check rather than skipping it: `git fetch --tags` is the
+  fix, and `--no-archive` the deliberate opt-out for a tree that carries no tags.
   What no check can notice is a new archive served at the same DOI: the MD5 it compares against
   is the one this table records, so a re-deposit is re-verified rather than assumed, by running
   `--archive` and updating these rows together.

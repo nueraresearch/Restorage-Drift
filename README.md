@@ -166,9 +166,20 @@ That rebuilds `Restorage Drift.pdf` and `Iterative-Summarization Protocol.pdf`. 
 ```bash
 python check_thresholds.py        # the numbers, the inventory, and every quoted count
 python check_thresholds.py --archive  # also re-download the served archive and hash every member
-python tests/mutation_check.py    # 11 seeded faults; all must be caught
+python tests/mutation_check.py    # 14 seeded faults; all must be caught (one needs the record reachable)
 python check_thresholds.py --counts
 ```
+
+That inventory check needs tag `v1.0.0` in the clone: it hashes every file `DEPOSIT.md` lists
+and compares it with the tag's blob, and a clone without the tag **fails** rather than passing
+without a comparison — a shallow CI checkout is exactly the case that matters. Fetch it once
+with `git fetch --tags`, or, where the clone takes only one branch, with
+`git fetch origin refs/tags/v1.0.0:refs/tags/v1.0.0`. A checkout that carries no tags by design
+— a source archive downloaded from the record, say — opts out explicitly with `--no-archive`,
+which reports in its output that the comparison did not happen; `python build.py --no-archive`
+forwards the flag to both of its checker passes. Adding `--archive` goes further and
+re-downloads the served archive, checks its MD5 against the record's, and compares every member
+with the same rows.
 
 Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 7,490 words, against a 7,500-word journal limit.
 

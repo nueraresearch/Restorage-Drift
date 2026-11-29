@@ -665,6 +665,16 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
   tree, so a rebuild cannot pass as the deposited build; `build.py`'s post-build pass is
   exempt (`--rebuilt`), since there the binaries are the ones it has just written. Power for 5c is now stated as assuming all twenty pairs exercise
   the cutoff, and that sentence is anchored in the checker.
+- A clone without tag `v1.0.0` now fails the archive check instead of passing it: a shallow
+  CI checkout was reporting nothing and exiting 0. `git fetch --tags` supplies the tag, and
+  `--no-archive` (forwarded by `build.py`) is the explicit opt-out, which the output names.
+  `tests/mutation_check.py` gains seeded faults for the inventory digest and the archive MD5,
+  so the harness breaks both new guards and reports a miss if either stops being checked. The
+  reproduce block is now held to its own table without the draft on the machine, which is what
+  lets that seeded fault run offline, and 5c no longer repeats Section 8's tie-rule phrase — a
+  second copy of the anchor let the tie-rule fault hide behind it. A fourth fault repoints the
+  inventory's ref at a tag that does not exist, so the missing-tag failure is proved rather
+  than assumed, and `README.md` records the requirement, the fetch and the opt-out.
 - The deposit is verified whole rather than by its four binaries. `DEPOSIT.md`'s inventory now
   carries each of the 22 files' SHA-256 as served, `check_thresholds.py` compares all 22 against
   tag `v1.0.0`, and `--archive` re-downloads the served file, checks its MD5 against the
@@ -673,8 +683,8 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
 - The PDFs and .docx files are not rebuilt here, and the tree now says so wherever they are
   described: README, RELEASE_NOTES and `.zenodo.json` name them as the `v1.0.0` builds beside
   the 1.1.0 sources, and `check_thresholds.py` holds those labels and the page counts beside
-  them to the files. Source counts are 7,490 words for the paper and 8,619 for S1; the page
+  them to the files. Source counts are 7,490 words for the paper and 8,621 for S1; the page
   counts are those of the PDFs in the tree, and `python build.py` followed by
   `python make_docx.py` is what refreshes both.
 
-The paper is 7,490 words / 17 pp (was 7,015 / 17 pp); S1 is 8,619 words / 12 pp (was 7,508 / 12 pp).
+The paper is 7,490 words / 17 pp (was 7,015 / 17 pp); S1 is 8,621 words / 12 pp (was 7,508 / 12 pp).

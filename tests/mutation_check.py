@@ -32,8 +32,8 @@ MANIFEST = ROOT / "registration-pack" / "pilot" / "items.real.manifest.json"
 CHECKER = ROOT / "check_thresholds.py"
 
 
-def run_checker() -> tuple[int, str]:
-    proc = subprocess.run([sys.executable, str(CHECKER), "--skip-pages"], cwd=ROOT,
+def run_checker(*flags: str) -> tuple[int, str]:
+    proc = subprocess.run([sys.executable, str(CHECKER), "--skip-pages", *flags], cwd=ROOT,
                           capture_output=True, text=True, encoding="utf-8",
                           env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     return proc.returncode, proc.stdout + proc.stderr
@@ -79,7 +79,7 @@ def inventory_row() -> tuple[str, str] | None:
     text = DEPOSIT.read_text(encoding="utf-8")
     for line in text.splitlines():
         stripped = line.strip()
-        if not stripped.startswith("| `") or stripped.count("|") != 3:
+        if not stripped.startswith("| `") or stripped.count("|") < 3:
             continue
         name = stripped.split("`")[1]
         size = stripped.split("|")[2].strip()
@@ -91,38 +91,79 @@ def inventory_row() -> tuple[str, str] | None:
     return None
 
 
-def mutations() -> list[tuple[str, Path, str, str, str]]:
-    """(title, file, old, new, the text the checker must print)."""
+def deposit_digest_row() -> tuple[str, str] | None:
+    """A text file's recorded SHA-256, and the same digest with one hex digit flipped.
+
+    Read from DEPOSIT.md rather than written here: a hard-coded digest stops matching the
+    moment the table is regenerated, and this mutation would then skip exactly when the
+    digest guard is the thing that needs testing.
+    """
+    m = re.search(r"^\| `\.gitignore` \| [\d,]+ \| `([0-9a-f]{64})` \|$",
+                  DEPOSIT.read_text(encoding="utf-8"), re.M)
+    if not m:
+        return None
+    digest = m.group(1)
+    flipped = ("0" if digest[0] != "0" else "1") + digest[1:]
+    return f"`{digest}`", f"`{flipped}`"
+
+
+def deposit_archive_md5() -> tuple[str, str] | None:
+    """The archive's recorded MD5, and the same value with one hex digit flipped."""
+    m = re.search(r"^\| File MD5 \| `([0-9a-f]{32})` \|$",
+                  DEPOSIT.read_text(encoding="utf-8"), re.M)
+    if not m:
+        return None
+    md5 = m.group(1)
+    flipped = ("0" if md5[0] != "0" else "1") + md5[1:]
+    return f"`{md5}`", f"`{flipped}`"
+
+
+def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
+    """(title, file, old, new, the text the checker must print, extra checker flags)."""
     out = [
-        ("S1 control byte", S1, "\\alpha", "\x07alpha", "control byte"),
+        ("S1 control byte", S1, "\\alpha", "\x07alpha", "control byte", ()),
         ("7.1 alpha quote", S1, r"at $\alpha = .040$", r"at $\alpha = .052$",
-         "alpha for 26 of 40"),
+         "alpha for 26 of 40", ()),
         ("P1 loses its contrast", S1, "two named answers", "two answers",
-         "names the two answers"),
-        ("7.1 loses the argument", S1, "equal footing", "equal terms", "equal footing"),
+         "names the two answers", ()),
+        ("7.1 loses the argument", S1, "equal footing", "equal terms", "equal footing", ()),
         ("7.1 zero-rate paragraph", S1, "**Why one half, and not zero.**", "**Why one half.**",
-         "zero no-effect rate is missing"),
+         "zero no-effect rate is missing", ()),
         ("item-level rule loses its replicate count", S1,
          "mean of its ten chains' terminal distributions",
          "mean of its chains' terminal distributions",
-         "item-level rule for the modal answer"),
+         "item-level rule for the modal answer", ()),
         ("tie rule removed", S1, "tie for the largest share", "tie for the largest count",
-         "tie rule"),
+         "tie rule", ()),
     ]
     row = inventory_row()
     if row is not None:
         out.append(("DEPOSIT inventory row", DEPOSIT, f"| {row[0]} |", f"| {row[1]} |",
-                    "DEPOSIT.md:"))
+                    "DEPOSIT.md:", ()))
     digest = digest_mutation()
     if digest is not None:
         out.append(("DEPOSIT reproduce digest", DEPOSIT, digest[0], digest[1],
-                    "reproduce block prints"))
+                    "reproduce block prints", ()))
+    recorded = deposit_digest_row()
+    if recorded is not None:
+        out.append(("DEPOSIT inventory digest", DEPOSIT, recorded[0], recorded[1],
+                    ".gitignore: at v1.0.0 hashes to", ()))
+    archive = deposit_archive_md5()
+    if archive is not None:
+        out.append(("DEPOSIT archive MD5", DEPOSIT, archive[0], archive[1],
+                    "the served file hashes to", ("--archive",)))
+    ref = "git ls-tree -r --long v1.0.0"
+    if ref in DEPOSIT.read_text(encoding="utf-8"):
+        # The guard that matters most is the one that fires when the comparison cannot happen:
+        # point the ref at a tag that does not exist and the check must fail, not skip.
+        out.append(("DEPOSIT tag absent", DEPOSIT, ref, "git ls-tree -r --long v0.0.0-missing",
+                    "so none of the deposit has been verified", ()))
     if DRAFT.exists():
         out.append(("draft names a bare items.jsonl", DRAFT, "**Item set.**",
-                    "**Item set.** `items.jsonl`.", "names a bare"))
+                    "**Item set.** `items.jsonl`.", "names a bare", ()))
     if MANIFEST.exists():
         out.append(("item-set manifest digest", MANIFEST, '"sha256": "8', '"sha256": "7',
-                    "registration pack"))
+                    "registration pack", ()))
     return out
 
 
@@ -141,9 +182,21 @@ def main() -> int:
         return 2
     print("baseline: checker exits 0")
 
+    selected = [m for m in mutations() if not only or only in m[0]]
+    reachable = True
+    if any("--archive" in m[5] for m in selected):
+        # The archive's own bytes can only be checked over the network. Probe once, so an
+        # unreachable record is reported as a skip rather than masquerading as a caught fault.
+        _, probe = run_checker("--archive")
+        if "could not be read" in probe:
+            reachable = False
+            print("archive: the record could not be reached - network-dependent mutations skip")
+
     caught = missed = skipped = 0
-    for title, path, old, new, expect in mutations():
-        if only and only not in title:
+    for title, path, old, new, expect, flags in selected:
+        if "--archive" in flags and not reachable:
+            print(f"  {title}: skipped (no network)")
+            skipped += 1
             continue
         if not path.exists():
             print(f"  {title}: skipped (file absent)")
@@ -155,7 +208,7 @@ def main() -> int:
             skipped += 1
             continue
         try:
-            rc, out = run_checker()
+            rc, out = run_checker(*flags)
         finally:
             path.write_bytes(backup)
         hit = [ln.strip() for ln in out.splitlines() if expect in ln]

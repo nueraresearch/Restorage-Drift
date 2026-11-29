@@ -1059,7 +1059,7 @@ ARCHIVE_FILE = re.compile(r"^\| File \| `([^`]+\.zip)`, ([\d,]+) bytes \|$", re.
 ARCHIVE_MD5 = re.compile(r"^\| File MD5 \| `([0-9a-f]{32})` \|$", re.M)
 
 
-def check_archive(fetch: bool = False) -> list[str]:
+def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
     """Every member of the deposit must hold the bytes the inventory records for it.
 
     Against git the reference is the tag: a tree tagged differently from the one that was
@@ -1067,7 +1067,15 @@ def check_archive(fetch: bool = False) -> list[str]:
     no network. `--archive` adds the other end of the chain - it downloads the served file,
     checks its MD5 against the record's, and holds every member to the same rows - so
     archive, table and tag are verified against each other rather than one against itself.
+
+    A clone that cannot supply the tag fails rather than passing without a comparison: a
+    shallow CI checkout is exactly the case where the check would otherwise report nothing
+    and exit 0. `--no-archive` is the explicit way out for a checkout that carries no tags
+    by design, and it says in the output that the comparison did not happen.
     """
+    if skip:
+        print("    (archive not checked: --no-archive)")
+        return []
     if not DEPOSIT_DOC.exists():
         print("    (no DEPOSIT.md - archive not checked)")
         return []
@@ -1084,11 +1092,14 @@ def check_archive(fetch: bool = False) -> list[str]:
 
     if subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=ROOT,
                       capture_output=True).returncode != 0:
-        print("    (not a git checkout - archive not compared with the tag)")
+        out.append("archive: not a git checkout, so the deposit cannot be compared with the "
+                   f"tag; run from a clone (`git fetch --tags`) or pass --no-archive to skip "
+                   "the comparison deliberately")
     elif subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
                         cwd=ROOT, capture_output=True).returncode != 0:
-        print(f"    ({ref} is not in this clone - run `git fetch --tags` to compare the "
-              "archive with the tag)")
+        out.append(f"archive: tag {ref} is not in this clone, so none of the deposit has been "
+                   "verified; run `git fetch --tags` (or pass --no-archive to skip the "
+                   "comparison deliberately)")
     else:
         compared_with_tag = True
         listing = subprocess.run(["git", "ls-tree", "-r", "--name-only", ref], cwd=ROOT,
@@ -1155,6 +1166,35 @@ def check_archive(fetch: bool = False) -> list[str]:
 
     if not out and compared_with_tag and not fetch:
         print(f"    archive: {len(rows)} members match {ref}")
+    return out
+
+
+def check_reproduce_block() -> list[str]:
+    """The reproduce block's comments must print the values the table above records.
+
+    The block and the table are both in DEPOSIT.md, so they can be held to each other with no
+    working file present - which is how they drifted apart once before, and why this guard
+    must not live inside the draft-only check. Where the draft is on the machine its digest is
+    checked against the file as well.
+    """
+    if not DEPOSIT_DOC.exists():
+        return []
+    text = DEPOSIT_DOC.read_text(encoding="utf-8")
+    row = re.search(r"^\| SHA-256 \| `([0-9a-f]{64})` \|$", text, re.M)
+    size = re.search(r"^\| Bytes \| ([\d,]+) \|$", text, re.M)
+    out: list[str] = []
+    m = re.search(r'sha256sum "Registration Fields Draft\.md"\s+# ([0-9a-f]{8})', text)
+    if not m:
+        out.append("DEPOSIT.md: the reproduce block no longer prints the digest")
+    elif row and not row.group(1).startswith(m.group(1)):
+        out.append(f"DEPOSIT.md: the reproduce block prints {m.group(1)}..., "
+                   f"the table records {row.group(1)[:8]}...")
+    m = re.search(r'wc -c < "Registration Fields Draft\.md"\s+# (\d+)', text)
+    if not m:
+        out.append("DEPOSIT.md: the reproduce block no longer prints the byte count")
+    elif size and int(m.group(1)) != int(size.group(1).replace(",", "")):
+        out.append(f"DEPOSIT.md: the reproduce block prints {m.group(1)} bytes, "
+                   f"the table records {size.group(1)}")
     return out
 
 
@@ -1338,7 +1378,8 @@ def main() -> int:
     problems.extend(check_item_set_names())
     problems.extend(check_deposit_inventory())
     problems.extend(check_binaries("--rebuilt" not in flags))
-    problems.extend(check_archive("--archive" in flags))
+    problems.extend(check_archive("--archive" in flags, "--no-archive" in flags))
+    problems.extend(check_reproduce_block())
     problems.extend(check_analysis_specs(text))
     problems.extend(check_quotes("--skip-pages" not in flags))
 
