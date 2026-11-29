@@ -8,7 +8,7 @@ rather than against a page that may have been cached.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **22 files,
-1,849,592 bytes**:
+1,850,022 bytes**:
 
 | File | Bytes |
 | :---- | ----: |
@@ -21,8 +21,8 @@ without anything untracked or ignored. This release's tree is **22 files,
 | `Iterative-Summarization Protocol.md` | 44,448 |
 | `Iterative-Summarization Protocol.pdf` | 273,793 |
 | `LICENSE` | 3,009 |
-| `README.md` | 6,623 |
-| `RELEASE_NOTES.md` | 3,293 |
+| `README.md` | 6,860 |
+| `RELEASE_NOTES.md` | 3,486 |
 | `Restorage Drift.docx` | 321,243 |
 | `Restorage Drift.md` | 50,120 |
 | `Restorage Drift.pdf` | 664,538 |
@@ -34,7 +34,7 @@ without anything untracked or ignored. This release's tree is **22 files,
 | `figures/make_figures.py` | 12,184 |
 | `make_docx.py` | 7,829 |
 | `tests/mutation_check.py` | 7,256 |
-| **Total** | **1,849,592** |
+| **Total** | **1,850,022** |
 
 Reproduce the count and the total:
 
