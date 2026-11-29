@@ -1253,8 +1253,86 @@ def check_analysis_specs(text: str) -> list[str]:
     return out
 
 
+INVENTORY_TABLE = re.compile(
+    r"\| File \| Bytes \| SHA-256 \|\n\| :---- \| ----: \| :---- \|\n(?:\|.*\n)+")
+
+
+def print_inventory(ref: str) -> int:
+    """Print the inventory table for a tag, ready to paste into DEPOSIT.md.
+
+    Generating this by hand meant `git ls-tree`, a `cat-file` per file, a sum, and then
+    iterating `DEPOSIT.md`'s own row because the table states the size of the file that
+    carries it. The rows and the total come from the tag; the carrying row is solved against
+    this file, so the table is pasted once rather than written, measured and written again.
+    """
+    if subprocess.run(["git", "rev-parse", "--verify", "-q", f"refs/tags/{ref}^{{commit}}"],
+                      cwd=ROOT, capture_output=True).returncode != 0:
+        print(f"inventory: {ref} is not a tag in this clone, so a table generated from it "
+              "would not describe a deposit")
+        return 1
+    listing = subprocess.run(["git", "ls-tree", "-r", "--long", ref], cwd=ROOT,
+                             capture_output=True, text=True)
+    if listing.returncode != 0:
+        print(f"inventory: {ref} could not be read")
+        return 1
+    files: list[tuple[str, int]] = []
+    for line in listing.stdout.splitlines():
+        meta, path = line.split("\t", 1)
+        files.append((path, int(meta.split()[3])))
+    text = DEPOSIT_DOC.read_text(encoding="utf-8")
+    # Two tables in this file use the same header - the inventory and the four built files - so
+    # the inventory is the one whose body names the carrying file.
+    tables = [m for m in INVENTORY_TABLE.finditer(text) if f"`{CARRYING_FILE}`" in m.group(0)]
+    if len(tables) != 1:
+        print("inventory: DEPOSIT.md's inventory table could not be located unambiguously, so "
+              "the carrying row cannot be set at its fixed point")
+        return 1
+    table = tables[0]
+    tag_sizes = dict(files)
+    if CARRYING_FILE not in tag_sizes:
+        print(f"inventory: {ref} does not contain {CARRYING_FILE}")
+        return 1
+    base = sum(size for path, size in files if path != CARRYING_FILE)
+    digests = {path: hashlib.sha256(
+                   subprocess.run(["git", "cat-file", "blob", f"{ref}:{path}"], cwd=ROOT,
+                                  capture_output=True).stdout).hexdigest()
+               for path, _ in files if path != CARRYING_FILE}
+
+    def block(size: int) -> str:
+        rows = [f"| `{path}` | {(size if path == CARRYING_FILE else held):,} | "
+                f"{'—' if path == CARRYING_FILE else chr(96) + digests[path] + chr(96)} |"
+                for path, held in files]
+        return ("| File | Bytes | SHA-256 |\n| :---- | ----: | :---- |\n"
+                + "\n".join(rows) + "\n" + f"| **Total** | **{base + size:,}** | |\n")
+
+    size = tag_sizes[CARRYING_FILE]
+    for _ in range(12):
+        grown = len((text[:table.start()] + block(size) + text[table.end():]).encode())
+        if grown == size:
+            break
+        size = grown
+    else:
+        print(f"inventory: the carrying row did not settle (last tried {size:,} bytes)")
+        return 1
+    print(block(size))
+    print(f"# {len(files)} files, {base + size:,} bytes")
+    if size == tag_sizes[CARRYING_FILE]:
+        print(f"# DEPOSIT.md's row already agrees with {ref} at {size:,} bytes")
+    else:
+        print(f"# DEPOSIT.md's row is {size:,} bytes at its fixed point; {ref} holds "
+              f"{tag_sizes[CARRYING_FILE]:,}, so paste, amend, and move the tag")
+    return 0
+
+
 def main() -> int:
-    flags = {a for a in sys.argv[1:] if a.startswith("--")}
+    argv = sys.argv[1:]
+    flags = {a for a in argv if a.startswith("--")}
+    if "--inventory" in flags:
+        i = argv.index("--inventory")
+        if i + 1 == len(argv) or argv[i + 1].startswith("--"):
+            print("inventory: --inventory needs a tag, e.g. --inventory v1.1.0")
+            return 2
+        return print_inventory(argv[i + 1])
     if "--counts" in flags:
         for label, src, pdf in (("paper", PAPER_MD, PAPER_PDF), ("S1", PROTOCOL, S1_PDF)):
             pages = page_count(pdf)

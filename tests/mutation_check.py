@@ -121,6 +121,16 @@ def deposit_self_digest() -> tuple[str, str] | None:
             f"| `DEPOSIT.md` | {m.group(1)} | `{'0' * 64}` |")
 
 
+def inventory_header() -> tuple[str, str] | None:
+    """The inventory table's header row, which the generator needs to recognise the table."""
+    header = "| File | Bytes | SHA-256 |"
+    if header not in DEPOSIT.read_text(encoding="utf-8"):
+        return None
+    # The artifact table repeats this header further down; `apply` replaces the first
+    # occurrence, and the inventory table is the one above it.
+    return header, "| File | Size | SHA-256 |"
+
+
 def deposit_ref() -> str:
     """The tag DEPOSIT.md's inventory describes, read from its own reproduce line.
 
@@ -188,6 +198,12 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
         out.append(("DEPOSIT tag absent", DEPOSIT, f"git ls-tree -r --long {ref}",
                     "git ls-tree -r --long v0.0.0-missing",
                     "so none of the deposit has been verified", ()))
+    header = inventory_header()
+    if header is not None:
+        # `--inventory` prints a table sized for the file it will be pasted into, so without
+        # the table's header it must refuse rather than print a carrying row it cannot solve.
+        out.append(("DEPOSIT inventory header", DEPOSIT, header[0], header[1],
+                    "carrying row cannot be set", ("--inventory", ref)))
     if DRAFT.exists():
         out.append(("draft names a bare items.jsonl", DRAFT, "**Item set.**",
                     "**Item set.** `items.jsonl`.", "names a bare", ()))
