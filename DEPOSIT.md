@@ -124,9 +124,12 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## What this record does not establish
 
-- No deposit has been made and no DOI exists. A DOI is minted when the GitHub release is
-  created and the Zenodo record is published; until then the citation in `README.md` points
-  at the repository and its tag.
+- Nothing here checks the deposit. The Zenodo record exists and holds this tree — DOI
+  10.5281/zenodo.24655063, version 1.0.0, one archive of 22 files — but the comparison was
+  made by hand: each file in the archive hashes to the same git blob as `v1.0.0` does.
+  `check_thresholds.py` verifies this table against the tag, not the tag against Zenodo, so a
+  deposit that drifted from the record would not fail the build. Re-run the hand comparison
+  after any re-deposit; `README.md` carries the citation.
 - The metadata check is static. It shows the file carries the required fields; it does not
   show that Zenodo's servers accept the deposit. Only a sandbox deposit does that.
 - An archive hash quoted from a dry-run transcript is not the hash GitHub serves, since it

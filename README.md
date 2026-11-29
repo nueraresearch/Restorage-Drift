@@ -1,82 +1,220 @@
-# Restorage Drift
+<div align="center">
 
-**A theory of information state evolution under repeated compression and reconstruction.**
+# 🧠 Restorage Drift
 
-J.B.T. Beebe · ORCID [0009-0009-2394-9714](https://orcid.org/0009-0009-2394-9714)
+### A Theory of Information State Evolution Under Repeated Compression and Reconstruction
+
+**A conditional theory of what repeated compression, reconstruction and re-storage do to an information state — and a pre-registration-ready protocol for testing it.**
+
+[![Version: 1.0.0](https://img.shields.io/badge/version-1.0.0-blue.svg?style=flat-square)](CHANGELOG.md)
+[![License: CC BY 4.0](https://img.shields.io/badge/license-CC--BY--4.0-green.svg?style=flat-square)](LICENSE)
+[![Status: Conceptual Theory](https://img.shields.io/badge/status-conceptual_theory-orange.svg?style=flat-square)](#-what-is-established-vs-not-established)
+[![Data: None](https://img.shields.io/badge/empirical_data-none-lightgrey.svg?style=flat-square)](#notice)
+[![Manuscript: PDF | DOCX](https://img.shields.io/badge/manuscript-PDF%20%7C%20DOCX%20verified-brightgreen.svg?style=flat-square)](DEPOSIT.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24655063.svg)](https://doi.org/10.5281/zenodo.24655063)
+
+[**Paper (PDF)**](Restorage%20Drift.pdf) &nbsp;|&nbsp;
+[**Paper (Markdown)**](Restorage%20Drift.md) &nbsp;|&nbsp;
+[**Protocol S1 (PDF)**](Iterative-Summarization%20Protocol.pdf) &nbsp;|&nbsp;
+[**Zenodo Record**](https://doi.org/10.5281/zenodo.24655063) &nbsp;|&nbsp;
+[**Deposit Manifest**](DEPOSIT.md) &nbsp;|&nbsp;
+[**Citation**](#-citation)
+
+J.B.T. Beebe · ORCID [0009-0009-2394-9714](https://orcid.org/0009-0009-2394-9714) · Nuera RDL, Monte Vista, Colorado
 
 Version 1.0.0 — 27 November 2026. Preprint; not peer reviewed.
 
-## What this is
+---
 
-Restorage Drift is a proposed theoretical framework, not an established scientific result. It advances the hypothesis that repeated cycles of compression, reconstruction, and re-storage produce structured information-state evolution under resource constraints, including threshold transitions and attractor convergence.
+</div>
 
-**No empirical data are reported in this release.** Cross-system application — to human memory, organizations, cultural transmission, or artificial systems — remains a hypothesis requiring independent empirical investigation. Nothing in this repository is evidence for the framework.
+> **Notice — 27 November 2026:** This repository holds a Version `1.0.0` theory paper and a proposed validation protocol. It states mechanisms and conditional results, and specifies the experiment that would test them. **No empirical data are reported, and no study has been run.** Cross-system application — to human memory, organizations, cultural transmission, or artificial systems — is a hypothesis throughout. Nothing here is evidence for the framework.
 
-## What is claimed as new
+---
 
-Convergence of iterated transmission on a learner's prior is not new: Griffiths and Kalish (2007) established it for iterated Bayesian learning, and Kirby, Dowman and Griffiths (2007) showed that the transmission bottleneck, rather than prior strength, governs how far the outcome departs from unbiased copying.
+## 🧠 The question
 
-What this paper claims is narrower. It separates three things that a single measure confounds: which candidates a system can still represent, how much evidence survives for each, and how much reconstructed probability each receives. Two compression pathways are modelled apart — irreversible removal of candidates and decay of evidence below an availability threshold — and only the third operation is reconstruction. Under stated conditions the active candidate set is nested and eventually stabilizes; once it does, the reconstructed distribution converges to a power-weighted prior restricted to the survivors. Two systems with the same prior and parameters therefore reach different attractors if their compressions removed different candidates. The model yields three distinguishable outcomes — gradual probability drift, direct representational loss, and delayed evidence-mediated loss — which reach a prior-dominated terminus that differs in which candidates survive, and which a terminal measurement alone need not distinguish. Section 5.8 records why the fixed-*k* truncation used in earlier drafts cannot produce the second or third: with positive retained weights it selects a support once and then does nothing.
+A system that compresses, reconstructs and stores again is usually measured once, at the end. That terminal measurement conflates several things that can happen on the way there, and it cannot tell a system whose candidates survived from one whose reconstruction filled the gap.
 
-## Contents
+**The question:** under fixed resource constraints, what does an information state do across repeated cycles of removal, evidence decay and prior-weighted reconstruction — and which of those operations is responsible for which outcome?
+
+```
+[ Store ] ──▶ [ Compress ] ──▶ [ Reconstruct ] ──▶ [ Re-storage ]
+                   │                    │                  │
+            candidates removed   evidence decayed     prior-weighted
+                   └──────────────┬─────────────────────┘
+                                  ▼
+                    [ Evolved information state ]
+                                  │
+              ┌───────────────────┼────────────────────┐
+              ▼                   ▼                    ▼
+      gradual probability   direct representational   delayed evidence-
+           drift                   loss               mediated loss
+```
+
+---
+
+## ⚖️ What is claimed as new — and what is not
+
+Convergence of iterated transmission on a learner's prior is not new. Griffiths and Kalish (2007) established it for iterated Bayesian learning, and Kirby, Dowman and Griffiths (2007) showed that the transmission bottleneck, rather than prior strength, governs how far the outcome departs from unbiased copying. **Neither result is claimed here.**
+
+What the paper claims is narrower, and conditional:
+
+| Operation | What it does | Where it sits |
+| :--- | :--- | :--- |
+| **Direct removal** | Deletes candidates outright | Irreversible; the support shrinks |
+| **Evidence decay** | Drops evidence below an availability threshold | Reversible in principle, lossy in practice |
+| **Reconstruction** | Refills the distribution from a power-weighted prior over survivors | The only operation that is reconstruction |
+
+Under stated conditions the active candidate set is nested and eventually stabilizes; once it does, the reconstructed distribution converges to a power-weighted prior **restricted to the survivors**. Two systems with the same prior and parameters therefore reach different attractors if their compressions removed different candidates — which is what makes the attractor depend on history rather than on the prior alone.
+
+Section 5.5 attributes the convergence itself to Griffiths & Kalish (2007) and claims only the restriction of that limit to the surviving support. Section 5.8 records why the fixed-*k* truncation used in earlier drafts cannot produce the second or third outcome: with positive retained weights it selects a support once and then does nothing.
+
+---
+
+## 🔁 The model, in two figures
+
+<div align="center">
+
+<img src="figures/fig1-cycle.png" alt="Figure 1: the operational cycle, with re-storage highlighted" width="620"/>
+
+*Figure 1 — the operational cycle. Re-storage, not compression, is what makes the process iterative.*
+
+<br/>
+
+<img src="figures/fig2-drift.png" alt="Figure 2: prior-weighted reweighting on a fixed support at two reconstruction settings" width="620"/>
+
+*Figure 2 — prior-weighted reweighting on a fixed support, at two reconstruction settings.*
+
+</div>
+
+Both figures are drawn by `figures/make_figures.py` at the parameters stated in the paper. They plot the model's own arithmetic, not data.
+
+---
+
+## ✅ What is established vs. not established
+
+| Dimension | Established in Version `1.0.0` | Not established / requires empirical work |
+| :--- | :--- | :--- |
+| **Formal structure** | Separation of removal, evidence decay and reconstruction into three operations on one state | That any observed system behaves this way |
+| **Derived results** | Three conditional results for a finite candidate universe: nested active support, finite support stabilization, convergence to a restricted power-weighted prior | That the conditions hold in any real compression pipeline |
+| **Distinguishability** | Three outcomes — gradual probability drift, direct representational loss, delayed evidence-mediated loss — that a terminal measurement need not separate | That the three are separable in practice, at achievable sample sizes |
+| **Testability** | S1 specifies a run with controls the framework cannot survive without, and a pre-specified analysis | Any chain having been run |
+
+---
+
+## 🧪 How the framework could fail
+
+Section 7 lists four conditions that would undermine it:
+
+1. No measurable drift under strict resource constraints.
+2. Drift that is white-noise divergence with no relation to priors.
+3. No convergence or threshold behaviour across compression modes.
+4. Chains sharing a prior that converge on different attractors.
+
+S1 specifies the test. Two of its arms are controls the framework cannot survive without — **verbatim transport** (compression is not the mechanism) and **star topology** (re-storage is not the mechanism) — and a third separates instant from gradual drift.
+
+---
+
+## 📂 Repository contents
+
+```text
+├── Restorage Drift.md / .pdf / .docx     # The theory paper
+├── Iterative-Summarization Protocol.*    # Supplementary Material S1: the test protocol
+├── figures/
+│   ├── fig1-cycle.png                    # The operational cycle, re-storage highlighted
+│   ├── fig2-drift.png                    # Prior-weighted reweighting, two settings
+│   └── make_figures.py                   # Draws both, at the paper's parameters
+├── build.py                              # Rebuilds both PDFs; runs the checker first
+├── make_docx.py                          # Rebuilds the .docx files with fixed table geometry
+├── fig-header.tex                        # LaTeX header shared by both PDF builds
+├── check_thresholds.py                   # Recomputes every derived number; fails on disagreement
+├── tests/mutation_check.py               # Confirms the checker still catches each seeded fault
+├── DEPOSIT.md                            # File inventory and reproduce commands
+├── CHANGELOG.md                          # Version history, claim by claim
+├── .zenodo.json                          # Deposit metadata
+└── LICENSE                               # CC BY 4.0, with MIT for the scripts
+```
 
 | File | What it is |
 |---|---|
 | `Restorage Drift.md` `.pdf` `.docx` | The theory paper, 17 pp, 7,015 words |
-| `Iterative-Summarization Protocol.md` `.pdf` `.docx` | Supplementary Material S1: the proposed validation protocol |
-| `build.py` | Rebuilds the paper and S1 PDFs |
-| `make_docx.py` | Rebuilds the `.docx` files with fixed table geometry |
-| `fig-header.tex` | LaTeX header shared by both PDF builds |
-| `figures/fig1-cycle.png` | Figure 1: the operational cycle, with re-storage highlighted |
-| `figures/fig2-drift.png` | Figure 2: prior-weighted reweighting on a fixed support, at two reconstruction settings |
-| `figures/make_figures.py` | Draws both figures, at the parameters stated in the paper |
+| `Iterative-Summarization Protocol.md` `.pdf` `.docx` | Supplementary Material S1: the proposed validation protocol, 12 pp |
+| `DEPOSIT.md` | The archived tree, file by file, with byte sizes and reproduce commands |
 
-## Held outside this record
+---
 
-Two working documents are in neither this repository nor its `v1.0.0` tag:
-
-- `Human Restorage Study.*` — human-study design, v1.2. Uncited by the paper; its own header says it is not a supplement.
-- `Registration Fields Draft.md` — draft OSF preregistration fields, derived from S1: its error ceilings, Holm family, count lines and design figures are the protocol's own values and are re-checked against it on every build made where the file exists. Three of its values were open — the model snapshot, the output archive, and the share of excluded chains at which an arm is declared compromised — and all three are now settled and stated by value: an open-weights snapshot pinned by revision string, one OSF project holding every artifact class, and a 10% share at which a compromised arm is flagged rather than voided. The file carries no proposal markers and is ready to file; it has not been filed. The exclusion rules themselves were never open: five objective clauses, three redraws, and no rule added after the first chain.
-
-## Build
+## 🛠️ Build and verification
 
 Requires Pandoc and a LaTeX distribution providing `pdflatex`.
 
-```
+```bash
 python build.py
 ```
 
-That rebuilds `Restorage Drift.pdf` and `Iterative-Summarization Protocol.pdf`. It first runs `check_thresholds.py`, which recomputes the protocol's derived numbers: every alpha, beta and power in Section 7.1 from that row's unit count, no-effect rate and line, and the Section 9 cost table's call counts, token estimates, band-share sensitivities and coding hours from the stated design. It stops the build when the table, the note beneath it, the prediction text or the design statements disagree with the arithmetic. Run it alone with `python check_thresholds.py`.
+That rebuilds `Restorage Drift.pdf` and `Iterative-Summarization Protocol.pdf`. It first runs `check_thresholds.py`, which recomputes the protocol's derived numbers: every alpha, beta and power in Section 7.1 from that row's unit count, no-effect rate and line, and the Section 9 cost table's call counts, token estimates, band-share sensitivities and coding hours from the stated design. It stops the build when the table, the note beneath it, the prediction text or the design statements disagree with the arithmetic.
+
+```bash
+python check_thresholds.py        # the numbers, the inventory, and every quoted count
+python tests/mutation_check.py    # 11 seeded faults; all must be caught
+python check_thresholds.py --counts
+```
+
+Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 7,015 words, against a 7,500-word journal limit.
 
 A single file by hand:
 
-```
+```bash
 pandoc "Restorage Drift.md" -o "Restorage Drift.pdf" \
   --pdf-engine=pdflatex --pdf-engine-opt=-interaction=nonstopmode \
   --pdf-engine-opt=-halt-on-error --include-in-header fig-header.tex \
   -V geometry:margin=1in -V fontsize=11pt
 ```
 
-Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace:
+---
 
+## 🧾 Held outside this record
+
+Two working documents are in neither this repository nor its `v1.0.0` tag, and neither is cited by the paper:
+
+- `Human Restorage Study.*` — human-study design, v1.2. Its own header says it is not a supplement.
+- `Registration Fields Draft.md` — draft OSF preregistration fields, derived from S1: its error ceilings, Holm family, count lines and design figures are the protocol's own values and are re-checked against it on every build made where the file exists. Its three open values are settled: an open-weights snapshot pinned by provider, repository, revision, quantization and engine version; one OSF project holding every artifact class; and a 10% share at which a compromised arm is flagged rather than voided. The file carries no proposal markers and is ready to file; it has not been filed. The exclusion rules were never open: five objective clauses, three redraws, and no rule added after the first chain.
+
+---
+
+## 🏷️ Versioning policy
+
+Semantic versioning, with one exception: the record moves when **a claim, a threshold, or a `DEPOSIT.md` inventory line** moves — not when wording is polished.
+
+- **`MAJOR`** — a change to a stated result, or to the definition of an operation.
+- **`MINOR`** — new material that tests or extends the theory without altering it.
+- **`PATCH`** — corrections that leave every claim, threshold and inventory line where it was.
+
+Version `1.0.0` is the first published tree; `CHANGELOG.md` records each change and its reason.
+
+---
+
+## 📖 Citation
+
+The current public version is the Zenodo record, [10.5281/zenodo.24655063](https://doi.org/10.5281/zenodo.24655063), which holds this repository's 22-file tree at tag `v1.0.0` — every file in the archive hashes to the same blob as the tag. Cite as:
+
+```bibtex
+@article{beebe2026restorage,
+  author    = {Beebe, J.B.T.},
+  title     = {Restorage Drift: A Theory of Information State Evolution Under
+               Repeated Compression and Reconstruction},
+  journal   = {Nuera Research and Developmental Laboratories Preprints},
+  year      = {2026},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.24655063},
+  url       = {https://doi.org/10.5281/zenodo.24655063}
+}
 ```
-python check_thresholds.py --counts
-```
 
-The definition is locale-independent on purpose. GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 7,015 words, against a 7,500-word journal limit.
+Repository: https://github.com/nueraresearch/Restorage-Drift/tree/v1.0.0
 
-## How the framework could fail
+---
 
-Section 7 of the paper lists four conditions that would undermine it: no measurable drift under strict resource constraints; drift that is white-noise divergence with no relation to priors; no convergence or threshold behaviour across compression modes; and chains sharing a prior that converge on different attractors.
+## 📄 Licence
 
-S1 specifies the test. Two of its arms are controls the framework cannot survive without — verbatim transport (compression is not the mechanism) and star topology (re-storage is not the mechanism) — and a third separates instant from gradual drift.
-
-## Citation
-
-The current public version is this repository, at tag `v1.0.0`. No archived copy exists and no DOI has been minted, so cite the repository and the tag rather than a deposit; a DOI will be added here if one is created. Cite as:
-
-> Beebe, J.B.T. (2026). *Restorage Drift: A Theory of Information State Evolution Under Repeated Compression and Reconstruction* (Version 1.0.0) [Preprint]. https://github.com/nueraresearch/Restorage-Drift/tree/v1.0.0
-
-## Licence
-
-Everything here, and in the archived record, is CC BY 4.0. The build scripts are additionally available under MIT, at your option. See `LICENSE`.
+Everything here, and in the archived record, is **[CC BY 4.0](LICENSE)**. The build scripts are additionally available under MIT, at your option. See `LICENSE`.
