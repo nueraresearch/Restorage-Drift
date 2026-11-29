@@ -8,7 +8,7 @@ rather than against a page that may have been cached.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **24 files,
-1,893,195 bytes**:
+1,897,178 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
@@ -16,11 +16,11 @@ without anything untracked or ignored. This release's tree is **24 files,
 | `.gitignore` | 455 | `8518d42240c1c067b0e27fc1f71f24d4055119e82a66714c555ef07482b7e2c7` |
 | `.zenodo.json` | 2,578 | `73dc2e8735267ebc45a3fc5d8080bf11b5bc498fe8665075735404283f573c9a` |
 | `BUILDING.md` | 3,458 | `526fc6c8ed881bc03158d78264ccba4a20e896a5bb87098f5b0cec62706d42d2` |
-| `CHANGELOG.md` | 52,697 | `7f211d584836c156a566d22715fba836728e2dc71a3d7765cea31d86a41a39df` |
+| `CHANGELOG.md` | 53,348 | `b3bf6e50dbf111a1f354e9ed4303bedf73ca8d1b6885f61654b6981c0eea8498` |
 | `DEPOSIT.md` | 13,851 | — |
-| `Iterative-Summarization Protocol.docx` | 34,931 | `e4c8b37b4bb0d6422a1aaa9ee6256262ce38bfc717ad50bcf695f657bf84feab` |
-| `Iterative-Summarization Protocol.md` | 50,667 | `32aa08fb64e246a8bb178334122c8239ce4636f6dd13cf2d0385dceecdac2267` |
-| `Iterative-Summarization Protocol.pdf` | 260,378 | `3994067ac6c935336ed3ee1c19698236de6b07b7fb85939cf4f8ed9ee573b9ee` |
+| `Iterative-Summarization Protocol.docx` | 35,411 | `511728ef3126a0ff5b646f215ae79d2f6248e5072ce994e488e22f2e99f65847` |
+| `Iterative-Summarization Protocol.md` | 52,098 | `a2479b1f960fb6ae5e538b444dc6ad62a4a9ebb2b09d722b31b0ab637f5dfcf2` |
+| `Iterative-Summarization Protocol.pdf` | 261,799 | `19545b35f749001cc74c262b68cf7295f91b21f3ef8bc2bd0110e1a67df60e0e` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
 | `README.md` | 15,680 | `c95342d77319d169ac747c9a7df0a5cd2880658c04b0853dff5a4358eb1882e6` |
 | `RELEASE_NOTES.md` | 4,429 | `e512a3a71e1e40d5337404fd7762211ff97e05b27906001fcfad23b23772552a` |
@@ -36,7 +36,7 @@ without anything untracked or ignored. This release's tree is **24 files,
 | `make_docx.py` | 7,829 | `da46066aabd2f9396aa38ad6c9eee4ac9bb26a9867f6c357d64fcbcd44f3f98e` |
 | `tests/mutation_check.py` | 17,074 | `31721a48a1abf4303a282e7e1a6cb6749e9fc6d2cb346092003baee16d788b12` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **1,893,195** | |
+| **Total** | **1,897,178** | |
 
 Reproduce the count and the total:
 
@@ -192,8 +192,8 @@ the tag.
 | :---- | ----: | :---- |
 | `Restorage Drift.pdf` | 634,305 | `4e6d710f28d0b3273c0bce9fdf034a19cb7e2ce83623e589fbc90fb5a2b40b12` |
 | `Restorage Drift.docx` | 323,359 | `3044f8721bffba447006bfbff71204c3fe3fbf62b16707f5956cae5622dd7c8e` |
-| `Iterative-Summarization Protocol.pdf` | 260,378 | `3994067ac6c935336ed3ee1c19698236de6b07b7fb85939cf4f8ed9ee573b9ee` |
-| `Iterative-Summarization Protocol.docx` | 34,931 | `e4c8b37b4bb0d6422a1aaa9ee6256262ce38bfc717ad50bcf695f657bf84feab` |
+| `Iterative-Summarization Protocol.pdf` | 261,799 | `19545b35f749001cc74c262b68cf7295f91b21f3ef8bc2bd0110e1a67df60e0e` |
+| `Iterative-Summarization Protocol.docx` | 35,411 | `511728ef3126a0ff5b646f215ae79d2f6248e5072ce994e488e22f2e99f65847` |
 
 `check_thresholds.py` holds each of the four files to its size and digest on every plain run,
 so a stale artifact is caught before a build replaces it; the post-build pass passes

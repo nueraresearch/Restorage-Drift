@@ -717,6 +717,13 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
   its cutoff describes candidates that survive the transient. A candidate the record ranks far
   below its leader leaves at cycle 0 whatever its prior mass, which is what `D_0` on a
   record-dominated state does and what the previous statement denied.
+- Prediction 5c in S1 now carries Proposition 4's condition instead of contradicting it: the
+  same-set prediction holds only for candidates above the floor when removal first reads the
+  record, so the clause is scored only on pairs whose cycle-0 summary retains at least two of
+  the prior's candidates, the culled share is reported beside the count, and more than a third
+  culled makes it indeterminate. The floor and the record's own mass on its target are named as
+  the two values the registration and the construction standard have to fix before the clause is
+  scoreable at all, and 5c's coding cost doubles to 320 decisions on the full run.
 - The deposit is verified whole rather than by its four binaries. `DEPOSIT.md`'s inventory now
   carries each of the 22 files' SHA-256 as served, `check_thresholds.py` compares all 22 against
   tag `v1.0.0`, and `--archive` re-downloads the served file, checks its MD5 against the
@@ -725,8 +732,8 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
 - The PDFs and .docx files are not rebuilt here, and the tree now says so wherever they are
   described: README, RELEASE_NOTES and `.zenodo.json` name them as the `v1.0.0` builds beside
   the 1.1.0 sources, and `check_thresholds.py` holds those labels and the page counts beside
-  them to the files. Source counts are 7,499 words for the paper and 8,621 for S1; the page
+  them to the files. Source counts are 7,499 words for the paper and 8,866 for S1; the page
   counts are those of the PDFs in the tree, and `python build.py` followed by
   `python make_docx.py` is what refreshes both.
 
-The paper is 7,499 words / 17 pp (was 7,015 / 17 pp); S1 is 8,621 words / 14 pp (was 7,508 / 12 pp).
+The paper is 7,499 words / 17 pp (was 7,015 / 17 pp); S1 is 8,866 words / 14 pp (was 7,508 / 12 pp).
