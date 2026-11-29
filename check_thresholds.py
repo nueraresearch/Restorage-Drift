@@ -401,9 +401,25 @@ def page_count(pdf: Path) -> int | None:
         return None
 
 
+def built_version() -> str:
+    """The version the built files claim, read from the tag DEPOSIT.md describes.
+
+    Four guards below used to compare against a literal, so every release had to remember to
+    edit the same string in four places and twice in this module; a missed one either failed
+    the build or let a stale claim through. DEPOSIT.md's inventory names the tagged tree whose
+    bytes the binaries are, so that ref is the version they carry.
+    """
+    path = ROOT / "DEPOSIT.md"
+    text = path.read_text(encoding="utf-8") if path.exists() else ""
+    m = re.search(r"git ls-tree -r --long (\S+)", text)
+    ref = m.group(1) if m else "v1.0.0"
+    return ref[1:] if ref.startswith("v") else ref
+
+
 def check_quotes(include_pages: bool) -> list[str]:
     """Compare every quoted word and page count outside the documents with the source."""
     out: list[str] = []
+    built = built_version()
     words = {"paper": word_count(PAPER_MD), "S1": word_count(PROTOCOL)}
     pages: dict[str, int | None] = {"paper": None, "S1": None}
     if include_pages:
@@ -439,9 +455,9 @@ def check_quotes(include_pages: bool) -> list[str]:
     if not m:
         out.append("README.md: the built paper's page count was not found")
     else:
-        if m.group(1) != "1.0.0":
+        if m.group(1) != built:
             out.append(f"README.md: calls the built paper v{m.group(1)}, "
-                       "but this tree's build is v1.0.0")
+                       f"but this tree's build is v{built}")
         if pages["paper"]:
             figure("README.md", "paper", m.group(2), pages["paper"], "pp")
     m = re.search(r"Current count: ([\d,]+) words", readme)
@@ -460,18 +476,18 @@ def check_quotes(include_pages: bool) -> list[str]:
     if not m:
         out.append("RELEASE_NOTES.md: the built paper's page line was not found")
     else:
-        if m.group(1) != "1.0.0":
+        if m.group(1) != built:
             out.append(f"RELEASE_NOTES.md: calls the built paper v{m.group(1)}, "
-                       "but this tree's build is v1.0.0")
+                       f"but this tree's build is v{built}")
         if pages["paper"]:
             figure("RELEASE_NOTES.md", "paper", m.group(2), pages["paper"], "pp")
     m = re.search(r"S1 as built at `v([\d.]+)`, (\d+) pp", notes)
     if not m:
         out.append("RELEASE_NOTES.md: the S1 page line was not found")
     else:
-        if m.group(1) != "1.0.0":
+        if m.group(1) != built:
             out.append(f"RELEASE_NOTES.md: calls the built S1 v{m.group(1)}, "
-                       "but this tree's build is v1.0.0")
+                       f"but this tree's build is v{built}")
         if pages["S1"]:
             figure("RELEASE_NOTES.md", "protocol", m.group(2), pages["S1"], "pp")
 
@@ -487,9 +503,9 @@ def check_quotes(include_pages: bool) -> list[str]:
         out.append(".zenodo.json: the description's paper figures were not found")
     else:
         figure(".zenodo.json", "paper", m.group(1), words["paper"], "words")
-        if m.group(2) != "1.0.0":
+        if m.group(2) != built:
             out.append(f".zenodo.json: calls the record's PDF v{m.group(2)}, "
-                       "but this tree's build is v1.0.0")
+                       f"but this tree's build is v{built}")
         if pages["paper"]:
             figure(".zenodo.json", "paper", m.group(3), pages["paper"], "pp")
     m = re.search(r"(?:a|an) ([a-z]+)-page test protocol", description)

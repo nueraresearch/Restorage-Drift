@@ -675,6 +675,11 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
   second copy of the anchor let the tie-rule fault hide behind it. A fourth fault repoints the
   inventory's ref at a tag that does not exist, so the missing-tag failure is proved rather
   than assumed, and `README.md` records the requirement, the fetch and the opt-out.
+- The build-version guards no longer hold the deposit's version as a literal. `check_thresholds.py`
+  reads the ref from `DEPOSIT.md`'s inventory and compares all four "as built at" claims with
+  it, and `tests/mutation_check.py` takes the tag for its missing-tag fault from the same line.
+  Moving the tag for a release no longer means editing four strings in one module and a fifth in
+  another, and no longer lets that fault drop out of the harness unnoticed.
 - The deposit is verified whole rather than by its four binaries. `DEPOSIT.md`'s inventory now
   carries each of the 22 files' SHA-256 as served, `check_thresholds.py` compares all 22 against
   tag `v1.0.0`, and `--archive` re-downloads the served file, checks its MD5 against the

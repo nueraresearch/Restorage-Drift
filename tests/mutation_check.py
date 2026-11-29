@@ -107,6 +107,16 @@ def deposit_digest_row() -> tuple[str, str] | None:
     return f"`{digest}`", f"`{flipped}`"
 
 
+def deposit_ref() -> str:
+    """The tag DEPOSIT.md's inventory describes, read from its own reproduce line.
+
+    Hard-coding it here would make the missing-tag fault disappear on the release that moves
+    the tag - silently, and at the moment the guard is the thing being changed.
+    """
+    m = re.search(r"git ls-tree -r --long (\S+)", DEPOSIT.read_text(encoding="utf-8"))
+    return m.group(1) if m else "v1.0.0"
+
+
 def deposit_archive_md5() -> tuple[str, str] | None:
     """The archive's recorded MD5, and the same value with one hex digit flipped."""
     m = re.search(r"^\| File MD5 \| `([0-9a-f]{32})` \|$",
@@ -152,11 +162,12 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
     if archive is not None:
         out.append(("DEPOSIT archive MD5", DEPOSIT, archive[0], archive[1],
                     "the served file hashes to", ("--archive",)))
-    ref = "git ls-tree -r --long v1.0.0"
-    if ref in DEPOSIT.read_text(encoding="utf-8"):
+    ref = deposit_ref()
+    if f"git ls-tree -r --long {ref}" in DEPOSIT.read_text(encoding="utf-8"):
         # The guard that matters most is the one that fires when the comparison cannot happen:
         # point the ref at a tag that does not exist and the check must fail, not skip.
-        out.append(("DEPOSIT tag absent", DEPOSIT, ref, "git ls-tree -r --long v0.0.0-missing",
+        out.append(("DEPOSIT tag absent", DEPOSIT, f"git ls-tree -r --long {ref}",
+                    "git ls-tree -r --long v0.0.0-missing",
                     "so none of the deposit has been verified", ()))
     if DRAFT.exists():
         out.append(("draft names a bare items.jsonl", DRAFT, "**Item set.**",
