@@ -8,7 +8,7 @@ rather than against a page that may have been cached.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **24 files,
-1,883,522 bytes**:
+1,883,515 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
@@ -22,7 +22,7 @@ without anything untracked or ignored. This release's tree is **24 files,
 | `Iterative-Summarization Protocol.md` | 50,667 | `32aa08fb64e246a8bb178334122c8239ce4636f6dd13cf2d0385dceecdac2267` |
 | `Iterative-Summarization Protocol.pdf` | 260,378 | `3994067ac6c935336ed3ee1c19698236de6b07b7fb85939cf4f8ed9ee573b9ee` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
-| `README.md` | 15,705 | `6c1c18970658a46b0461c9ae88ed7641fdc21e8aeba61adfbad5a9c30d593216` |
+| `README.md` | 15,698 | `2c26f8b40fa0e0030995c755408437247aec7eacaa29090e642341a231b086cf` |
 | `RELEASE_NOTES.md` | 4,429 | `89a6240009b9a941f11ed895f7dd7aa27dcf88b228a353782235cb21b49c0c74` |
 | `Restorage Drift.docx` | 323,559 | `dd8528a1fec786cbcdfeeed59fa8a922ce27247359826f6c6497e7ffa18e7690` |
 | `Restorage Drift.md` | 53,371 | `1eeafd71eaaacd6fc59fbf6e754ed4bd5dfbea83a81d27dec1a36f2e96ebdf2b` |
@@ -36,7 +36,7 @@ without anything untracked or ignored. This release's tree is **24 files,
 | `make_docx.py` | 7,829 | `da46066aabd2f9396aa38ad6c9eee4ac9bb26a9867f6c357d64fcbcd44f3f98e` |
 | `tests/mutation_check.py` | 13,956 | `037d2806bf294c0c9fecda6d5ed3c16758df3bf79c0e97dd8764719570dde61e` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **1,883,522** | |
+| **Total** | **1,883,515** | |
 
 Reproduce the count and the total:
 

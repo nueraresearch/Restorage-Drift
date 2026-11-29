@@ -219,7 +219,7 @@ Version `1.0.0` is the first published tree and `1.1.0` is the current one, whic
 
 ## 📖 Citation
 
-The current public version is the Zenodo record, [10.5281/zenodo.24655063](https://doi.org/10.5281/zenodo.24655063), which holds this repository's 22-file tree at tag `v1.0.0` — every file in the archive hashes to the same blob as the tag, and the four built files are held to the deposited bytes by `check_thresholds.py`. This tree is `v1.1.0` and is not yet deposited; it takes a new version DOI under the same concept DOI when it is. Cite as:
+The current public version is the Zenodo record, [10.5281/zenodo.24655063](https://doi.org/10.5281/zenodo.24655063), which holds this repository's 22-file tree at tag `v1.0.0` — every file here hashes to the same blob as tag `v1.1.0`, and the four built files are held to the sizes and digests `DEPOSIT.md` records. This tree is `v1.1.0` and is not yet deposited; it takes a new version DOI under the same concept DOI when it is. Cite as:
 
 ```bibtex
 @article{beebe2026restorage,
