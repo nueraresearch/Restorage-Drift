@@ -499,6 +499,12 @@ def check_quotes(include_pages: bool) -> list[str]:
 # in rather than merely repeated.
 DRAFT = ROOT / "Registration Fields Draft.md"
 
+# The share of an arm's chains whose exclusion triggers the compromised-arm report. S1
+# fixes the exclusion clauses but not this number, so it is the author's choice, settled
+# on 29 November 2026 and recorded in the draft as fact. It is kept here so that the
+# draft's statement of it cannot drift away from the record of what was chosen.
+COMPROMISE_SHARE = 10
+
 # Section references and version strings are not figures. They are masked before the
 # coverage pass, so only numbers making a claim have to survive it.
 DRAFT_STRUCTURAL = (
@@ -769,18 +775,40 @@ def check_registration_draft() -> list[str]:
         out.append(f"draft: the ordering clause is counted against {rate[0]}/{rate[1]}, "
                    f"the protocol's rate for 5b is {rows['5b']['p0']:.4f}")
 
-    # 10. a value S1 does not fix must still be marked as a proposal, not stated as fact
-    i = draft.find("If more than 10%")
+    # 10. the three fields the protocol leaves open are settled in the draft, so the guard
+    # reverses: a threshold stated as a proposal is no longer registrable, and anything
+    # still marked as a proposal or a decision means the field was not closed. The share
+    # is the author's choice and cannot be derived from S1, so it is compared to the
+    # constant rather than to a protocol figure - a choice checked against itself would
+    # guard nothing, but a choice the draft no longer states empties the field.
+    i = draft.find("If more than ")
     if i == -1:
-        out.append("draft: the 10% chain-exclusion threshold was not found")
+        out.append("draft: the arm-compromise threshold was not found")
     else:
-        j = draft.find(". ", i)
-        if "[default]" not in draft[i:j if j != -1 else len(draft)]:
-            out.append("draft: the 10% exclusion threshold is stated without [default]")
-    masked = re.sub(r"more than 10%", " ", masked)
+        window = draft[i:i + 400]
+        got = re.search(r"If more than (\d+)%", window)
+        if got is None:
+            out.append("draft: the arm-compromise threshold is not stated as a percentage")
+        elif int(got.group(1)) != COMPROMISE_SHARE:
+            out.append(f"draft: the arm-compromise threshold reads {got.group(1)}%, "
+                       f"the settled choice is {COMPROMISE_SHARE}%")
+        if "flagged rather than voided" not in window:
+            out.append("draft: the threshold does not say a compromised arm is flagged "
+                       "rather than voided")
+    masked = re.sub(r"If more than \d+%", " ", masked)
+    for marker in ("[decision]", "[default]"):
+        if marker in draft:
+            out.append(f"draft: {marker} survives; the field is closed, not proposed")
 
     # 11. coverage: anything numeric left over is a figure with no protocol behind it
+    # The sampler settings are the author's choices, fixed by value in the model-identity
+    # field and not derived from S1; the coverage pass would demand a protocol rule for a
+    # choice, so each is held to its stated value here instead.
     rest = masked
+    for setting in ("temperature 0.7", "top-p 1.0"):
+        if setting not in draft:
+            out.append(f"draft: the model-identity field lost {setting!r}")
+        rest = rest.replace(setting, " ")
     for pat in DRAFT_STRUCTURAL:
         rest = re.sub(pat, " ", rest)
     for token in sorted(set(re.findall(r"\d+(?:[.,]\d+)*", rest))):

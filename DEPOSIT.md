@@ -8,7 +8,7 @@ rather than against a page that may have been cached.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **22 files,
-1,847,778 bytes**:
+1,849,592 bytes**:
 
 | File | Bytes |
 | :---- | ----: |
@@ -27,14 +27,14 @@ without anything untracked or ignored. This release's tree is **22 files,
 | `Restorage Drift.md` | 50,120 |
 | `Restorage Drift.pdf` | 664,538 |
 | `build.py` | 10,922 |
-| `check_thresholds.py` | 54,564 |
+| `check_thresholds.py` | 56,378 |
 | `fig-header.tex` | 200 |
 | `figures/fig1-cycle.png` | 115,158 |
 | `figures/fig2-drift.png` | 189,954 |
 | `figures/make_figures.py` | 12,184 |
 | `make_docx.py` | 7,829 |
 | `tests/mutation_check.py` | 7,256 |
-| **Total** | **1,847,778** |
+| **Total** | **1,849,592** |
 
 Reproduce the count and the total:
 
@@ -79,16 +79,16 @@ reader cannot obtain it from the DOI. What this record can do is name it by cont
 | | |
 | :---- | :---- |
 | File | `Registration Fields Draft.md` |
-| SHA-256 | `993e5746c12db29efd985166d69ec11922f07e5f7aeffb57f005fbd43363014e` |
-| Bytes | 11,632 |
+| SHA-256 | `00b2825c8f8616417103c7307034e1ed13c0a72e484b91c230b22fced0e869d8` |
+| Bytes | 12,367 |
 | Lines | 43 |
 | Measured at | tag `v1.0.0`, before the deposit |
 
 Reproduce it on a machine that holds the file:
 
 ```sh
-sha256sum "Registration Fields Draft.md"   # 993e5746...
-wc -c < "Registration Fields Draft.md"      # 11632
+sha256sum "Registration Fields Draft.md"   # 00b2825c...
+wc -c < "Registration Fields Draft.md"      # 12367
 ```
 
 Those two values identify the text that matches S1 v1.0.0 — its per-row $\alpha \le .01$,
