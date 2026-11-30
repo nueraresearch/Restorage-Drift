@@ -71,6 +71,8 @@ TARGET_MAX = Fraction(3, 5)                                # inside the survivab
 LIMIT = Fraction(FLOOR.denominator,                         # 5/8: a rival exactly on the floor
                  FLOOR.denominator + 3 * FLOOR.numerator)
 B1_TARGET = Fraction(3, 4)                                 # the control's record, above the limit
+BUDGETS = (15, 30, 60)                                     # Section 5's summary budgets
+MAX_BUDGET = max(BUDGETS)                                  # B1's record must fit this one whole
 CHAINS_PER_PAIR = 2
 CYCLES_CODED_5C = 2                                        # cycle K and cycle 0
 CANDIDATES = 4
@@ -1204,6 +1206,39 @@ ARTIFACTS = ("Restorage Drift.pdf", "Restorage Drift.docx",
 CARRYING_FILE = "DEPOSIT.md"
 
 
+def check_item_record(text: str) -> list[str]:
+    """Section 3.1's per-arm storage for the record's share, and B1's length bound.
+
+    Prediction 4 and 5c are conditional on what each arm's record does to its target, so
+    the share gets a field of its own with one entry per arm: a single scalar per item
+    would store one construction where the design has several. B1's entry carries the
+    length bound because identity is a property of the item - a passage longer than the
+    largest budget could only be copied in part - so the field and its bound are checked
+    together.
+    """
+    out: list[str] = []
+    flat = " ".join(text.split())
+
+    # The bound is the largest of Section 5's budgets, so that set is checked here rather
+    # than a number typed beside the sentence that uses it.
+    want = ", ".join(str(budget) for budget in BUDGETS)
+    if "$W \\in \\{" + want + "\\}$" not in flat:
+        out.append(f"5: the budget set is not stated as {want}")
+
+    for anchor in ("| `records` | object | keyed by arm",
+                   "one entry for every arm the item is run under",
+                   "`{numerator, denominator}` in lowest terms",
+                   "in the item record's `records` field",
+                   "a `B1` entry only if `strata.length_tokens` is at or under the largest budget",
+                   "per arm, the range of that arm's `records` share",
+                   "whose longest `B1` record exceeds the largest budget"):
+        if anchor not in flat:
+            out.append(f"3.1: expected {anchor!r}")
+
+    print(f"    3.1      share per arm; B1 record at or under {MAX_BUDGET} tokens")
+    return out
+
+
 def check_binaries(released: bool = True) -> list[str]:
     """The four built files must be the deposited bytes, not a rebuild of the sources.
 
@@ -1809,6 +1844,7 @@ def main() -> int:
     problems.extend(check_no_control_characters())
     problems.extend(check_registration_draft())
     problems.extend(check_item_set_names())
+    problems.extend(check_item_record(text))
     problems.extend(check_deposit_inventory())
     problems.extend(check_binaries("--rebuilt" not in flags))
     problems.extend(check_archive("--archive" in flags, "--no-archive" in flags))

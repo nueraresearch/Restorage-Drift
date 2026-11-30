@@ -270,6 +270,25 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
          "each record asserts its target between $1/2$ and $3/5$ of the candidate mass",
          "each record asserts its target between $2/5$ and $3/5$ of the candidate mass",
          "5c: Section 4's Arm D paragraph no longer states", ()),
+        # Section 3.1 stores the per-arm construction, so the field, the B1 bound and the
+        # manifest summary that reports it are each broken here. The bound is taken from
+        # Section 5's budgets, so that set is moved as well rather than assumed.
+        ("3.1 records field", S1, "| `records` | object | keyed by arm",
+         "| `record` | object | keyed by arm",
+         "3.1: expected '| `records` | object", ()),
+        ("3.1 share field named in Section 3", S1,
+         "in the item record's `records` field", "in the item record's `strata` field",
+         "in the item record's `records` field", ()),
+        ("3.1 B1 length bound", S1,
+         "at or under the largest budget: at that budget",
+         "at or under the middle budget: at that budget",
+         "at or under the largest budget", ()),
+        ("3.1 manifest B1 bound", S1,
+         "whose longest `B1` record exceeds the largest budget",
+         "whose longest `B1` record exceeds the middle budget",
+         "whose longest `B1` record exceeds the largest budget", ()),
+        ("3.1 budget set", S1, "$W \\in \\{15, 30, 60\\}$ tokens",
+         "$W \\in \\{15, 30, 90\\}$ tokens", "5: the budget set is not stated", ()),
     ]
     if PAPER.exists() and P4_STATED in PAPER.read_text(encoding="utf-8"):
         # The two corrections that made Proposition 4 exact: put either back the way it was
