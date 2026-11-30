@@ -232,6 +232,44 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
          "at three quarters or more", ()),
         ("5c control constant", CHECKER, "B1_TARGET = Fraction(3, 4)",
          "B1_TARGET = Fraction(1, 2)", "5c: B1's record at 1/2", ()),
+        # Sections 3 and 4 state the per-arm record where the arms and items are built.
+        # Now that the 5c faults point at Section 7's own sentence, those copies are what
+        # nothing else protects, so each is moved here: the arm that fixes the share, the
+        # share itself, and the same statement in the table and in both arm paragraphs.
+        ("5c Section 3 per-arm rule", S1, "fixed per arm, not held equal",
+         "fixed per item, not held equal",
+         "5c: Section 3's per-arm rule no longer states", ()),
+        ("5c Section 3 Arm D share", S1,
+         "Arm D's records give the target between $1/2$ and $3/5$",
+         "Arm D's records give the target between $2/5$ and $3/5$",
+         "5c: Section 3's Arm D share no longer states", ()),
+        ("5c Section 3 B1 share", S1,
+         "B1's give it three quarters or more, so every rival begins below the floor",
+         "B1's give it two thirds or more, so every rival begins below the floor",
+         "5c: Section 3's B1 share no longer states", ()),
+        ("5c Section 3 no fixed share", S1,
+         "The remaining arms are built to no fixed share.",
+         "The remaining arms are built to the same share.",
+         "5c: Section 3's no-fixed-share clause no longer states", ()),
+        # The table row and the paragraph copy each state B1's share, and only the table
+        # row says "its record asserting": the paragraph is a separate copy with its own
+        # fault, because one anchor would leave the other unguarded.
+        ("5c Section 4 B1 table row", S1,
+         "its record asserting its target at three quarters or more",
+         "its record asserting its target at two thirds or more",
+         "5c: Section 4's B1 table row no longer states", ()),
+        ("5c Section 4 Arm D table row", S1,
+         "each record asserting its target at $1/2$ to $3/5$",
+         "each record asserting its target at $2/5$ to $3/5$",
+         "5c: Section 4's Arm D table row no longer states", ()),
+        ("5c Section 4 B1 paragraph", S1,
+         "Their records assert their targets at three quarters or more",
+         "Their records assert their targets at two thirds or more",
+         "5c: Section 4's B1 paragraph no longer states", ()),
+        ("5c Section 4 Arm D paragraph", S1,
+         "each record asserts its target between $1/2$ and $3/5$ of the candidate mass",
+         "each record asserts its target between $2/5$ and $3/5$ of the candidate mass",
+         "5c: Section 4's Arm D paragraph no longer states", ()),
     ]
     if PAPER.exists() and P4_STATED in PAPER.read_text(encoding="utf-8"):
         # The two corrections that made Proposition 4 exact: put either back the way it was

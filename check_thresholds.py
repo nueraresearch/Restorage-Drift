@@ -462,6 +462,42 @@ def check_prediction_5c(text: str) -> list[str]:
         if anchor not in flat:
             out.append(f"5c: expected {anchor!r}")
 
+    # The construction is stated where the arms and items are defined, not only in this
+    # clause: Section 3 fixes the record's mass per arm and Section 4 repeats it in the
+    # table and in both arm paragraphs. Those copies are now the only statement of the
+    # construction outside this section, so each is anchored as a whole clause - the bare
+    # share is quoted in three sections and would still match after one of them moved.
+    # B1's share is written in words, so the spelling is pinned to the constant: a new
+    # B1_TARGET needs a new spelling here rather than a silent pass against "three quarters".
+    b1_words = {Fraction(3, 4): "three quarters"}.get(B1_TARGET)
+    lo, hi = (f"${TARGET_MIN.numerator}/{TARGET_MIN.denominator}$",
+              f"${TARGET_MAX.numerator}/{TARGET_MAX.denominator}$")
+    if b1_words is None:
+        out.append(f"5c: B1's share {B1_TARGET} has no spelling the arm anchors can look for")
+    else:
+        for where, anchor in (
+            ("Section 3's per-arm rule",
+             "The record's mass on its target is fixed per arm, not held equal"),
+            ("Section 3's Arm D share",
+             f"Arm D's records give the target between {lo} and {hi}, "
+             "so each rival begins above the floor"),
+            ("Section 3's B1 share",
+             f"B1's give it {b1_words} or more, so every rival begins below the floor"),
+            ("Section 3's no-fixed-share clause",
+             "The remaining arms are built to no fixed share"),
+            ("Section 4's B1 table row",
+             f"its record asserting its target at {b1_words} or more"),
+            ("Section 4's Arm D table row",
+             f"each record asserting its target at {lo} to {hi}"),
+            ("Section 4's B1 paragraph",
+             f"Their records assert their targets at {b1_words} or more, "
+             "above the survivable limit"),
+            ("Section 4's Arm D paragraph",
+             f"each record asserts its target between {lo} and {hi} of the candidate mass"),
+        ):
+            if anchor not in flat:
+                out.append(f"5c: {where} no longer states {anchor!r}")
+
     # properness: a rival has to be dropped for the clause to have anything to score
     for anchor in ("unexercised and reports indeterminate",):
         if anchor not in flat:

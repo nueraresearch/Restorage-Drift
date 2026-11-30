@@ -749,6 +749,14 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
   cutoff clause rest on different constructions. Because Sections 3 and 4 quote the same two
   values, the window and control faults now move Section 7's own sentence, and the checker's
   control anchor is the whole clause, so a copy elsewhere cannot keep a broken claim passing.
+- The statements of that construction outside Section 7 are guarded in their own right.
+  `check_thresholds.py` now anchors Section 3's per-arm rule, its Arm D and B1 shares and its
+  no-fixed-share clause, and Section 4's two table rows and both arm paragraphs, each as a whole
+  clause built from the constants the clause itself uses rather than retyped: B1's share is
+  written in words, so its spelling is pinned to `B1_TARGET` and an unknown share is reported
+  instead of passing. `tests/mutation_check.py` adds a fault for each of the eight copies, so a
+  reworded or moved statement fails the run rather than passing behind Section 7's intact
+  sentence.
 - The deposit is verified whole rather than by its four binaries. `DEPOSIT.md`'s inventory now
   carries each of the 22 files' SHA-256 as served, `check_thresholds.py` compares all 22 against
   tag `v1.0.0`, and `--archive` re-downloads the served file, checks its MD5 against the
