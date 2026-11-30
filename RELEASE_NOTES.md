@@ -7,7 +7,7 @@ Theory paper and its companion test protocol. No empirical data.
 - `Restorage Drift.md` — the theory paper, source text, 7,499 words.
 - `Restorage Drift.pdf` `.docx` — the paper as built at `v1.1.0`, 17 pp.
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
-- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.1.0`, 14 pp.
+- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.1.0`, 15 pp.
 - Both figures, and the scripts that produce all of it.
 
 The `.pdf` and `.docx` files are the `v1.1.0` builds, made from the Markdown in this tree: they carry the 1.1.0 version line and include the Section 5.2 rewrite, Proposition 4 with its corrected removal cycle, and Prediction 5c. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.

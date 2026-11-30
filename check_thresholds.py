@@ -455,7 +455,9 @@ def check_prediction_5c(text: str) -> list[str]:
         out.append(f"5c: the floor is not quoted as {FLOOR}")
 
     # the control, which is built outside the window so the rule culls its rivals
-    for anchor in ("B1 is built outside the window", "at three quarters or more",
+    # The whole clause, not the bare share: Sections 3 and 4 now quote B1's three quarters
+    # too, so a substring anchor would still be satisfied after Section 7's sentence moved.
+    for anchor in ("B1 is built outside the window, at three quarters or more",
                    "below the floor at cycle 0"):
         if anchor not in flat:
             out.append(f"5c: expected {anchor!r}")

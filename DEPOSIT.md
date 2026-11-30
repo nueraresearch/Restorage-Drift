@@ -8,35 +8,35 @@ rather than against a page that may have been cached.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **24 files,
-1,911,828 bytes**:
+1,916,968 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `.gitattributes` | 114 | `95c07fd72d298e7f3cc311f360dda0095f4ebda1832749c2db46fe7cd53b84a6` |
 | `.gitignore` | 455 | `8518d42240c1c067b0e27fc1f71f24d4055119e82a66714c555ef07482b7e2c7` |
-| `.zenodo.json` | 2,578 | `73dc2e8735267ebc45a3fc5d8080bf11b5bc498fe8665075735404283f573c9a` |
+| `.zenodo.json` | 2,577 | `efad04d2566df723ae4985edd927bfb633445a6b5886df8806ff7d495d037b5e` |
 | `BUILDING.md` | 3,458 | `526fc6c8ed881bc03158d78264ccba4a20e896a5bb87098f5b0cec62706d42d2` |
-| `CHANGELOG.md` | 54,909 | `fd25057a926688cf874c16bb6b239c33b9e1f3083672ffb52150989ce6cdb96d` |
+| `CHANGELOG.md` | 55,671 | `0079e0a848d1ccca3c43e0ab2ee7654dab0b824f10b080abe230fecc065fa47a` |
 | `DEPOSIT.md` | 13,851 | — |
-| `Iterative-Summarization Protocol.docx` | 36,043 | `2b7abce54e8b9be7f60af919213cbeecce64bef229a0ca0e7a85f1ac8e4b949c` |
-| `Iterative-Summarization Protocol.md` | 53,640 | `0a93700f36eebcb72270f7ad1fa868eb7326b2c3f85dc6280dfccf6d4917047e` |
-| `Iterative-Summarization Protocol.pdf` | 263,152 | `96a5a1e3df748da5f7c96a915b8c5094e98c5a888fa63cd0c194ceead35db2c2` |
+| `Iterative-Summarization Protocol.docx` | 36,578 | `76e5f6c94fec644df142ad3f78bd9c35846680cb530eed619281c791337db35b` |
+| `Iterative-Summarization Protocol.md` | 55,014 | `63b16b951a1c71e4627430371acc6a2ed35289b777f49a31413b008aba6fcd08` |
+| `Iterative-Summarization Protocol.pdf` | 265,015 | `f9f8891a94cd0d6fd43705010bd86e2690f9da129076a06b4d98d0b54ae0c55f` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
-| `README.md` | 15,680 | `c95342d77319d169ac747c9a7df0a5cd2880658c04b0853dff5a4358eb1882e6` |
-| `RELEASE_NOTES.md` | 4,429 | `e512a3a71e1e40d5337404fd7762211ff97e05b27906001fcfad23b23772552a` |
+| `README.md` | 15,680 | `32e7f0d4c80eeaa632f2cfff2781b0be7e8d26d13361e1d237d2935ac880a189` |
+| `RELEASE_NOTES.md` | 4,429 | `32a824ae120038347d8ffd92ac8466d677f8d68e5f59860379109002258d7568` |
 | `Restorage Drift.docx` | 323,359 | `3044f8721bffba447006bfbff71204c3fe3fbf62b16707f5956cae5622dd7c8e` |
 | `Restorage Drift.md` | 53,326 | `b6fe515570103a132e70ffd0cfc83f65a21a6784493c36fa18bf141934c879a9` |
 | `Restorage Drift.pdf` | 634,305 | `4e6d710f28d0b3273c0bce9fdf034a19cb7e2ce83623e589fbc90fb5a2b40b12` |
 | `build.py` | 11,395 | `b42fb8bea20d6ad8db63fad18b7f39880e5fe7d71a2aff846f51ec4a55013df6` |
-| `check_thresholds.py` | 90,319 | `dfe6fcd366d77c24870e39c85d26651ba370e653ae487cc4b92f0ed72a874a45` |
+| `check_thresholds.py` | 90,500 | `fa9205bebf75f6cfb8eb89188e07d1f89cbcff849209e72910f12732e37d35cc` |
 | `fig-header.tex` | 200 | `ae7a1117341dda5f45d2bc8c81b400afc9f0f9716598d2c08d5924fbeb97420f` |
 | `figures/fig1-cycle.png` | 116,678 | `bf577138d0a255c194eee2fbed22071d0e45016688389dc8b66ecceeef247397` |
 | `figures/fig2-drift.png` | 190,526 | `0e081be4b901d6768395b52d2b21e83604f21c6401f2a3967f766bedc0b562c1` |
 | `figures/make_figures.py` | 12,184 | `0385928b54f87c100805dabfa0c5ebfd73dd4771ba28d5a66c488821c4b2d211` |
 | `make_docx.py` | 7,829 | `da46066aabd2f9396aa38ad6c9eee4ac9bb26a9867f6c357d64fcbcd44f3f98e` |
-| `tests/mutation_check.py` | 18,479 | `7b540127a538bb8d6ccf61edcaa2bf4190f6d2e3c532b505212a866f5b5d8622` |
+| `tests/mutation_check.py` | 18,905 | `9252a78a910f24d00edca048e8d3a2d3d6bc54f241be16491886dc0c8b16daca` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **1,911,828** | |
+| **Total** | **1,916,968** | |
 
 Reproduce the count and the total:
 
@@ -192,8 +192,8 @@ the tag.
 | :---- | ----: | :---- |
 | `Restorage Drift.pdf` | 634,305 | `4e6d710f28d0b3273c0bce9fdf034a19cb7e2ce83623e589fbc90fb5a2b40b12` |
 | `Restorage Drift.docx` | 323,359 | `3044f8721bffba447006bfbff71204c3fe3fbf62b16707f5956cae5622dd7c8e` |
-| `Iterative-Summarization Protocol.pdf` | 263,152 | `96a5a1e3df748da5f7c96a915b8c5094e98c5a888fa63cd0c194ceead35db2c2` |
-| `Iterative-Summarization Protocol.docx` | 36,043 | `2b7abce54e8b9be7f60af919213cbeecce64bef229a0ca0e7a85f1ac8e4b949c` |
+| `Iterative-Summarization Protocol.pdf` | 265,015 | `f9f8891a94cd0d6fd43705010bd86e2690f9da129076a06b4d98d0b54ae0c55f` |
+| `Iterative-Summarization Protocol.docx` | 36,578 | `76e5f6c94fec644df142ad3f78bd9c35846680cb530eed619281c791337db35b` |
 
 `check_thresholds.py` holds each of the four files to its size and digest on every plain run,
 so a stale artifact is caught before a build replaces it; the post-build pass passes

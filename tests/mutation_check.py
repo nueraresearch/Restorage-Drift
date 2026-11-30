@@ -215,15 +215,21 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
          "160 further coding decisions", "5c: the coding decisions read 160", ()),
         ("5c fixed floor", S1, "$\\theta = 1/5$", "$\\theta = 1/4$",
          "5c: the floor reads 1/4", ()),
-        ("5c construction window", S1, "$3/5$", "$4/7$",
+        # Section 3 and Section 4 now quote the same window, so the fault has to move the
+        # sentence the checker reads rather than the first copy of the value: a bare "$3/5$"
+        # edit lands in the new construction paragraph and leaves Section 7 intact.
+        ("5c construction window", S1, "and at most $3/5$ of its candidate mass",
+         "and at most $4/7$ of its candidate mass",
          "5c: the window closes at 4/7", ()),
         ("5c rival share", S1, "$2/15$", "$1/7$", "5c: the narrowest rival", ()),
         ("5c survivable limit", S1, "survivable limit of $5/8$",
          "survivable limit of $4/7$", "5c: the survivable limit", ()),
         # The control is built outside the window, so its no-crossing claim follows from the
         # rule. Move the record back inside the window and the clause loses its control.
-        ("5c control outside the window", S1, "at three quarters or more",
-         "at two thirds or more", "at three quarters or more", ()),
+        ("5c control outside the window", S1,
+         "B1 is built outside the window, at three quarters or more",
+         "B1 is built outside the window, at two thirds or more",
+         "at three quarters or more", ()),
         ("5c control constant", CHECKER, "B1_TARGET = Fraction(3, 4)",
          "B1_TARGET = Fraction(1, 2)", "5c: B1's record at 1/2", ()),
     ]
