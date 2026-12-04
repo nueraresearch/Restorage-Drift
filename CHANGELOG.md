@@ -844,6 +844,23 @@ The deposited version is `v1.2.1`; this patch only moves the citations to its DO
 - `DEPOSIT.md` inventories this tree and records the served archive's 1,662,513 bytes and MD5
   `8e62e0f1964e7eb15ab3e93dfda676ca`.
 
+## [1.2.7] — 2026-12-04
+
+The 8,000-word limit is this series' own, so the twelve passages trimmed in 1.2.6 are back.
+
+### Paper
+
+- Restores the twelve passages 1.2.6 trimmed in §2, §4, §5.7–5.9, §6 and §7, including
+  the duplicated restatement of the Resource Constraint Principle and the two §4 formulations.
+- The paper is 7,673 words / 17 pp; S1 is 10,103 words / 16 pp, and no claim,
+  threshold or result moves.
+
+### Record
+
+- Version lines `1.2.7`; `README.md` states the limit as the preprint series' own and moves
+  every quoted count to 7,673; `.zenodo.json` and `RELEASE_NOTES.md` follow.
+- `DEPOSIT.md` re-inventories the tree; the deposit it cites remains `v1.2.1`.
+
 ## [1.2.6] — 2026-12-04
 
 Five works a reviewer found uncited now appear, paid for by trims so the count stays 7,499.
