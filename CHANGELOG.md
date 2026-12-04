@@ -844,6 +844,18 @@ The deposited version is `v1.2.1`; this patch only moves the citations to its DO
 - `DEPOSIT.md` inventories this tree and records the served archive's 1,662,513 bytes and MD5
   `8e62e0f1964e7eb15ab3e93dfda676ca`.
 
+## [1.2.5] — 2026-12-04
+
+The README byline now names the affiliation the paper and the deposit metadata give.
+
+### Record
+
+- `README.md`: byline `Independent Researcher`, matching the paper's author block and
+  `.zenodo.json`, which already said so.
+- Version lines `1.2.5`; paper and protocol text unchanged, so their word counts and page
+  counts are unchanged.
+- `DEPOSIT.md` re-inventories the tree; the deposit it cites remains `v1.2.1`.
+
 ## [1.2.4] — 2026-12-04
 
 Section 5.6's closed form now states the two conditions it has always needed, and the reader
