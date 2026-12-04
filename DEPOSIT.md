@@ -8,7 +8,7 @@ rather than against a page that may have been cached.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **25 files,
-1,958,682 bytes**:
+1,958,727 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
@@ -35,9 +35,9 @@ without anything untracked or ignored. This release's tree is **25 files,
 | `figures/make_figures.py` | 12,184 | `0385928b54f87c100805dabfa0c5ebfd73dd4771ba28d5a66c488821c4b2d211` |
 | `make_docx.py` | 7,829 | `da46066aabd2f9396aa38ad6c9eee4ac9bb26a9867f6c357d64fcbcd44f3f98e` |
 | `simulation.py` | 11,376 | `7ad083d321290ce2b15a888a310ad9389840aa51c3ef16d9ad8d27e14a06ae2c` |
-| `tests/mutation_check.py` | 25,877 | `f3150bf14c8eebf3110446134fcb132e58affd43ba33eb9ebb0634020111ed7f` |
+| `tests/mutation_check.py` | 25,922 | `f013e6d3255addcd4f4be498c76527a3a63e6fa0bffb0c61747a5b5c7ad7d8b3` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **1,958,682** | |
+| **Total** | **1,958,727** | |
 
 Reproduce the count and the total:
 

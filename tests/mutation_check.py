@@ -264,7 +264,8 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
         # was coded as well, and either end of the window moves a rival across the floor.
         ("5c coding decisions", S1, "320 further coding decisions",
          "160 further coding decisions", "5c: the coding decisions read 160", ()),
-        ("5c fixed floor", S1, "$\\theta = 1/5$", "$\\theta = 1/4$",
+        ("5c fixed floor", S1, "sets the floor at $\\theta = 1/5$",
+         "sets the floor at $\\theta = 1/4$",
          "5c: the floor reads 1/4", ()),
         # Section 3 and Section 4 now quote the same window, so the fault has to move the
         # sentence the checker reads rather than the first copy of the value: a bare "$3/5$"
