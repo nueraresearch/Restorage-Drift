@@ -290,7 +290,10 @@ def write_artifacts() -> list[str]:
         pattern = re.compile(r"^\| `" + re.escape(name) + r"` \| [\d,]+ \| `[0-9a-f]{64}` \|$", re.M)
         if not pattern.search(text):
             raise Fail(f"{CARRYING}: no artifact row for {name}")
-        new = pattern.sub(row, text, count=1)
+        # Both tables carry this file; both must show the bytes just built. Replacing only
+        # the first match rewrites the inventory row and leaves the artifact row stale,
+        # which is the failure this function exists to prevent.
+        new = pattern.sub(row, text)
         if new != text:
             changed.append(f"{name}: {len(data):,} bytes")
         text = new
@@ -376,10 +379,18 @@ def check_command_prose() -> list[str]:
     rows = (len(re.findall(r"^\| `[^`]+` \| [\d,]+ \| (?:`[0-9a-f]{64}`|—) \|$",
                            text[block.end():end.start()], re.M))
             if block and end else 0)
+    # A member count is legitimate for this tree or for the deposit it cites; anything else
+    # is the staleness this reads for ("25 members" outlived two releases).
+    allowed_counts = {rows}
+    if tag_exists(f"v{prev}"):
+        listing = subprocess.run(["git", "ls-tree", "-r", "--name-only", f"v{prev}"],
+                                 cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
+        allowed_counts.add(len([p for p in listing if p]))
     claimed = {int(m.group(1)) for m in re.finditer(r"(\d+) members", text)}
     for n in claimed:
-        if rows and n != rows:
-            out.append(f"{CARRYING}: prose says {n} members; the inventory has {rows} files")
+        if rows and n not in allowed_counts:
+            out.append(f"{CARRYING}: prose says {n} members; this tree has {rows} files "
+                       f"(the cited deposit's tag has {sorted(allowed_counts - {rows})})")
     return out
 
 
@@ -460,10 +471,12 @@ def check_all(online: bool = False, require_tag: bool = True) -> int:
 # ---------------------------------------------------------------- tag + release
 
 def tag(new: str, message: str | None) -> None:
-    if sh_out(["git", "status", "--porcelain"]).strip():
-        raise Fail("the tree is dirty; prep then tag, without editing in between")
+    # prep leaves its work staged; refuse only unstaged edits, which would not be in the tag.
+    if sh(["git", "diff", "--quiet"]).returncode != 0:
+        raise Fail("unstaged changes are present; stage them or revert them before tagging")
     if tag_exists(f"v{new}"):
         raise Fail(f"tag v{new} already exists")
+    sh_out(["git", "add", "-A"])
     p = subprocess.run(["git", "commit", "-m", message or f"Release v{new}"], cwd=ROOT)
     if p.returncode != 0:
         raise Fail("commit failed")
