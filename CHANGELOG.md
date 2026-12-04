@@ -777,3 +777,25 @@ The paper is 7,015 words / 17 pp (was 6,925 / 17 pp); S1 is 7,508 words / 12 pp 
   `python make_docx.py` is what refreshes both.
 
 The paper is 7,499 words / 17 pp (was 7,015 / 17 pp); S1 is 9,628 words / 15 pp (was 7,508 / 12 pp).
+
+## [1.2.0] — 2026-12-04
+
+Section 5's parameter sweep, and two claims about its landmarks. No empirical data.
+
+### Paper
+
+- Section 5.6 states the two-candidate lemma: when exactly two candidates survive at *T*<sub>d</sub>, the other holds more than one half, so *T*<sub>o</sub> = *T*<sub>d</sub> and the plurality interval is zero there. A three-way split is what makes the interval positive, so a zero interval does not imply a two-candidate support.
+- Section 5.6 gives *T*<sub>A</sub> in closed form from Proposition 4's contraction: *x*<sup>*</sup> is removed at a finite cycle if and only if its prior is below `θ^((1−α)/β)` times that of the strongest rival above the floor, one cycle after Proposition 4's removal cycle, because *T*<sub>A</sub> is read from *A*<sub>n</sub> at the start of a cycle.
+- Cuts in Sections 5.2, 5.5 and 5.6 offset the additions, holding the source at 7,499 words.
+
+### Model
+
+- `simulation.py` runs Section 5's recursion over `θ`, `α` and `β` and prints the landmarks as a table. `--check` asserts *T*<sub>d</sub> ≤ *T*<sub>A</sub>, the zero interval wherever two candidates survive at *T*<sub>d</sub>, and agreement between every *T*<sub>A</sub> and the closed form (36 of 36 rows).
+- `--sensitivity` reruns the table at record targets 0.50, 0.55 and 0.60. The two-candidate rows and the zero intervals exist only at 0.60, which the paper's definitional claims do not depend on.
+
+### Checks
+
+- `check_thresholds.py` re-derives the table from `simulation.py` (`--table`) and holds a pasted copy to it cell by cell; the two §5.6 claims are anchored as whole clauses.
+- Three new mutation seeds: a moved table row, the lemma turned to three candidates, and the cutoff exponent. The row seed passes only on the row comparison, not on the word-count error beside it.
+
+The paper is 7,499 words / 17 pp (unchanged); S1 is 9,628 words / 15 pp (its only change is the version line).

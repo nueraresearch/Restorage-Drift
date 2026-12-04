@@ -34,7 +34,12 @@ PAPER = ROOT / "Restorage Drift.md"
 # The Proposition 4 fixtures are the checker's own constants: a copy of a formula here could
 # drift from the string the check reads and the fault would stop testing anything.
 sys.path.insert(0, str(ROOT))
-from check_thresholds import P4_CEILING, P4_CLAUSE, P4_OLD_CLAUSE, P4_STATED
+from check_thresholds import (LANDMARK_CUTOFF, LANDMARK_LEMMA, P4_CEILING, P4_CLAUSE,
+                              P4_OLD_CLAUSE, P4_STATED)
+try:
+    import simulation
+except ImportError:  # the pre-1.2.0 tree has no sweep to seed
+    simulation = None
 
 
 def run_checker(*flags: str) -> tuple[int, str]:
@@ -190,6 +195,40 @@ def deposit_archive_md5() -> tuple[str, str] | None:
     return f"`{md5}`", f"`{flipped}`"
 
 
+def sweep_table_seed() -> tuple[str, str, str] | None:
+    """The 1.2.0 table with one T_d moved a cycle later, appended after S1's last line.
+
+    The checker rebuilds the table from simulation.py, so a pasted copy that differs in a
+    single cell has to fail. The row is chosen for a finite T_d: an infinity cannot be
+    nudged by one. The anchor is the last non-empty line, and it must be unique, so the
+    fault cannot land somewhere other than the table's insertion point. The expected text
+    names the row that was actually moved, so a reordering cannot turn the fault into a
+    false catch through the skip note or the word-count error it also causes.
+    """
+    if simulation is None:
+        return None
+    block = simulation.table(simulation.abridged(simulation.sweep(
+        simulation.PRIOR, simulation.RECORD, simulation.THETAS, simulation.ALPHAS,
+        simulation.BETAS, 40))).splitlines()
+    body = block[2:]
+    moved = None
+    for i, line in enumerate(body):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if cells[4] != "$\\infty$":
+            cells[4] = str(int(cells[4]) + 1)
+            body[i] = "| " + " | ".join(cells) + " |"
+            moved = i + 1
+            break
+    if moved is None:
+        return None
+    text = S1.read_text(encoding="utf-8")
+    anchor = next((ln for ln in reversed(text.splitlines()) if ln.strip()), "")
+    if not anchor or text.count(anchor) != 1:
+        return None
+    return (anchor, anchor + "\n\n" + "\n".join([block[0], block[1], *body]),
+            f"S1: sweep table row {moved} reads")
+
+
 def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
     """(title, file, old, new, the text the checker must print, extra checker flags)."""
     out = [
@@ -290,6 +329,20 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
         ("3.1 budget set", S1, "$W \\in \\{15, 30, 60\\}$ tokens",
          "$W \\in \\{15, 30, 90\\}$ tokens", "5: the budget set is not stated", ()),
     ]
+    seed = sweep_table_seed()
+    if seed is not None:
+        # The expected text is the row comparison's own message for the row the seed
+        # moved, not the shared "sweep table" prefix: the skip note and the word-count
+        # error the temporary insertion also causes cannot count as a catch.
+        out.append(("sweep table row", S1, seed[0], seed[1], seed[2], ()))
+    if PAPER.exists():
+        out.append(("§5.6 two-candidate lemma", PAPER, LANDMARK_LEMMA,
+                    LANDMARK_LEMMA.replace("two candidates", "three candidates"),
+                    "two-candidate lemma", ()))
+        out.append(("§5.6 closed-form T_A cutoff", PAPER, LANDMARK_CUTOFF,
+                    LANDMARK_CUTOFF.replace("\\theta^{(1-\\alpha)/\\beta}",
+                                            "\\theta^{\\beta/(1-\\alpha)}"),
+                    "closed-form $T_A$ cutoff", ()))
     if PAPER.exists() and P4_STATED in PAPER.read_text(encoding="utf-8"):
         # The two corrections that made Proposition 4 exact: put either back the way it was
         # and the check has to notice, or its boundary cases and clause are decorative.

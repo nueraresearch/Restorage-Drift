@@ -24,6 +24,9 @@ repository, so nothing else can see it drift from the protocol. check_registrati
 regenerates its figures from the same constants and runs only when the file is present. Pages come from the built PDFs, so build.py runs this
 once before building (with --skip-pages, since the PDFs are about to be replaced) and
 again afterwards to compare what was actually produced.
+
+--table prints the 1.2.0 sweep table, rebuilt from simulation.py rather than copied out
+of it, and a copy pasted into either document is compared to it cell by cell.
 """
 from __future__ import annotations
 
@@ -83,6 +86,13 @@ COST_LABELS = ("Summarization calls", "Probe calls", "Total calls", "Approximate
 PAPER_MD = ROOT / "Restorage Drift.md"
 PAPER_PDF = ROOT / "Restorage Drift.pdf"
 S1_PDF = ROOT / "Iterative-Summarization Protocol.pdf"
+
+# The sweep arrived with 1.2.0. A tree that predates it has no simulation.py, and the
+# table check reports that it had nothing to compare rather than failing on the import.
+try:
+    import simulation
+except ImportError:  # pragma: no cover - only the pre-1.2.0 tree
+    simulation = None
 LATEX_BLOCK = re.compile(r"^```\{=latex\}.*?^```", re.S | re.M)
 NUMBER_WORDS = {w: n for n, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
@@ -1546,6 +1556,98 @@ def check_prop4_cycle() -> list[str]:
     return out
 
 
+# --- 1.2.0's sweep table ----------------------------------------------------------
+# The table is emitted from the recursion Figure 2's regression pins, so its numbers are
+# re-derived rather than transcribed from a run. The abridged rows are the twelve the
+# document prints out of the thirty-six the sweep computes.
+
+SWEEP_CYCLES = 40
+SWEEP_HEADER = ("| $\\theta$ | $\\alpha$ | $\\beta$ | $T_A$ | $T_d$ | $T_o$ "
+                "| $T_o - T_d$ | support at $T_d$ |")
+
+# The two §5.6 claims the sweep's checks rest on: the two-candidate equality that makes
+# the zero interval definitional, and the cutoff Proposition 4 gives for the target once
+# the lead changes. Whole clauses, because the bare symbols recur elsewhere in the section.
+LANDMARK_LEMMA = ("If exactly two candidates survive at $T_d$, the other holds "
+                  "$1 - S_{T_d}(x^{*}) > \\tfrac{1}{2}")
+LANDMARK_CUTOFF = "$P(x^{*}) < \\theta^{(1-\\alpha)/\\beta}P(m)$"
+
+
+def sweep_block() -> list[str]:
+    rows = simulation.abridged(simulation.sweep(
+        simulation.PRIOR, simulation.RECORD, simulation.THETAS, simulation.ALPHAS,
+        simulation.BETAS, SWEEP_CYCLES))
+    return simulation.table(rows).splitlines()
+
+
+def sweep_cells(line: str) -> list[str]:
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def sweep_table_in(text: str) -> list[str] | None:
+    """The table's data rows if this document carries one, else None."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.strip() == SWEEP_HEADER:
+            rows = []
+            for row in lines[i + 2:]:
+                if not row.strip().startswith("|"):
+                    break
+                rows.append(row)
+            return rows
+    return None
+
+
+def check_sweep_table(documents: dict[str, str]) -> list[str]:
+    """Hold every pasted copy of the 1.2.0 table to the recursion that produces it."""
+    if simulation is None:
+        print("    (sweep table skipped: simulation.py is not in this tree)")
+        return []
+    expected = sweep_block()[2:]
+    seen = 0
+    out: list[str] = []
+    for label, text in documents.items():
+        got = sweep_table_in(text)
+        if got is None:
+            continue
+        seen += 1
+        if len(got) != len(expected):
+            out.append(f"{label}: the sweep table has {len(got)} rows, the sweep "
+                       f"generates {len(expected)}")
+            continue
+        for n, (g, w) in enumerate(zip(got, expected), start=1):
+            if sweep_cells(g) != sweep_cells(w):
+                out.append(f"{label}: sweep table row {n} reads {g.strip()!r}, "
+                           f"computes {w.strip()!r}")
+    if not seen:
+        print("    (sweep table not placed: --table prints it; nothing to compare yet)")
+    return out
+
+
+def check_landmark_claims() -> list[str]:
+    """The two §5.6 claims the sweep's checks rest on must stay in the paper."""
+    if not PAPER_MD.exists():
+        return [f"missing source: {PAPER_MD.name}"]
+    text = PAPER_MD.read_text(encoding="utf-8")
+    out: list[str] = []
+    for phrase, label in ((LANDMARK_LEMMA, "the two-candidate lemma"),
+                          (LANDMARK_CUTOFF, "the closed-form $T_A$ cutoff")):
+        if phrase not in text:
+            out.append(f"§5.6: {label} is missing")
+    return out
+
+
+def print_sweep_table() -> int:
+    if simulation is None:
+        print("sweep table: simulation.py is not in this tree")
+        return 2
+    block = sweep_block()
+    print("\n".join(block))
+    print(f"\n# {len(block) - 2} rows, {len(' '.join(block).split())} words, "
+          f"re-derived from simulation.py")
+    return 0
+
+
 def check_analysis_specs(text: str) -> list[str]:
     """The analysis statements that tie a count line to the design must still be there.
 
@@ -1696,6 +1798,8 @@ def main() -> int:
             print(f"{label:6s} {word_count(src):,} words, "
                   f"{pages if pages is not None else '?'} pp")
         return 0
+    if "--table" in flags:
+        return print_sweep_table()
     if not PROTOCOL.exists():
         print(f"missing source: {PROTOCOL.name}")
         return 2
@@ -1841,6 +1945,11 @@ def main() -> int:
     problems.extend(check_screen(text))
     problems.extend(check_costs(text))
     problems.extend(check_prediction_5c(text))
+    documents = {"S1": text}
+    if PAPER_MD.exists():
+        documents["paper"] = PAPER_MD.read_text(encoding="utf-8")
+    problems.extend(check_sweep_table(documents))
+    problems.extend(check_landmark_claims())
     problems.extend(check_no_control_characters())
     problems.extend(check_registration_draft())
     problems.extend(check_item_set_names())

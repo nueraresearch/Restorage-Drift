@@ -6,7 +6,7 @@
 
 **Corresponding author:** jbbeebe@student.fullsail.edu  ·  **ORCID:** 0009-0009-2394-9714
 
-**Version 1.1.0 — 29 November 2026.** Preprint; not peer reviewed. Companion test protocol: Supplementary Material S1.
+**Version 1.2.0 — 4 December 2026.** Preprint; not peer reviewed. Companion test protocol: Supplementary Material S1.
 
 ## **Abstract**
 
@@ -188,7 +188,7 @@ $$D_n = \left\{\, x \in A_n : S_n(x) < \theta \max_{y \in A_n} S_n(y) \,\right\}
 
 so a candidate is dropped for falling a fixed factor behind the leading one rather than below a fixed number: it is scale-free and confined to $A_n$, so removal stays distinct from the evidence pathway of Section 5.3. A candidate that loses its evidence becomes unavailable without leaving $K_n$.
 
-The leading candidate is never removed, so this rule cannot by itself empty the active set. Because the threshold is relative, a candidate can be retained for many cycles and then dropped, which fixed-$k$ truncation cannot (5.8). The mechanism is not thereby derived: another system may compress by another rule. Proposition 4 states the consequences.
+The leading candidate is never removed, so this rule cannot by itself empty the active set. Because the threshold is relative, a candidate can be retained for many cycles and then dropped, which fixed-$k$ truncation cannot (5.8). The mechanism is not thereby derived. Proposition 4 states the consequences.
 
 ### **5.3 Evidence Degradation**
 
@@ -240,9 +240,9 @@ with limiting mass zero for $x \notin A_\infty$.
 
 It is conditional on eventual stabilization and positivity, and establishes neither for any empirical system.
 
-Proposition 3 is where the attractor construct earns its place. Once the active set stops changing, the recursion has a single attracting distribution on that set, and its location is fixed by the prior and the exponent $\beta/(1-\alpha)$ rather than by where the chain began. That the starting state disappears from the limit is a property of any contraction toward a fixed point, not a result of this paper: Griffiths and Kalish (2007) establish the corresponding result for iterated Bayesian learning, in which transmission converges to a distribution determined entirely by the prior, regardless of the initial distribution. The recursion above is a tempered member of that family, with $\beta/(1-\alpha)$ acting as a temperature on the prior and $\alpha$ fixing how many cycles of evidence the system retains, $1/(1-\alpha)$. What this paper adds is not the convergence but the support over which it is taken: the limit runs over whatever survived. Where removal follows the relative floor of Section 5.2, Proposition 4 fixes that support as a prior-mass cutoff, so systems reach different attractors when their floors differ or when an external deletion removes candidates the rule would have kept.
+Proposition 3 is where the attractor construct earns its place. Once the active set stops changing, the recursion has a single attracting distribution on that set, and its location is fixed by the prior and the exponent $\beta/(1-\alpha)$ rather than by where the chain began. That the starting state disappears from the limit is a property of any contraction, not a result of this paper: Griffiths and Kalish (2007) establish it for iterated Bayesian learning. The recursion is a tempered member of that family, with $\beta/(1-\alpha)$ a temperature on the prior and $\alpha$ fixing the evidence retained, $1/(1-\alpha)$. What this paper adds is not the convergence but the support over which it is taken: the limit runs over whatever survived. Where removal follows the relative floor of Section 5.2, Proposition 4 fixes that support as a prior-mass cutoff, so systems reach different attractors when their floors differ or when an external deletion removes candidates the rule would have kept.
 
-Two consequences follow for measurement. Tempering is monotone in the prior's mass, so it preserves the ordering of candidates: whenever the prior's mode is unique, the attractor's mode is that same candidate, whatever $\beta/(1-\alpha)$ is. The distance between the attractor and the prior is not preserved in the same way. It grows with the exponent—0.07 in total variation at $\beta = 0.3$ and 0.29 at $\beta = 1.5$, for the illustrative parameters of Figure 2—so a study that asks whether the attractor's mode is the prior's mode tests something the model fixes, while one that asks how far the attractor sits from the prior tests something the model leaves free until $\beta$ and $\alpha$ are estimated.
+Two consequences follow for measurement. Tempering is monotone in the prior's mass, so it preserves the ordering of candidates: whenever the prior's mode is unique, the attractor's mode is that same candidate, whatever $\beta/(1-\alpha)$ is. The distance from the prior is not preserved in the same way. It grows with the exponent—0.07 in total variation at $\beta = 0.3$ and 0.29 at $\beta = 1.5$, for Figure 2's parameters—so a study that asks whether the attractor's mode is the prior's mode tests something the model fixes, while one that asks how far the attractor sits from the prior tests something the model leaves free until $\beta$ and $\alpha$ are estimated.
 
 **Proposition 4 (Endogenous removal is prior-determined).** Let $A_N$ be the active set at cycle $N$, let $m \in A_N$ carry the largest reconstructed mass from $N$ on, and suppose no evidence level crosses $\varepsilon$ after $N$, so that the support changes only through removal. Put $r_n(x) = \log\left(S_n(x)/S_n(m)\right)$ and
 
@@ -276,7 +276,7 @@ The instantiation separates three outcomes that a single measure would confound:
 2. **Direct representational loss:** $x^{*}$ is removed through $D_n$ and leaves the active set at that cycle.
 3. **Delayed evidence-mediated loss:** $x^{*}$ remains in $K_n$ but becomes unavailable when $E_n(x^{*}) \leq \varepsilon$.
 
-These can occur in combination. A candidate can lose probability before it becomes unavailable, and an external deletion can occur with no preceding decline in reconstructed probability. The binary classification of gradual versus instant drift used in earlier formulations is therefore not exhaustive, and the third pathway is the one that requires evidence to be modelled separately from probability.
+These can occur in combination: a candidate can lose probability before becoming unavailable, and an external deletion can occur with no preceding decline. The binary classification of gradual versus instant drift is therefore not exhaustive, and the third pathway requires evidence modelled separately from probability.
 
 Three landmarks follow, and they answer different questions:
 
@@ -284,11 +284,13 @@ $$T_A = \min\{\, n : x^{*} \notin A_n \,\}, \qquad T_d = \min\left\{\, n : S_n(x
 
 $$T_o = \min\{\, n : \exists\, y \neq x^{*},\; S_n(y) > S_n(x^{*}) \,\}.$$
 
-$T_A$ measures loss of availability, $T_d$ loss of majority probability, and $T_o$ the first point at which a rival holds greater individual probability, with $T_A = \infty$ or $T_d = \infty$ where the event is not observed within the horizon. For a normalized distribution, $T_d \leq T_o$ wherever both are defined: if some rival $y$ has $S_n(y) > S_n(x^{*})$, then $2S_n(x^{*}) < S_n(x^{*}) + S_n(y) \leq 1$, so $S_n(x^{*}) < \tfrac{1}{2}$ and majority loss cannot follow overtaking. The converse fails once three or more candidates are scored: a distribution of $(0.4, 0.2, 0.2, 0.2)$ has lost its majority while no rival has overtaken it, and there $T_o = \infty$ with the inequality holding trivially. That gap is the plurality interval, and it is reported as information about how the mass is arranged rather than treated as an inconsistency.
+$T_A$ measures loss of availability, $T_d$ loss of majority probability, and $T_o$ the first point at which a rival holds greater individual probability. For a normalized distribution, $T_d \leq T_o$ wherever both are defined: if some rival $y$ has $S_n(y) > S_n(x^{*})$, then $2S_n(x^{*}) < S_n(x^{*}) + S_n(y) \leq 1$, so $S_n(x^{*}) < \tfrac{1}{2}$ and majority loss cannot follow overtaking. If exactly two candidates survive at $T_d$, the other holds $1 - S_{T_d}(x^{*}) > \tfrac{1}{2} > S_{T_d}(x^{*})$, so $T_o \leq T_d$ and, with $T_d \leq T_o$, $T_o = T_d$: the plurality interval is zero. With three or more the converse can fail—$(0.4, 0.2, 0.2, 0.2)$ has lost its majority with no rival ahead. That gap is the plurality interval, reported as information about how the mass is arranged, not as an inconsistency.
+
+Proposition 4 yields $T_A$ in closed form. Let $m$ be the strongest rival above the floor at cycle 0 and $r_0 = \log\left(S_0(x^{*})/S_0(m)\right)$. $r_n(x^{*})$ follows Proposition 4's contraction to the fixed point $\rho = \frac{\beta}{1-\alpha}\log\left(P(x^{*})/P(m)\right)$, so $x^{*}$ is removed at a finite cycle if and only if $P(x^{*}) < \theta^{(1-\alpha)/\beta}P(m)$, one cycle after Proposition 4's removal cycle, because $T_A$ is read from $A_n$ at the start of a cycle.
 
 ![Retained mass of the original candidate under two reconstruction settings, with the support held fixed at four candidates. Candidate restriction is inactive here, so the figure isolates prior-weighted reweighting: it illustrates Proposition 3 and the separation of $T_d$ from $T_o$, not dynamic candidate loss. The upper curve crosses the one-half threshold at cycle 4 but keeps the lead until cycle 5, so $T_d = 4$ and $T_o = 5$; the lower curve crosses both at cycle 2 and ends in complete prior capture. The budget labels $W = 15$ and $W = 60$ name the two reconstruction settings and are illustrative parameter values: the mapping from a resource budget to $\beta$ is a hypothesis (Section 5.7), not a derived law. Simulated with $P = (0.10, 0.35, 0.35, 0.20)$, $S_0 = (0.94, 0.02, 0.02, 0.02)$, $\alpha = 0.8$, $k = 4$, and $\beta = 1.5$ ($W = 15$) versus $\beta = 0.3$ ($W = 60$).](figures/fig2-drift.png){width=90%}
 
-A majority-loss event is not evidence that the prior causally supplied more than half of the reconstructed content. It is a probability-threshold convention, and separating $T_A$ from $T_d$ is what allows a study to tell representational loss from reweighting.
+A majority-loss event is not evidence that the prior causally supplied more than half the content. It is a probability-threshold convention, and separating $T_A$ from $T_d$ lets a study tell representational loss from reweighting.
 
 ### **5.7 Resource Budget: Hypotheses, Not Theorem**
 

@@ -1,16 +1,16 @@
-# Restorage Drift v1.1.0
+# Restorage Drift v1.2.0
 
 Theory paper and its companion test protocol. No empirical data.
 
 ## Contents
 
 - `Restorage Drift.md` — the theory paper, source text, 7,499 words.
-- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.1.0`, 17 pp.
+- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.2.0`, 17 pp.
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
-- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.1.0`, 15 pp.
+- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.2.0`, 15 pp.
 - Both figures, and the scripts that produce all of it.
 
-The `.pdf` and `.docx` files are the `v1.1.0` builds, made from the Markdown in this tree: they carry the 1.1.0 version line and include the Section 5.2 rewrite, Proposition 4 with its corrected removal cycle, and Prediction 5c. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
+The `.pdf` and `.docx` files are the `v1.2.0` builds, made from the Markdown in this tree: they carry the 1.2.0 version line and include Section 5.6's two-candidate lemma and its closed form for $T_A$. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
 
 ## DOI
 
@@ -18,7 +18,7 @@ The `.pdf` and `.docx` files are the `v1.1.0` builds, made from the Markdown in 
 - Concept DOI (all versions): 10.5281/zenodo.24655062 — https://doi.org/10.5281/zenodo.24655062
 - Zenodo record: https://zenodo.org/records/24655063, registered 29 November 2026
 
-This tree is `v1.1.0` and is not yet deposited; it takes a new version DOI under the same
+This tree is `v1.2.0` and is not yet deposited; it takes a new version DOI under the same
 concept DOI. Cite the deposited record, which stays frozen at `v1.0.0`.
 
 ## Figures
@@ -27,7 +27,7 @@ Both figures are set entirely in Latin Modern — labels, glosses, tick labels, 
 
 ## Build
 
-Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.1.0`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
+Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.2.0`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
 
 ## What is claimed
 
