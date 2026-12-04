@@ -34,6 +34,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import random
 import re
 import subprocess
 import sys
@@ -1625,6 +1626,82 @@ def check_prop4_cycle() -> list[str]:
     return out
 
 
+CLOSED_FORM_ANCHORS = ("the record leads at cycle 0", "still leads at removal",
+                       "the form fails")
+# The draw that exposed the missing conditions: the lead changes at cycle 1 and the form
+# reports the removal one cycle late. It is a fixture, not a random draw, so the guard is
+# exercised on every run rather than whenever a sample happens to contain one.
+CLOSED_FORM_LIMIT = ([0.2029, 0.3735, 0.0595, 0.3641], [0.2233, 0.1818, 0.2440, 0.3510],
+                     0.268, 0.900, 0.50)
+
+
+def check_closed_form_conditions(draws: int = 240, seed: int = 20261204) -> list[str]:
+    """The Section 5.6 form is quoted only where both of its conditions hold.
+
+    The form tracks the ratio to m while the removal rule compares every candidate with the
+    leader, so it is exact only when the record leads at cycle 0 and m still leads at removal.
+    A draw where the lead changes is the one the form cannot report, and the paper says so in
+    those words; this holds the sentence to the code, and the code to the simulation.
+    """
+    if not PAPER_MD.exists():
+        return [f"missing source: {PAPER_MD.name}"]
+    text = PAPER_MD.read_text(encoding="utf-8")
+    out: list[str] = []
+    for anchor in CLOSED_FORM_ANCHORS:
+        if anchor not in text:
+            out.append(f"5.6: the closed form no longer states its conditions ({anchor!r})")
+    try:
+        import simulation as sim
+    except ImportError:
+        return out + ["5.6: simulation.py is missing, so the conditions cannot be exercised"]
+
+    prior, state, alpha, beta, theta = CLOSED_FORM_LIMIT
+    if sim.closed_form_applies(prior, state, theta, alpha, beta):
+        out.append("5.6: a draw where the lead changes is reported as satisfying the form")
+    if sim.closed_form_T_A(prior, state, theta, alpha, beta) == \
+            sim.run(prior, state, alpha, beta, theta)["T_A"]:
+        out.append("5.6: the lead-change draw now agrees with the form, so the guard proves "
+                   "nothing and this fixture needs replacing")
+
+    rng = random.Random(seed)
+    inside = rejected = 0
+    for _ in range(draws):
+        n = 4
+        p = [rng.gammavariate(2.0, 1.0) for _ in range(n)]
+        p = [x / sum(p) for x in p]
+        if rng.random() < 0.7:
+            # the domain the form is written for: the record leads at cycle 0 on state, the
+            # rival with the largest prior is above the floor and takes the lead at cycle 1
+            m = max(range(1, n), key=lambda i: (p[i], -i))
+            q = [(1.0 - 0.45 - 0.35) / max(1, n - 2)] * n
+            q[0], q[m] = 0.45, 0.35
+            q = [x / sum(q) for x in q]
+            a = rng.uniform(0.1, 0.4)
+            b = rng.uniform(1.0, 2.5)
+            th = 0.5
+        else:
+            q = [rng.gammavariate(1.5, 1.0) for _ in range(n)]
+            q = [x / sum(q) for x in q]
+            a = rng.uniform(0.15, 0.85)
+            b = rng.uniform(0.2, 2.0)
+            th = rng.choice([0.5, 1.0 / 3.0, 0.75, 0.9])
+        if not sim.closed_form_applies(p, q, th, a, b):
+            rejected += 1
+            continue
+        inside += 1
+        form = sim.closed_form_T_A(p, q, th, a, b)
+        rule = sim.run(p, q, a, b, th, cycles=60)["T_A"]
+        if form != rule:
+            out.append(f"5.6: a draw inside both conditions has T_A {rule}, the form says {form}")
+    if inside == 0:
+        out.append("5.6: no draw in the sample satisfied both conditions, so the form was "
+                   "not exercised")
+    if not out:
+        print(f"    closed form: {inside} draws inside its conditions match the rule; "
+              f"{rejected} reported inapplicable")
+    return out
+
+
 # --- 1.2.0's sweep table ----------------------------------------------------------
 # The table is emitted from the recursion Figure 2's regression pins, so its numbers are
 # re-derived rather than transcribed from a run. The abridged rows are the twelve the
@@ -2037,6 +2114,7 @@ def main() -> int:
     problems.extend(check_binaries("--rebuilt" not in flags and not building))
     problems.extend(check_reproduce_block())
     problems.extend(check_prop4_cycle())
+    problems.extend(check_closed_form_conditions())
     problems.extend(check_analysis_specs(text))
     problems.extend(check_quotes("--skip-pages" not in flags))
 

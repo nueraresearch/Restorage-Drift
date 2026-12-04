@@ -6,7 +6,7 @@
 
 **Corresponding author:** jbbeebe@student.fullsail.edu  ·  **ORCID:** 0009-0009-2394-9714
 
-**Version 1.2.3 — 4 December 2026.** Preprint; not peer reviewed. Companion test protocol: Supplementary Material S1.
+**Version 1.2.4 — 4 December 2026.** Preprint; not peer reviewed. Companion test protocol: Supplementary Material S1.
 
 ## **Abstract**
 
@@ -276,21 +276,21 @@ The instantiation separates three outcomes that a single measure would confound:
 2. **Direct representational loss:** $x^{*}$ is removed through $D_n$ and leaves the active set at that cycle.
 3. **Delayed evidence-mediated loss:** $x^{*}$ remains in $K_n$ but becomes unavailable when $E_n(x^{*}) \leq \varepsilon$.
 
-These can occur in combination: a candidate can lose probability before becoming unavailable, and an external deletion can occur with no preceding decline. The binary classification of gradual versus instant drift is therefore not exhaustive, and the third pathway requires evidence modelled separately from probability.
+They can occur in combination: a candidate can lose probability before becoming unavailable, and an external deletion can occur with no preceding decline. The binary classification of gradual versus instant drift is therefore not exhaustive, and the third pathway needs evidence modelled separately from probability.
 
-Three landmarks follow, and they answer different questions:
+Three landmarks follow:
 
 $$T_A = \min\{\, n : x^{*} \notin A_n \,\}, \qquad T_d = \min\left\{\, n : S_n(x^{*}) < \tfrac{1}{2} \,\right\},$$
 
 $$T_o = \min\{\, n : \exists\, y \neq x^{*},\; S_n(y) > S_n(x^{*}) \,\}.$$
 
-$T_A$ measures loss of availability, $T_d$ loss of majority probability, and $T_o$ the first point at which a rival holds greater individual probability. For a normalized distribution, $T_d \leq T_o$ wherever both are defined: if some rival $y$ has $S_n(y) > S_n(x^{*})$, then $2S_n(x^{*}) < S_n(x^{*}) + S_n(y) \leq 1$, so $S_n(x^{*}) < \tfrac{1}{2}$ and majority loss cannot follow overtaking. If exactly two candidates survive at $T_d$, the other holds $1 - S_{T_d}(x^{*}) > \tfrac{1}{2} > S_{T_d}(x^{*})$, so $T_o \leq T_d$ and, with $T_d \leq T_o$, $T_o = T_d$: the plurality interval is zero. With three or more the converse can fail—$(0.4, 0.2, 0.2, 0.2)$ has lost its majority with no rival ahead. That gap is the plurality interval, reported as information about how the mass is arranged, not as an inconsistency.
+$T_A$ measures loss of availability, $T_d$ loss of majority probability, and $T_o$ the first point at which a rival holds greater individual probability. For a normalized distribution, $T_d \leq T_o$ wherever both are defined: if some rival $y$ has $S_n(y) > S_n(x^{*})$, then $2S_n(x^{*}) < S_n(x^{*}) + S_n(y) \leq 1$, so $S_n(x^{*}) < \tfrac{1}{2}$ and majority loss cannot follow overtaking. If exactly two candidates survive at $T_d$, the other holds $1 - S_{T_d}(x^{*}) > \tfrac{1}{2} > S_{T_d}(x^{*})$, so $T_o \leq T_d$ and, with $T_d \leq T_o$, $T_o = T_d$: the plurality interval is zero. With three or more it can fail—$(0.4, 0.2, 0.2, 0.2)$ has lost its majority with no rival ahead. That gap is the plurality interval, reported as information about mass arrangement, not as an inconsistency.
 
-Proposition 4 yields $T_A$ in closed form. Let $m$ be the strongest rival above the floor at cycle 0 and $r_0 = \log\left(S_0(x^{*})/S_0(m)\right)$. $r_n(x^{*})$ follows Proposition 4's contraction to the fixed point $\rho = \frac{\beta}{1-\alpha}\log\left(P(x^{*})/P(m)\right)$, so $x^{*}$ is removed at a finite cycle if and only if $P(x^{*}) < \theta^{(1-\alpha)/\beta}P(m)$, one cycle after Proposition 4's removal cycle, because $T_A$ is read from $A_n$ at the start of a cycle.
+Proposition 4 yields $T_A$ in closed form provided the record leads at cycle 0 and $m$, the strongest rival above the floor, still leads at removal. Then $r_0 = \log\left(S_0(x^{*})/S_0(m)\right)$ contracts to the fixed point $\rho = \frac{\beta}{1-\alpha}\log\left(P(x^{*})/P(m)\right)$, so $x^{*}$ is removed at a finite cycle exactly when $P(x^{*}) < \theta^{(1-\alpha)/\beta}P(m)$, one cycle after Proposition 4's removal cycle, since $T_A$ reads $A_n$ at a cycle's start. If a third candidate leads first, the floor follows it and the form fails.
 
 ![Retained mass of the original candidate under two reconstruction settings, with the support held fixed at four candidates. Candidate restriction is inactive here, so the figure isolates prior-weighted reweighting: it illustrates Proposition 3 and the separation of $T_d$ from $T_o$, not dynamic candidate loss. The upper curve crosses the one-half threshold at cycle 4 but keeps the lead until cycle 5, so $T_d = 4$ and $T_o = 5$; the lower curve crosses both at cycle 2 and ends in complete prior capture. The budget labels $W = 15$ and $W = 60$ name the two reconstruction settings and are illustrative parameter values: the mapping from a resource budget to $\beta$ is a hypothesis (Section 5.7), not a derived law. Simulated with $P = (0.10, 0.35, 0.35, 0.20)$, $S_0 = (0.94, 0.02, 0.02, 0.02)$, $\alpha = 0.8$, $k = 4$, and $\beta = 1.5$ ($W = 15$) versus $\beta = 0.3$ ($W = 60$).](figures/fig2-drift.png){width=90%}
 
-A majority-loss event is not evidence that the prior causally supplied more than half the content. It is a probability-threshold convention, and separating $T_A$ from $T_d$ lets a study tell representational loss from reweighting.
+Majority loss is not evidence that the prior causally supplied more than half the content; it is a probability-threshold convention, and separating $T_A$ from $T_d$ lets a study tell loss from reweighting.
 
 ### **5.7 Resource Budget: Hypotheses, Not Theorem**
 

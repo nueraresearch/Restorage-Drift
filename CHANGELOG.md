@@ -844,6 +844,39 @@ The deposited version is `v1.2.1`; this patch only moves the citations to its DO
 - `DEPOSIT.md` inventories this tree and records the served archive's 1,662,513 bytes and MD5
   `8e62e0f1964e7eb15ab3e93dfda676ca`.
 
+## [1.2.4] — 2026-12-04
+
+Section 5.6's closed form now states the two conditions it has always needed, and the reader
+who found the counterexample gets a test that would have caught it.
+
+### Paper
+
+- §5.6 gives both conditions — the record leads at cycle 0, and `$m$`, the strongest rival above
+  the floor, still leads at removal — and says the form fails when another candidate leads
+  first. The reported cycle is one after Proposition 4's, since `$T_A$` reads `$A_n$` at a
+  cycle's start. Text trimmed elsewhere in the section so the word count stays 7,499.
+
+### Simulation
+
+- `closed_form_T_A`'s docstring states both conditions; `closed_form_applies()` re-plays a draw
+  under the rule and rejects it unless they hold, so the form is applied only where it is exact.
+
+### Checker
+
+- `check_closed_form_conditions()` holds the §5.6 sentence to its words, the guard to the
+  review's lead-change draw (which must be rejected, and must disagree with the form), and the
+  form to `run()` across 240 seeded draws that satisfy both conditions.
+
+### Tests
+
+- `mutation_check.py` seeds the disabled guard: with `closed_form_applies()` returning True, the
+  checker must name the lead-change draw.
+
+### Record
+
+- Version lines `1.2.4`; README's DOI badge now points at the concept DOI 10.5281/zenodo.24655062.
+- `DEPOSIT.md` re-inventories the tree; the deposit it cites is unchanged at `v1.2.1`.
+
 ## [1.2.3] — 2026-12-04
 
 `--archive` proves the served file against the manifest it carries, and needs no hand list.

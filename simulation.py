@@ -69,12 +69,14 @@ def run(prior, state, alpha, beta, theta, cycles=40, x=0):
 def closed_form_T_A(prior, record, theta, alpha, beta):
     """The target's removal cycle from the ratio contraction, or None if never removed.
 
-    The target starts as the record's leader and the eventual leader is the rival with the
-    largest prior. The log-ratio to that rival contracts monotonically to
-    rho = (beta/(1-alpha)) log(P_x/P_m), so the target is removed iff that limit is below
-    log(theta); the crossing cycle is the expression Proposition 4 gives, shifted by one for
-    the landmark convention. If the rival is itself below the floor at cycle 0 the target is
-    never the one removed, and the criterion does not apply (theta = 1/3 in the sweep).
+    Two conditions are required, and both are easy to drop: the record is the leader at cycle
+    0, and m - the rival with the largest prior - is still the leader at every cycle up to the
+    one that removes the target. Only then does the log-ratio to m contract to
+    rho = (beta/(1-alpha)) log(P_x/P_m) while the floor is set by m; if another candidate
+    takes the lead, the floor moves with it and this form runs a cycle late. Ask
+    closed_form_applies() before quoting a number from here. If the rival is below the floor
+    at cycle 0 the target is never the one removed, and the criterion does not apply either
+    (theta = 1/3 in the sweep).
     """
     rivals = range(1, len(prior))
     m = max(rivals, key=lambda i: (prior[i], -i))
@@ -91,6 +93,63 @@ def closed_form_T_A(prior, record, theta, alpha, beta):
     n = math.log((math.log(theta) - math.log(rstar)) /
                  (math.log(r0) - math.log(rstar))) / math.log(alpha)
     return math.floor(n) + 2
+
+
+def _replay(prior, record, theta, alpha, beta, cycles):
+    """The removal loop with the leader of each cycle kept, for the closed form's conditions."""
+    n = len(prior)
+    k = list(range(n))
+    s = [max(0.0, float(v)) for v in record]
+    out = []
+    for _ in range(cycles):
+        total = sum(s[i] for i in k)
+        if total <= 0:
+            break
+        s = [s[i] / total if i in k else 0.0 for i in range(n)]
+        leader = max(k, key=lambda i: s[i])
+        out.append((list(k), leader))
+        floor = theta * s[leader]
+        k = [i for i in k if not s[i] < floor]
+        if not k:
+            break
+        tot = sum((s[i] ** alpha) * (prior[i] ** beta) for i in k)
+        s = [(s[i] ** alpha) * (prior[i] ** beta) / tot if i in k else 0.0 for i in range(n)]
+    return out
+
+
+def closed_form_applies(prior, record, theta, alpha, beta, cycles=60):
+    """Whether both conditions closed_form_T_A needs actually hold for this draw.
+
+    The form tracks the log-ratio to m, the rival with the largest prior, while the removal
+    rule compares every candidate with the leader at that cycle. The two agree only if the
+    record leads at cycle 0 and m still leads at every cycle through the one that removes the
+    target; otherwise the floor is set by a candidate the form is not tracking, and quoting
+    the form gives a cycle that is not the one the rule produces.
+    """
+    n = len(prior)
+    if record[0] <= 0 or any(v < 0 for v in record):
+        return False
+    trace = _replay(prior, record, theta, alpha, beta, cycles)
+    if not trace:
+        return False
+    target = closed_form_T_A(prior, record, theta, alpha, beta)
+    if target is None:
+        return False
+    rivals = [i for i in range(1, n) if record[i] >= theta * record[0] and record[i] > 0]
+    if not rivals:
+        return False
+    m = max(rivals, key=lambda i: (prior[i], -i))
+    return _leaders_hold(trace, m, target)
+
+
+def _leaders_hold(trace, m, target) -> bool:
+    """The record leads at cycle 0 and m leads every cycle after it, up to removal."""
+    for cycle, (active, leader) in enumerate(trace[:target]):
+        if 0 not in active:
+            return False
+        if leader != (0 if cycle == 0 else m):
+            return False
+    return True
 
 
 def run_fixed(prior, state, alpha, beta, k, cycles):

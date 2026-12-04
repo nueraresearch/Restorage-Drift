@@ -31,6 +31,7 @@ DRAFT = ROOT / "Registration Fields Draft.md"
 MANIFEST = ROOT / "registration-pack" / "pilot" / "items.real.manifest.json"
 CHECKER = ROOT / "check_thresholds.py"
 PAPER = ROOT / "Restorage Drift.md"
+SIM = ROOT / "simulation.py"
 # The Proposition 4 fixtures are the checker's own constants: a copy of a formula here could
 # drift from the string the check reads and the fault would stop testing anything.
 sys.path.insert(0, str(ROOT))
@@ -165,6 +166,19 @@ def archive_contradiction() -> tuple[Path, str, str] | None:
     if "* text=auto eol=lf" not in text:
         return None
     return target, "* text=auto eol=lf", "* text=auto eol=cr"
+
+
+def closed_form_guard() -> tuple[Path, str, str] | None:
+    """The second condition of Section 5.6's closed form, disabled.
+
+    The form tracks the ratio to m while the removal rule compares with the leader, so it is
+    exact only while m leads. Claiming it applies after the lead moves is the defect the paper
+    carried through three releases; here the checker must name a draw where the lead changes.
+    """
+    old = "    return _leaders_hold(trace, m, target)"
+    if SIM.exists() and SIM.read_text(encoding="utf-8").count(old) == 1:
+        return SIM, old, "    return True"
+    return None
 
 
 def inventory_emission() -> tuple[str, str] | None:
@@ -399,6 +413,10 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
     if contradiction is not None:
         out.append(("archive contradiction", contradiction[0], contradiction[1],
                     contradiction[2], "contradicts the deposit", ("--archive",)))
+    guard = closed_form_guard()
+    if guard is not None:
+        out.append(("closed form conditions", guard[0], guard[1], guard[2],
+                    "a draw where the lead changes is reported as satisfying", ()))
     self_row = deposit_self_digest()
     if self_row is not None:
         out.append(("DEPOSIT self-digest", DEPOSIT, self_row[0], self_row[1],

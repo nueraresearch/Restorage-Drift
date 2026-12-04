@@ -1,16 +1,34 @@
-# Restorage Drift v1.2.3
+# Restorage Drift v1.2.4
 
 Theory paper and its companion test protocol. No empirical data.
 
 ## Contents
 
 - `Restorage Drift.md` — the theory paper, source text, 7,499 words.
-- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.2.3`, 17 pp.
+- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.2.4`, 17 pp.
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
-- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.2.3`, 16 pp.
+- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.2.4`, 16 pp.
 - Both figures, and the scripts that produce all of it.
 
-The `.pdf` and `.docx` files are the `v1.2.3` builds, made from the Markdown in this tree: they carry the 1.2.3 version line and include Section 5.6's two-candidate lemma and its closed form for $T_A$. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
+The `.pdf` and `.docx` files are the `v1.2.4` builds, made from the Markdown in this tree: they carry the 1.2.4 version line and include Section 5.6's two-candidate lemma and its closed form for $T_A$ with both of the conditions that form needs. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
+
+## What changed in 1.2.4
+
+Section 5.6's closed form for `$T_A$` was quoted unconditionally and is not exact
+unconditionally. The form tracks the ratio to `$m$`, the strongest rival above the floor, while
+the removal rule compares every candidate with the leader, so the form holds only while the
+record leads at cycle 0 and `$m$` still leads at removal. Where a third candidate takes the
+lead, it sets the floor the target is measured against and the form reports the removal a cycle
+late: 4 where the rule gives 3, for a draw a reader can reconstruct from the stated priors and
+shares.
+
+The paper now states both conditions and says the form fails when another candidate leads
+first. `simulation.py` gains `closed_form_applies()`, which re-plays a draw under the rule and
+rejects it unless both hold, so the form is quoted only where it is exact;
+`check_closed_form_conditions()` runs the lead-change draw and 240 seeded draws, rejects the
+one and holds the form to the rule across the other, and `tests/mutation_check.py` disables the
+guard and expects the checker to name the draw. The paper's word count is unchanged at 7,499;
+no threshold, count or other result moves.
 
 ## What changed in 1.2.3
 
@@ -40,8 +58,9 @@ No result, threshold or claim moves. S1's §3.1 probe now offers each candidate 
 - Concept DOI (all versions): 10.5281/zenodo.24655062 — https://doi.org/10.5281/zenodo.24655062
 - Zenodo record: https://zenodo.org/records/24821322, published 4 December 2026
 
-This tree is `v1.2.3` and is not itself deposited: it is the `v1.2.1` tree with the version
-line and its citations moved to the record. Cite the deposited version, `v1.2.1`, which stays
+This tree is `v1.2.4` and is not itself deposited: it is the `v1.2.1` tree with the version
+line and its citations moved to the record, and with Section 5.6's closed form stated under
+the conditions it holds. Cite the deposited version, `v1.2.1`, which stays
 frozen at that DOI.
 
 ## Figures
@@ -50,7 +69,7 @@ Both figures are set entirely in Latin Modern — labels, glosses, tick labels, 
 
 ## Build
 
-Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.2.3`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
+Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.2.4`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
 
 ## What is claimed
 
