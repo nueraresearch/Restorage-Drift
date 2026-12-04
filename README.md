@@ -142,12 +142,12 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 | `Restorage Drift.md` | The theory paper, source text, 7,499 words |
 | `Restorage Drift.pdf` `.docx` | The paper as built at `v1.2.0`: 17 pp |
 | `Iterative-Summarization Protocol.md` | Supplementary Material S1, the proposed validation protocol, source text |
-| `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.2.0`: 15 pp |
+| `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.2.0`: 16 pp |
 | `DEPOSIT.md` | The archived tree, file by file, with byte sizes and reproduce commands |
 
 > **Build state.** The `.pdf` and `.docx` files here are the `v1.2.0` builds: 17 pp for the paper
-> and 15 pp for S1, carrying the 1.2.0 version line, Section 5.6's two-candidate lemma and its
-> closed form for `T_A`. `python build.py` and
+> and 16 pp for S1, carrying the 1.2.0 version line, Section 5.6's two-candidate lemma and its
+> closed form for `T_A`, and S1's table of the sweep beside the plurality claim. `python build.py` and
 > `python make_docx.py` reproduce them byte for byte, and `check_thresholds.py` holds them to the
 > sizes and digests `DEPOSIT.md` records. The frozen `v1.0.0` record keeps the earlier builds.
 

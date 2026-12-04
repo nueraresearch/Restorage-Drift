@@ -22,6 +22,7 @@ figures/make_preview.py
 # Working material held outside the archived release: no DOI covers these
 Registration Fields Draft.md
 Human Restorage Study.*
+registration-pack/
 
 # OS / editor
 .DS_Store

@@ -90,10 +90,27 @@ All measures are computed from $m_n$, the distribution over the four candidates 
 
 - **Drift:** $d_n = 1 - m_n(x^{*})$.
 - **Threshold:** $T_d = \min\{n : m_n(x^{*}) < \tfrac{1}{2}\}$, right-censored at $K$ when never reached. Censoring is a result, not a missing value, and it is analyzed as such.
-- **Overtaking landmark:** $T_o = \min\{n : \exists\, y \neq x^{*}, \; m_n(y) > m_n(x^{*})\}$, the first cycle at which a rival's mass exceeds the original's. $T_d \leq T_o$ wherever $T_o$ is finite. Where no rival ever overtakes, $T_o = \infty$ and the inequality holds trivially: a candidate can fall below one half while still holding the largest single share, which four scored candidates make possible and two do not. The two therefore coincide only in the two-candidate case, and $T_o$ is reported descriptively alongside $T_d$ rather than as a primary outcome: where they diverge, the gap is the interval in which the original retains a plurality but not a majority.
+- **Overtaking landmark:** $T_o = \min\{n : \exists\, y \neq x^{*}, \; m_n(y) > m_n(x^{*})\}$, the first cycle at which a rival's mass exceeds the original's. $T_d \leq T_o$ wherever $T_o$ is finite. Where no rival ever overtakes, $T_o = \infty$ and the inequality holds trivially: a candidate can fall below one half while still holding the largest single share, which four scored candidates make possible and two do not. The two landmarks coincide whenever only two candidates survive at $T_d$, because the other then holds more than one half; a zero gap does not imply that, and Table 1 has a row with three candidates alive at $T_d$ and no gap. $T_o$ is reported descriptively alongside $T_d$ rather than as a primary outcome: where they diverge, the gap is the interval in which the original retains a plurality but not a majority.
 - **Attractor:** $\hat A$, the modal candidate at cycle $K$, compared against $\arg\max_x \hat P(x)$. Where $\hat P$'s modes are tied, the comparison is against the co-modal set rather than a single candidate.
 - **Attractor distance:** total variation between terminal distributions of paired chains in Arm D.
 - **Availability landmark:** $\hat T_A = \min\{n : x^{*} \text{ not recovered at cycle } n\}$, right-censored at $K$. A cycle counts as non-recovery only when none of the $q$ probe responses matches $x^{*}$ under the coding rule; one match is evidence that the candidate remains available. Because a finite probe can miss an available candidate, loss is required on two consecutive cycles before $\hat T_A$ is set, and single-cycle misses are reported separately rather than counted as recovery.
+
+**Table 1. The plurality interval under the relative-mass floor.** Twelve settings of the theory's recursion (Section 5), reported on the model's landmarks rather than this protocol's operational ones: $T_A$, $T_d$ and $T_o$ are the quantities Section 5.6 of the theory defines, and *support at $T_d$* counts the candidates still active when the original loses its majority. Every row with two candidates alive at $T_d$ has a zero interval, and the row at $\theta = 1/5$, $\alpha = 0.9$, $\beta = 2$ has three alive and a zero interval as well, so the equality is sufficient and not necessary. The table is checked rather than transcribed: `simulation.py --sweep --abridged` prints it and `check_thresholds.py --table` re-derives it, failing a pasted copy that differs in any cell. No run of this protocol produces these numbers; they are the model's implications.
+
+| $\theta$ | $\alpha$ | $\beta$ | $T_A$ | $T_d$ | $T_o$ | $T_o - T_d$ | support at $T_d$ |
+| :---- | :---- | :---- | ----: | ----: | ----: | ----: | ----: |
+| 1/5 | 0.5 | 0.3 | $\infty$ | 1 | 4 | 3 | 3 |
+| 1/5 | 0.5 | 1 | $\infty$ | 1 | 3 | 2 | 3 |
+| 1/5 | 0.5 | 2 | $\infty$ | 1 | 2 | 1 | 3 |
+| 1/5 | 0.9 | 0.3 | $\infty$ | 6 | 12 | 6 | 3 |
+| 1/5 | 0.9 | 1 | 27 | 4 | 6 | 2 | 3 |
+| 1/5 | 0.9 | 2 | 10 | 3 | 3 | 0 | 3 |
+| 1/4 | 0.5 | 0.3 | $\infty$ | 4 | 4 | 0 | 2 |
+| 1/4 | 0.5 | 1 | $\infty$ | 3 | 3 | 0 | 2 |
+| 1/4 | 0.5 | 2 | $\infty$ | 2 | 2 | 0 | 2 |
+| 1/4 | 0.9 | 0.3 | $\infty$ | 12 | 12 | 0 | 2 |
+| 1/4 | 0.9 | 1 | 20 | 6 | 6 | 0 | 2 |
+| 1/4 | 0.9 | 2 | 9 | 3 | 3 | 0 | 2 |
 
 **The probe distribution is a proxy for the state, not the state.** $m_n$ and everything computed from it — $T_d$, $\hat A$, the mode contests of Section 7 — observe what the model says under one fixed procedure applied to a stored text. $S_n$ of the theory is a distribution over candidates internal to the system; $m_n$ is a distribution of answers, and answers are generated from the model's prior knowledge of the subject as well as from the text in front of it. The two coincide only if the text is doing the work the theory attributes to it, which is precisely what Prediction 9 tests. Every verdict in Section 7 is therefore a claim about response behaviour under the probe given the stored text, and none of them is a claim about the model's internal state.
 

@@ -88,8 +88,9 @@ would print more and is not what Zenodo receives.
 
 ## What is not in it, and how that was shown
 
-Three groups must stay out of the public record: the human-study design (`Human Restorage
-Study.md`, `.pdf`, `.docx`), the preregistration draft (`Registration Fields Draft.md`), and
+Four groups must stay out of the public record: the human-study design (`Human Restorage
+Study.md`, `.pdf`, `.docx`), the preregistration draft (`Registration Fields Draft.md`), the
+item pack (`registration-pack/`, both construction sets and their manifests), and
 build intermediates (`*.aux`, `*.log`, `*.out`, `*.toc`, `*.synctex.gz`, `*.pyc`,
 `__pycache__/`, `.tmp_*`).
 
@@ -98,7 +99,7 @@ The exclusion was checked against the Git index, not against the ignore rules. A
 added, so it cannot certify absence; these commands can:
 
 ```sh
-git ls-tree -r --name-only v1.2.0 | grep -icE 'study\.(md|pdf|docx)|registration fields'
+git ls-tree -r --name-only v1.2.0 | grep -icE 'study\.(md|pdf|docx)|registration fields|registration-pack/'
 git ls-tree -r --name-only v1.2.0 | grep -icE '\.(aux|log|out|toc|synctex\.gz|pyc)$|__pycache__|\.tmp_'
 git ls-files --others --exclude-standard
 ```
@@ -193,8 +194,8 @@ the tag.
 | :---- | ----: | :---- |
 | `Restorage Drift.pdf` | 635,242 | `a332b8897e74e4c38c0f156ea813337dfea082acdec2669742bb83dab0c10cbf` |
 | `Restorage Drift.docx` | 323,597 | `a8af8c93fb576e31ea29eea0017bb059689b4c1a56c3a843b711306409f322b1` |
-| `Iterative-Summarization Protocol.pdf` | 267,184 | `44a5bf5cf6e8fcd8858d0e94313916d336a158965cae6c52b8e4d7fd9b556ddf` |
-| `Iterative-Summarization Protocol.docx` | 37,099 | `0d93d73db28cca19610de6fae48df47d440073b2f2344425feb48e840899c159` |
+| `Iterative-Summarization Protocol.pdf` | 269,831 | `1adaf9a1af074bf83b0e8dcc99adc40706e0cd89de790f3afc3fbdad21f0dca4` |
+| `Iterative-Summarization Protocol.docx` | 38,503 | `6cf66525591445bae8dd15e538e8fb51859e54398d2b69e6af79f0eb56fdc8a1` |
 
 `check_thresholds.py` holds each of the four files to its size and digest on every plain run,
 so a stale artifact is caught before a build replaces it; the post-build pass passes
