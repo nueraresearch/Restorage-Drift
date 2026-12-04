@@ -6,7 +6,7 @@
 
 **Corresponding author:** jbbeebe@student.fullsail.edu  ·  **ORCID:** 0009-0009-2394-9714
 
-**Version 1.2.0 — 4 December 2026.** Preprint; not peer reviewed. Companion test protocol: Supplementary Material S1.
+**Version 1.2.1 — 4 December 2026.** Preprint; not peer reviewed. Companion test protocol: Supplementary Material S1.
 
 ## **Abstract**
 

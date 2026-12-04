@@ -15,9 +15,10 @@ too, so changing a replicate count in one place and not the other fails the chec
 
 The word and page counts are checked the same way, against README, CHANGELOG,
 RELEASE_NOTES and .zenodo.json, and the four built artifacts against the sizes and digests
-DEPOSIT.md records for the deposit (skipped by --rebuilt, which build.py passes after it has
-replaced them). All 22 files of the deposit are held to the same manifest against tag
-v1.0.0, and --archive repeats that against the served archive itself.
+DEPOSIT.md records for the deposit. --build skips the deposit comparisons - the four
+artifacts, the inventory and the tag - because a build runs while the tree is being prepared:
+its binaries are about to be replaced and the deposit's tag may not exist yet. The plain run
+is the one to make at the tag, and --archive repeats it against the served archive itself.
 
 The OSF registration draft is working material that is deliberately kept out of the
 repository, so nothing else can see it drift from the protocol. check_registration_draft()
@@ -1954,9 +1955,18 @@ def main() -> int:
     problems.extend(check_registration_draft())
     problems.extend(check_item_set_names())
     problems.extend(check_item_record(text))
-    problems.extend(check_deposit_inventory())
-    problems.extend(check_binaries("--rebuilt" not in flags))
-    problems.extend(check_archive("--archive" in flags, "--no-archive" in flags))
+    # A build runs while the tree is being prepared for a release: the binaries are about to be
+    # replaced, and the tag DEPOSIT.md names may not exist yet. --build therefore checks what a
+    # build can check - the documents against their arithmetic and quoted counts - and leaves the
+    # deposit to the plain run at the tag.
+    building = "--build" in flags
+    if building:
+        print("    (build: deposit inventory, tag and artifact digests not checked; "
+              "run without --build at the tag)")
+    else:
+        problems.extend(check_deposit_inventory())
+        problems.extend(check_archive("--archive" in flags, "--no-archive" in flags))
+    problems.extend(check_binaries("--rebuilt" not in flags and not building))
     problems.extend(check_reproduce_block())
     problems.extend(check_prop4_cycle())
     problems.extend(check_analysis_specs(text))

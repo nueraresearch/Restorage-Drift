@@ -49,8 +49,9 @@ export PATH="$HOME/.local/bin:$PATH"          # pandoc, pdflatex, kpsewhich, tlm
 `build.py` pins `SOURCE_DATE_EPOCH` for the child processes and rewrites each PDF's trailer
 `/ID` from a digest of the finished file, so two builds of the same sources are byte-identical;
 `make_docx.py` pins the zip timestamps and the `core.xml` dates for the same reason. It prints
-each PDF's page count, and its last step re-runs `check_thresholds.py` with `--rebuilt`, because
-a rebuild changes the four binaries and they are then this build's rather than the deposit's.
+each PDF's page count, and both of its checker passes carry `--build`: a rebuild changes the four
+binaries and the tree being prepared has no tag yet, so a build checks the documents against
+their arithmetic and quoted counts and leaves the deposit to the release check.
 
 The figures look for Latin Modern through `kpsewhich`; `LM_FONT_DIR` overrides that lookup on a
 machine with no TeX on `PATH`. `figures/make_figures.py` also tries to import
@@ -61,12 +62,12 @@ step reports itself skipped and the figures are still written.
 
 ```sh
 export PATH="$HOME/.local/bin:$PATH"
-~/.venvs/docs/bin/python check_thresholds.py --rebuilt    # skip the deposit's binary digests
-~/.venvs/docs/bin/python tests/mutation_check.py          # needs the plain checker to pass first
+~/.venvs/docs/bin/python check_thresholds.py --build      # documents only; no deposit or tag needed
+~/.venvs/docs/bin/python tests/mutation_check.py          # needs the plain checker, so run it after the tag
 ```
 
-Without `--rebuilt` the checker holds the four binaries to the sizes and SHA-256s `DEPOSIT.md`
-records for the deposit, so it fails after a rebuild until the deposit record is regenerated
-for the new tag. That is the intended order: build, update the counts and labels the build
-moved, tag, then regenerate the inventory with
-`python check_thresholds.py --inventory v1.1.0`.
+Without `--build` the checker holds the four binaries to the sizes and SHA-256s `DEPOSIT.md`
+records, and every listed file to the tag that record names, so it fails after a rebuild until
+the deposit is regenerated for the new tag. That is the intended order: build, update the
+counts and labels the build moved, tag, then regenerate the inventory with
+`python check_thresholds.py --inventory v1.2.1`.

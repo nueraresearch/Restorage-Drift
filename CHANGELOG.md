@@ -802,4 +802,25 @@ Section 5's parameter sweep, and two claims about its landmarks. No empirical da
 - `check_thresholds.py` re-derives the table from `simulation.py` (`--table`) and holds a pasted copy to it cell by cell; the two §5.6 claims are anchored as whole clauses.
 - Three new mutation seeds: a moved table row, the lemma turned to three candidates, and the cutoff exponent. The row seed passes only on the row comparison, not on the word-count error beside it.
 
-The paper is 7,499 words / 17 pp (unchanged); S1 is 10,039 words / 16 pp, the table and its caption accounting for the increase.
+At that release the paper was 7,499 words / 17 pp (unchanged) and S1 was 10,039 words / 16 pp, the table and its caption accounting for the increase.
+
+## [1.2.1] — 2026-12-04
+
+Probe amendment. No data was collected under any version.
+
+### Paper
+
+- No wording changes. Its version line moves to 1.2.1 with the tag, as the versioning policy requires, so both of its builds are rebuilt.
+
+### S1
+
+- The probe now offers each candidate as its label and its text together — `1. A — 84 land reports` — instead of a bare label. A bare label has no referent: the label-to-text mapping is construction data the model never receives, so a reply to labels alone measures position rather than the mass the record gives a candidate, and the contamination screen would have been vacuous.
+- The stored state is still withheld from the prior measurement and still never carries the options, so the probe stays a scored, discarded measurement rather than a re-storage event.
+
+The paper is 7,499 words / 17 pp (unchanged); S1 is 10,103 words / 16 pp, the probe amendment accounting for the increase.
+
+### Registration pack (not part of the deposit)
+
+- Arm A, C and E record shares rebuilt into the survivable band [1/2, 5/8): at 1/4 a chain has crossed before cycle 0, and at 1/3 every rival survives but no crossing can occur.
+- Record texts are materialised once by `build_records.py` into `records.jsonl`, which the loop reads and refuses if it does not match the set digest.
+- The set, Standard and record digests move; the freeze record carries all three.

@@ -6,7 +6,7 @@
 
 **A conditional theory of what repeated compression, reconstruction and re-storage do to an information state — and a pre-registration-ready protocol for testing it.**
 
-[![Version: 1.2.0](https://img.shields.io/badge/version-1.2.0-blue.svg?style=flat-square)](CHANGELOG.md)
+[![Version: 1.2.1](https://img.shields.io/badge/version-1.2.1-blue.svg?style=flat-square)](CHANGELOG.md)
 [![License: CC BY 4.0](https://img.shields.io/badge/license-CC--BY--4.0-green.svg?style=flat-square)](LICENSE)
 [![Status: Conceptual Theory](https://img.shields.io/badge/status-conceptual_theory-orange.svg?style=flat-square)](#-what-is-established-vs-not-established)
 [![Data: None](https://img.shields.io/badge/empirical_data-none-lightgrey.svg?style=flat-square)](#notice)
@@ -22,13 +22,13 @@
 
 J.B.T. Beebe · ORCID [0009-0009-2394-9714](https://orcid.org/0009-0009-2394-9714) · Nuera RDL, Monte Vista, Colorado
 
-Version 1.2.0 — 4 December 2026. Preprint; not peer reviewed.
+Version 1.2.1 — 4 December 2026. Preprint; not peer reviewed.
 
 ---
 
 </div>
 
-> **Notice — 4 December 2026:** This repository holds a Version `1.2.0` theory paper and a proposed validation protocol. It states mechanisms and conditional results, and specifies the experiment that would test them. **No empirical data are reported, and no study has been run.** Cross-system application — to human memory, organizations, cultural transmission, or artificial systems — is a hypothesis throughout. Nothing here is evidence for the framework.
+> **Notice — 4 December 2026:** This repository holds a Version `1.2.1` theory paper and a proposed validation protocol. It states mechanisms and conditional results, and specifies the experiment that would test them. **No empirical data are reported, and no study has been run.** Cross-system application — to human memory, organizations, cultural transmission, or artificial systems — is a hypothesis throughout. Nothing here is evidence for the framework.
 
 ---
 
@@ -94,7 +94,7 @@ Both figures are drawn by `figures/make_figures.py` at the parameters stated in 
 
 ## ✅ What is established vs. not established
 
-| Dimension | Established in Version `1.2.0` | Not established / requires empirical work |
+| Dimension | Established in Version `1.2.1` | Not established / requires empirical work |
 | :--- | :--- | :--- |
 | **Formal structure** | Separation of removal, evidence decay and reconstruction into three operations on one state | That any observed system behaves this way |
 | **Derived results** | Three conditional results for a finite candidate universe — nested active support, finite support stabilization, convergence to a restricted power-weighted prior — and, from Proposition 4, a terminal support that is a prior-mass cutoff when removal follows a relative-mass floor | That the conditions hold in any real compression pipeline |
@@ -140,14 +140,15 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 | File | What it is |
 |---|---|
 | `Restorage Drift.md` | The theory paper, source text, 7,499 words |
-| `Restorage Drift.pdf` `.docx` | The paper as built at `v1.2.0`: 17 pp |
+| `Restorage Drift.pdf` `.docx` | The paper as built at `v1.2.1`: 17 pp |
 | `Iterative-Summarization Protocol.md` | Supplementary Material S1, the proposed validation protocol, source text |
-| `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.2.0`: 16 pp |
+| `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.2.1`: 16 pp |
 | `DEPOSIT.md` | The archived tree, file by file, with byte sizes and reproduce commands |
 
-> **Build state.** The `.pdf` and `.docx` files here are the `v1.2.0` builds: 17 pp for the paper
-> and 16 pp for S1, carrying the 1.2.0 version line, Section 5.6's two-candidate lemma and its
-> closed form for `T_A`, and S1's table of the sweep beside the plurality claim. `python build.py` and
+> **Build state.** The `.pdf` and `.docx` files here are the `v1.2.1` builds: 17 pp for the paper
+> and 16 pp for S1, carrying the 1.2.1 version line, Section 5.6's two-candidate lemma and its
+> closed form for `T_A`, S1's table of the sweep beside the plurality claim, and S1's §3.1 probe,
+> which shows each candidate as its label and text. `python build.py` and
 > `python make_docx.py` reproduce them byte for byte, and `check_thresholds.py` holds them to the
 > sizes and digests `DEPOSIT.md` records. The frozen `v1.0.0` record keeps the earlier builds.
 
@@ -161,28 +162,28 @@ Requires Pandoc and a LaTeX distribution providing `pdflatex`.
 python build.py
 ```
 
-That rebuilds `Restorage Drift.pdf` and `Iterative-Summarization Protocol.pdf`. It first runs `check_thresholds.py`, which recomputes the protocol's derived numbers: every alpha, beta and power in Section 7.1 from that row's unit count, no-effect rate and line, and the Section 9 cost table's call counts, token estimates, band-share sensitivities and coding hours from the stated design. It stops the build when the table, the note beneath it, the prediction text or the design statements disagree with the arithmetic. Its pre-build pass also holds the four built files to the sizes and digests `DEPOSIT.md` records for the deposit, so a stale artifact stops a build before anything is replaced; the post-build pass passes `--rebuilt` and skips that check, since the binaries at that point are the ones the build has just written.
+That rebuilds `Restorage Drift.pdf` and `Iterative-Summarization Protocol.pdf`. It first runs `check_thresholds.py`, which recomputes the protocol's derived numbers: every alpha, beta and power in Section 7.1 from that row's unit count, no-effect rate and line, and the Section 9 cost table's call counts, token estimates, band-share sensitivities and coding hours from the stated design. It stops the build when the table, the note beneath it, the prediction text or the design statements disagree with the arithmetic. Both of its passes run the checker with `--build`, which verifies the documents against their arithmetic and quoted counts but leaves the deposit alone: a tree being prepared for a release has no tag yet and its binaries are about to be replaced, so the inventory, the tag and the four digests belong to the release check. Run `python check_thresholds.py` at the tag to verify them.
 
 ```bash
 python check_thresholds.py        # the numbers, the inventory, and every quoted count
-python check_thresholds.py --inventory v1.2.0  # print the next deposit's inventory block
-python check_thresholds.py --inventory v1.2.0 --verify  # also hold the pasted copy to the tag
+python check_thresholds.py --inventory v1.2.1  # print the next deposit's inventory block
+python check_thresholds.py --inventory v1.2.1 --verify  # also hold the pasted copy to the tag
 python check_thresholds.py --archive  # also re-download the served archive and hash every member
 python tests/mutation_check.py    # every seeded fault; all must be caught, none may skip
 python check_thresholds.py --counts
 ```
 
-That inventory check needs tag `v1.2.0` in the clone: it hashes every file `DEPOSIT.md` lists
+That inventory check needs tag `v1.2.1` in the clone: it hashes every file `DEPOSIT.md` lists
 and compares it with the tag's blob, and a clone without the tag **fails** rather than passing
 without a comparison — a shallow CI checkout is exactly the case that matters. Fetch it once
 with `git fetch --tags`, or, where the clone takes only one branch, with
-`git fetch origin refs/tags/v1.2.0:refs/tags/v1.2.0`. A checkout that carries no tags by design
+`git fetch origin refs/tags/v1.2.1:refs/tags/v1.2.1`. A checkout that carries no tags by design
 — a source archive downloaded from the record, say — opts out explicitly with `--no-archive`,
 which reports in its output that the comparison did not happen; `python build.py --no-archive`
 forwards the flag to both of its checker passes. Adding `--archive` goes further and
 re-downloads the served archive, checks its MD5 against the record's, and compares every member
 with the same rows; the record it reads is the frozen `v1.0.0` one, so in this tree it reports
-every member as differing until `v1.2.0` is deposited.
+every member as differing until `v1.2.1` is deposited.
 
 Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 7,499 words, at the 7,500-word journal limit.
 
@@ -199,7 +200,7 @@ pandoc "Restorage Drift.md" -o "Restorage Drift.pdf" \
 
 ## 🧾 Held outside this record
 
-Two working documents are in neither this repository nor its `v1.2.0` tag, and neither is cited by the paper:
+Two working documents are in neither this repository nor its `v1.2.1` tag, and neither is cited by the paper:
 
 - `Human Restorage Study.*` — human-study design, v1.2. Its own header says it is not a supplement.
 - `Registration Fields Draft.md` — draft OSF preregistration fields, derived from S1: its error ceilings, Holm family, count lines and design figures are the protocol's own values and are re-checked against it on every build made where the file exists. Its three open values are settled: an open-weights snapshot pinned by provider, repository, revision, quantization and engine version; one OSF project holding every artifact class; and a 10% share at which a compromised arm is flagged rather than voided. The file carries no proposal markers and is ready to file; it has not been filed. The exclusion rules were never open: five objective clauses, three redraws, and no rule added after the first chain.
@@ -214,13 +215,13 @@ Semantic versioning, with one exception: the record moves when **a claim, a thre
 - **`MINOR`** — new material that tests or extends the theory without altering it.
 - **`PATCH`** — corrections that leave every claim, threshold and inventory line where it was.
 
-Version `1.0.0` is the first published tree, `1.1.0` added Proposition 4's relative-mass floor, and `1.2.0` is the current one, adding Section 5's parameter sweep, the two-candidate lemma and a closed form for `T_A`; `CHANGELOG.md` records each change and its reason.
+Version `1.0.0` is the first published tree, `1.1.0` added Proposition 4's relative-mass floor, and `1.2.0` added Section 5's parameter sweep, the two-candidate lemma and a closed form for `T_A`. `1.2.1` is the current one: it changes no result, and amends S1's probe so each candidate is offered as its label and text — the wording the registration pack and the harness already use, since a bare label has no referent. `CHANGELOG.md` records each change and its reason.
 
 ---
 
 ## 📖 Citation
 
-The current public version is the Zenodo record, [10.5281/zenodo.24655063](https://doi.org/10.5281/zenodo.24655063), which holds this repository's 22-file tree at tag `v1.0.0`. This tree is `v1.2.0` and is not yet deposited; it takes a new version DOI under the same concept DOI when it is. Cite as:
+The current public version is the Zenodo record, [10.5281/zenodo.24655063](https://doi.org/10.5281/zenodo.24655063), which holds this repository's 22-file tree at tag `v1.0.0`. This tree is `v1.2.1` and is not yet deposited; it takes a new version DOI under the same concept DOI when it is. Cite as:
 
 ```bibtex
 @article{beebe2026restorage,
@@ -235,7 +236,7 @@ The current public version is the Zenodo record, [10.5281/zenodo.24655063](https
 }
 ```
 
-Repository: https://github.com/nueraresearch/Restorage-Drift/tree/v1.2.0
+Repository: https://github.com/nueraresearch/Restorage-Drift/tree/v1.2.1
 
 ---
 

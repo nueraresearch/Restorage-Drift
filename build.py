@@ -193,7 +193,9 @@ def main():
 
     # Sections 7.1 and 9 each state derived numbers in several places, and four files
     # quote the word counts. Recompute all of it before spending a minute on figures.
-    # Page counts need the PDFs, so that part waits until after the build.
+    # Page counts need the PDFs, so that part waits until after the build. Both passes run
+    # with --build, which leaves the deposit alone: this tree is being prepared, so its
+    # binaries are about to be replaced and its tag may not exist yet.
     step("metadata")
     problems = check_metadata()
     if problems:
@@ -204,7 +206,8 @@ def main():
     print("    .zenodo.json: required fields present")
 
     step("derived numbers")
-    rc = run([sys.executable, ROOT / "check_thresholds.py", "--skip-pages", *archive_flag])
+    rc = run([sys.executable, ROOT / "check_thresholds.py", "--skip-pages", "--build",
+              *archive_flag])
     if rc.returncode != 0:
         print("derived numbers disagree with their arithmetic - not building", file=sys.stderr)
         return rc.returncode
@@ -234,10 +237,10 @@ def main():
         print(f"    -> {out.name}" + (f", {n} pages" if n else "") + note)
 
     # With the PDFs rebuilt, the page counts every file quotes can be checked as well. The
-    # binaries are now this build's, not the deposit's, so --rebuilt tells the check to skip
-    # the deposit digests rather than fail on a legitimate rebuild.
+    # binaries are now this build's, not the deposit's, so --build keeps the post-build pass
+    # from comparing them with a deposit the tree has moved past.
     step("quoted counts")
-    rc = run([sys.executable, ROOT / "check_thresholds.py", "--rebuilt", *archive_flag])
+    rc = run([sys.executable, ROOT / "check_thresholds.py", "--build", *archive_flag])
     if rc.returncode != 0:
         print("a quoted count disagrees with the built document", file=sys.stderr)
         return rc.returncode

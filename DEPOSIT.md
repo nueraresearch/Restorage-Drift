@@ -8,27 +8,27 @@ rather than against a page that may have been cached.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **25 files,
-1,958,727 bytes**:
+1,963,152 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `.gitattributes` | 114 | `95c07fd72d298e7f3cc311f360dda0095f4ebda1832749c2db46fe7cd53b84a6` |
 | `.gitignore` | 474 | `9d11f25fe027ba4e443c67e01b2262a25fd09767a2afbfff73622521b84e0c83` |
-| `.zenodo.json` | 2,693 | `68624494f7cf1d6ca36ead3d078b0bb9ec87811060bbeb835b92413f3efb3c9c` |
-| `BUILDING.md` | 3,458 | `526fc6c8ed881bc03158d78264ccba4a20e896a5bb87098f5b0cec62706d42d2` |
-| `CHANGELOG.md` | 59,307 | `70116990fe55555874157f58cc5ae38f82dd58ac4050944238f618b2197e4ae0` |
-| `DEPOSIT.md` | 14,049 | — |
-| `Iterative-Summarization Protocol.docx` | 38,503 | `6cf66525591445bae8dd15e538e8fb51859e54398d2b69e6af79f0eb56fdc8a1` |
-| `Iterative-Summarization Protocol.md` | 58,031 | `9a241818863ebc82974c5a83967343dc40f15c64275652c0e39dbdd7cd7c80c8` |
-| `Iterative-Summarization Protocol.pdf` | 269,831 | `1adaf9a1af074bf83b0e8dcc99adc40706e0cd89de790f3afc3fbdad21f0dca4` |
+| `.zenodo.json` | 2,753 | `1d215321e0a9de30554512fc4c8469a4ac2b7922ce0bc929da96bc866da11cef` |
+| `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
+| `CHANGELOG.md` | 60,728 | `b499fc8c99f444b8687f586cab3644d75a83e793ccba17ea4baa94a4704b4e34` |
+| `DEPOSIT.md` | 14,177 | — |
+| `Iterative-Summarization Protocol.docx` | 38,583 | `42f1a9ae82a6759a2883f7c6a62f57d478b8198c8abad96df221a55c5b41de3c` |
+| `Iterative-Summarization Protocol.md` | 58,384 | `9f0ddcb768691972ad64333c13addce1076ca3dd5217e096af46d02e0038c717` |
+| `Iterative-Summarization Protocol.pdf` | 270,026 | `9cda2d1e93cb1ce311913cb9c4b8778c5ab4c9b31006ea3fd955cb907abcd596` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
-| `README.md` | 15,675 | `fc8fab87e6929a86e2f3f8198bacc90ece6a52d66f2cb76d67275dffd0842888` |
-| `RELEASE_NOTES.md` | 4,402 | `60be5655dc215f63a4a1c9cfc15a54ef5bb3fd853ee7fce24e90d648f1789f3c` |
-| `Restorage Drift.docx` | 323,597 | `a8af8c93fb576e31ea29eea0017bb059689b4c1a56c3a843b711306409f322b1` |
-| `Restorage Drift.md` | 53,382 | `49555c6c8b537bb766ad98548d291bb16d7ab786472d9eb2855965db55d9b3f8` |
-| `Restorage Drift.pdf` | 635,242 | `a332b8897e74e4c38c0f156ea813337dfea082acdec2669742bb83dab0c10cbf` |
-| `build.py` | 11,395 | `b42fb8bea20d6ad8db63fad18b7f39880e5fe7d71a2aff846f51ec4a55013df6` |
-| `check_thresholds.py` | 98,940 | `ff5d8e859354a054783bb4beb17e1a3110860d09b54989e1f230bf9c084ad558` |
+| `README.md` | 16,021 | `66423c7dab6e2745ed7671f8741bea04034f944c36e1519eaf2f6cfaef109c4f` |
+| `RELEASE_NOTES.md` | 5,255 | `ba490ac10aa36fd2fdee4b371cea0ac17575ba5f8466dd0a48c07b3dcf0ab36e` |
+| `Restorage Drift.docx` | 323,597 | `be2dc04fa95983fd71eba71816cc5aef6ecd76ddd28c561211971bc9a06799e2` |
+| `Restorage Drift.md` | 53,382 | `2c6b65a0c0f3502daa7a8ae965d85de9bb19e389a990ab0a7367339b5d9e9c80` |
+| `Restorage Drift.pdf` | 635,242 | `e4a9a25cdaabbe6d8da8dc7f7bd650faf7470bfd0871d640ec5dea05f5939cc5` |
+| `build.py` | 11,591 | `919c456164e61b44683bbfe8e48f5e252c788a14be61b2d77954f1c091523f10` |
+| `check_thresholds.py` | 99,608 | `a4aca8618336f9bf2f85c7b8c98b6ae755f2fb06e4581325defcb8edc1d0448f` |
 | `fig-header.tex` | 200 | `ae7a1117341dda5f45d2bc8c81b400afc9f0f9716598d2c08d5924fbeb97420f` |
 | `figures/fig1-cycle.png` | 116,678 | `bf577138d0a255c194eee2fbed22071d0e45016688389dc8b66ecceeef247397` |
 | `figures/fig2-drift.png` | 190,526 | `0e081be4b901d6768395b52d2b21e83604f21c6401f2a3967f766bedc0b562c1` |
@@ -37,17 +37,17 @@ without anything untracked or ignored. This release's tree is **25 files,
 | `simulation.py` | 11,376 | `7ad083d321290ce2b15a888a310ad9389840aa51c3ef16d9ad8d27e14a06ae2c` |
 | `tests/mutation_check.py` | 25,922 | `f013e6d3255addcd4f4be498c76527a3a63e6fa0bffb0c61747a5b5c7ad7d8b3` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **1,958,727** | |
+| **Total** | **1,963,152** | |
 
 Reproduce the count and the total:
 
 ```sh
-git ls-tree -r --long v1.2.0 | awk '{n++; s+=$4} END {print n, s}'
+git ls-tree -r --long v1.2.1 | awk '{n++; s+=$4} END {print n, s}'
 ```
 
 Each row's SHA-256 is the digest of that file as served in the archive, so the table is a
 manifest of the deposit and not only a byte count. `check_thresholds.py` hashes every file at
-tag `v1.2.0` and compares it with its row, which needs no network; `python
+tag `v1.2.1` and compares it with its row, which needs no network; `python
 check_thresholds.py --archive` adds the served file itself, checking its MD5 against the
 record's and comparing all 24 members with these same rows. A clone that does not hold the
 tag fails the check instead of passing without a comparison — shallow checkouts are the case
@@ -59,18 +59,20 @@ cannot contain its own SHA-256; `check_archive` verifies that row's size and req
 placeholder, so a self-digest cannot be recorded by mistake. That count is also the only value
 in the table that depends on the table: writing it changes the file's length, so it is iterated
 to a fixed point — `--inventory` solves it against the working file, and by hand it is a write,
-a commit and a measurement per pass — until the row and the tag agree. The table above settled after one paste: `--inventory v1.2.0` printed this file's row at
-the fixed point, the paste left the file at that length, and `--verify` agreed with the
-tag, because a pass can move the count only by the digits it adds or removes. That run
-reported the row count and total above as matching `v1.2.0`, and the plain checker prints
-`archive: 25 members match v1.2.0`.
+a commit and a measurement per pass — until the row and the tag agree.
+
+The table above was pre-filled from the working tree: every other row was read from the
+files, and this file's own row was solved to its fixed point locally, so the row and the
+tree agree as written. The tag remains. Once the tree is committed and tagged,
+`--inventory v1.2.1` prints the same block, `--verify` holds a pasted copy to the tag
+before anything moves, and the plain checker prints `archive: 25 members match v1.2.1`.
 
 For a new deposit the inventory is one command. Tag the tree provisionally, then `python
-check_thresholds.py --inventory v1.2.0` prints the whole block — the sentence above the table,
+check_thresholds.py --inventory v1.2.1` prints the whole block — the sentence above the table,
 every row's size and SHA-256 read from the tag, the total, and `DEPOSIT.md`'s own row already at
 its fixed point for this file. Paste that block, amend the commit, move the tag to it, and run
 the checker: it confirms the 24 members, and the tag it confirms is the one the deposit pushes.
-`--inventory v1.2.0 --verify` asks that question before the commit, by pasting the block into a
+`--inventory v1.2.1 --verify` asks that question before the commit, by pasting the block into a
 copy of this file in memory and holding the copy to the tag, so a failing paste is seen without
 committing or moving anything.
 
@@ -99,8 +101,8 @@ The exclusion was checked against the Git index, not against the ignore rules. A
 added, so it cannot certify absence; these commands can:
 
 ```sh
-git ls-tree -r --name-only v1.2.0 | grep -icE 'study\.(md|pdf|docx)|registration fields|registration-pack/'
-git ls-tree -r --name-only v1.2.0 | grep -icE '\.(aux|log|out|toc|synctex\.gz|pyc)$|__pycache__|\.tmp_'
+git ls-tree -r --name-only v1.2.1 | grep -icE 'study\.(md|pdf|docx)|registration fields|registration-pack/'
+git ls-tree -r --name-only v1.2.1 | grep -icE '\.(aux|log|out|toc|synctex\.gz|pyc)$|__pycache__|\.tmp_'
 git ls-files --others --exclude-standard
 ```
 
@@ -164,7 +166,7 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.2.0` and is not yet deposited. The previous version is frozen at `v1.0.0`:
+This tree is `v1.2.1` and is not yet deposited. The previous version is frozen at `v1.0.0`:
 its record holds the 22-file tree that its own `DEPOSIT.md`, at the tag, inventories.
 
 | | |
@@ -178,39 +180,40 @@ its record holds the 22-file tree that its own `DEPOSIT.md`, at the tag, invento
 | File MD5 | `abd0027d9c63f5b28450c7d51c85eaa4` |
 
 `--archive` reads the record URL, the served file's name and its MD5 from this file, so in
-this tree it compares the `v1.2.0` rows against the `v1.0.0` archive and fails — the correct
-answer for a tree that has not been deposited. There is no served file for `v1.2.0` until it
+this tree it compares the `v1.2.1` rows against the `v1.0.0` archive and fails — the correct
+answer for a tree that has not been deposited. There is no served file for `v1.2.1` until it
 is. The version DOI names a release and is the one to cite; the concept DOI names the project
 and resolves to the newest version, which is what this release is published under. A published
 version is not edited: `v1.0.0` keeps its DOIs and its bytes.
 
 ## The built artifacts, as built for this version
 
-The four binaries in this tree are the `v1.2.0` builds, made from the Markdown beside them;
+The four binaries in this tree are the `v1.2.1` builds, made from the Markdown beside them;
 `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of
 the tag.
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
-| `Restorage Drift.pdf` | 635,242 | `a332b8897e74e4c38c0f156ea813337dfea082acdec2669742bb83dab0c10cbf` |
-| `Restorage Drift.docx` | 323,597 | `a8af8c93fb576e31ea29eea0017bb059689b4c1a56c3a843b711306409f322b1` |
-| `Iterative-Summarization Protocol.pdf` | 269,831 | `1adaf9a1af074bf83b0e8dcc99adc40706e0cd89de790f3afc3fbdad21f0dca4` |
-| `Iterative-Summarization Protocol.docx` | 38,503 | `6cf66525591445bae8dd15e538e8fb51859e54398d2b69e6af79f0eb56fdc8a1` |
+| `Restorage Drift.pdf` | 635,242 | `e4a9a25cdaabbe6d8da8dc7f7bd650faf7470bfd0871d640ec5dea05f5939cc5` |
+| `Restorage Drift.docx` | 323,597 | `be2dc04fa95983fd71eba71816cc5aef6ecd76ddd28c561211971bc9a06799e2` |
+| `Iterative-Summarization Protocol.pdf` | 270,026 | `9cda2d1e93cb1ce311913cb9c4b8778c5ab4c9b31006ea3fd955cb907abcd596` |
+| `Iterative-Summarization Protocol.docx` | 38,583 | `42f1a9ae82a6759a2883f7c6a62f57d478b8198c8abad96df221a55c5b41de3c` |
 
 `check_thresholds.py` holds each of the four files to its size and digest on every plain run,
-so a stale artifact is caught before a build replaces it; the post-build pass passes
-`--rebuilt`, because there the files are the ones that build has just written. For `v1.0.0`
+which is the check to make at the tag. A build's own passes use `--build` and skip that
+comparison, along with the inventory and the tag: a tree being prepared for a release has no
+tag yet, and the binaries it is about to write are not the deposit's. For `v1.0.0`
 the four members of the served archive were compared with the checkout and matched the digests
 its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to this table.
 
 ## What this record does not establish
 
 - The whole tree is machine-checked against the tag, not against a deposit. All 24 files are
-  held to the digests above against tag `v1.2.0` on every run, and the four binaries are
+  held to the digests above against tag `v1.2.1` on every run, and the four binaries are
   additionally held from the working tree. A checkout without the tag fails the check rather
   than skipping it: `git fetch --tags` is the fix, and `--no-archive` the deliberate opt-out
   for a tree that carries no tags. `--archive` still describes the frozen `v1.0.0` record, so
-  it does not match this tree until `v1.2.0` is deposited; running it then, and updating these
+  it does not match this tree until `v1.2.1` is deposited; running it then, and updating these
   rows together, is how a served archive is re-verified rather than assumed.
 - The metadata check is static, and the record above is its receipt for `v1.0.0` only. It
   shows the file carried the required fields before the deposit was made; it does not cover
