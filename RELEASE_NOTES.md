@@ -1,16 +1,34 @@
-# Restorage Drift v1.2.9
+# Restorage Drift v1.2.10
 
 Theory paper and its companion test protocol. No empirical data.
 
 ## Contents
 
 - `Restorage Drift.md` — the theory paper, source text, 7,799 words.
-- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.2.9`, 18 pp.
+- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.2.10`, 18 pp.
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
-- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.2.9`, 16 pp.
+- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.2.10`, 16 pp.
 - Both figures, and the scripts that produce all of it.
 
-The `.pdf` and `.docx` files are the `v1.2.9` builds, made from the Markdown in this tree: they carry the 1.2.9 version line and include Section 5.6's two-candidate lemma and its closed form for $T_A$ with both of the conditions that form needs. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
+The `.pdf` and `.docx` files are the `v1.2.10` builds, made from the Markdown in this tree: they carry the 1.2.10 version line and include Section 5.6's two-candidate lemma and its closed form for $T_A$ with both of the conditions that form needs. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
+
+## What changed in 1.2.10
+
+The record now cites the deposit that exists. Nothing in the paper or S1 moves.
+
+`v1.2.9` was deposited on 4 December 2026 as record 24825293 (DOI 10.5281/zenodo.24825293),
+and its archive — `nueraresearch/Restorage-Drift-v1.2.9.zip`, 1,677,601 bytes, 26 members —
+is byte-identical to tag `v1.2.9`. The README, `DEPOSIT.md`, this file and `.zenodo.json`
+named `v1.2.1` instead: the deposit from before Section 5.6's conditions, so a reader holding
+this tree was told to cite a version three releases older.
+
+Publishing a release deposits it, so a tree's own version DOI exists only after the release
+that mints it, and the file that describes a tree can only name the deposit before it. Both
+files now say which deposit they name and how to reach the one for this tree: the newest
+version under the concept DOI 10.5281/zenodo.24655062.
+
+- Version lines `1.2.10`; the paper and S1 text, references, word counts and page counts do
+  not move.
 
 ## What changed in 1.2.9
 
@@ -127,14 +145,16 @@ No result, threshold or claim moves. S1's §3.1 probe now offers each candidate 
 
 ## DOI
 
-- Deposited record: `v1.2.1` — version DOI 10.5281/zenodo.24821322, https://doi.org/10.5281/zenodo.24821322
+- Deposited record: `v1.2.9` — version DOI 10.5281/zenodo.24825293, https://doi.org/10.5281/zenodo.24825293
 - Concept DOI (all versions): 10.5281/zenodo.24655062 — https://doi.org/10.5281/zenodo.24655062
-- Zenodo record: https://zenodo.org/records/24821322, published 4 December 2026
+- Zenodo record: https://zenodo.org/records/24825293, published 4 December 2026
+- Deposited before it: `v1.2.1` — 10.5281/zenodo.24821322, frozen at that DOI
 
-This tree is `v1.2.9` and is not itself deposited: it is the `v1.2.1` tree with the version
-line and its citations moved to the record, and with Section 5.6's closed form stated under
-the conditions it holds. Cite the deposited version, `v1.2.1`, which stays
-frozen at that DOI.
+This tree is `v1.2.10`. Publishing this release deposits it, so the version DOI for this exact
+tree is created with its record, and the newest version under the concept DOI is that deposit.
+The deposit that precedes it, and the one cited here, is `v1.2.9`, which holds this tree's
+paper and protocol byte for byte except for the version line and this citation paragraph. The
+deposit before that, `v1.2.1`, stays frozen at its own DOI.
 
 ## Figures
 
@@ -142,7 +162,7 @@ Both figures are set entirely in Latin Modern — labels, glosses, tick labels, 
 
 ## Build
 
-Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.2.9`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
+Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.2.10`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
 
 ## What is claimed
 

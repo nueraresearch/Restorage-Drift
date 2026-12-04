@@ -989,3 +989,20 @@ found nothing to correct.
   move.
 
 The paper is 7,799 words / 18 pp; S1 is 10,103 words / 16 pp.
+
+## [1.2.10] — 2026-12-04
+
+The record cites the deposit that exists. `v1.2.9` was deposited as record 24825293, and the
+README, `DEPOSIT.md`, `RELEASE_NOTES.md` and `.zenodo.json` still named `v1.2.1`.
+
+### Record
+
+- The citation now names `v1.2.9` (10.5281/zenodo.24825293) and its archive: 26 members,
+  1,677,601 bytes, MD5 `c8e59cf7cfa91b8ffc2d30f813961d16`, byte-identical to tag `v1.2.9`.
+- `DEPOSIT.md` records that deposit's record, date, file and MD5, and states the rule that
+  makes a one-version lag unavoidable: publishing a release deposits it, so a tree's own DOI
+  is created after the file that describes it.
+- Version lines `1.2.10`; the paper and S1 text, references, word counts and page counts do
+  not move.
+
+The paper is 7,799 words / 18 pp; S1 is 10,103 words / 16 pp.
