@@ -1304,6 +1304,7 @@ ARCHIVE_RECORD = re.compile(r"^\| Zenodo record \| (https://zenodo\.org/records/
                              re.M)
 ARCHIVE_FILE = re.compile(r"^\| File \| `([^`]+\.zip)`, ([\d,]+) bytes \|$", re.M)
 ARCHIVE_MD5 = re.compile(r"^\| File MD5 \| `([0-9a-f]{32})` \|$", re.M)
+ARCHIVE_AMENDED = re.compile(r"^### Amended since the deposit\b(.*?)(?=^#{2,3} )", re.M | re.S)
 
 
 def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
@@ -1314,6 +1315,13 @@ def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
     no network. `--archive` adds the other end of the chain - it downloads the served file,
     checks its MD5 against the record's, and holds every member to the same rows - so
     archive, table and tag are verified against each other rather than one against itself.
+
+    A tree that is newer than the deposit is not a contradiction. DEPOSIT.md may declare, under
+    "Amended since the deposit", which members it has moved since that file was served; those
+    are reported as newer and the check passes, because a citation patch that follows a deposit
+    cannot leave the deposit untouched. Everything undeclared must still hold, and a declared
+    member that turns out to match is a failure too, so the declaration cannot outlive the
+    difference it describes.
 
     A clone that cannot supply the tag fails rather than passing without a comparison: a
     shallow CI checkout is exactly the case where the check would otherwise report nothing
@@ -1337,24 +1345,40 @@ def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
     m = re.search(r"git ls-tree -r --long (\S+)", text)
     ref = m.group(1) if m else "v1.0.0"
     out: list[str] = []
+    declared = ARCHIVE_AMENDED.search(text)
+    amended = set(re.findall(r"^- `([^`]+)`", declared.group(1), re.M)) if declared else set()
+    newer: list[str] = []
 
-    def compare(path: str, data: bytes, where: str) -> None:
-        """Hold one file to its row: size always, digest except for the carrying file."""
+    def compare(path: str, data: bytes, where: str, allow_newer: bool = False) -> None:
+        """Hold one file to its row: size always, digest except for the carrying file.
+
+        With `allow_newer`, a member DEPOSIT.md declares amended since the deposit counts as
+        the tree being newer rather than as a contradiction; every other difference fails.
+        """
         size, digest = rows[path]
+        problems: list[str] = []
         if len(data) != size:
-            out.append(f"{path}: {where} is {len(data):,} bytes, the table records {size:,}")
+            problems.append(f"{where} is {len(data):,} bytes, the table records {size:,}")
         if path == CARRYING_FILE:
             if digest is not None:
-                out.append(f"{path}: records a digest for the file that carries the table; a "
-                           "file cannot hold its own SHA-256, so the cell must be the placeholder")
+                problems.append("records a digest for the file that carries the table; a file "
+                                "cannot hold its own SHA-256, so the cell must be the placeholder")
+        elif digest is None:
+            problems.append("no digest recorded")
+        else:
+            got = hashlib.sha256(data).hexdigest()
+            if got != digest:
+                problems.append(f"{where} hashes to {got[:16]}..., the table records "
+                                f"{digest[:16]}...")
+        if not problems:
             return
-        if digest is None:
-            out.append(f"{path}: no digest recorded")
+        if allow_newer and path in amended:
+            newer.append(path)
             return
-        got = hashlib.sha256(data).hexdigest()
-        if got != digest:
-            out.append(f"{path}: {where} hashes to {got[:16]}..., the table records "
-                       f"{digest[:16]}...")
+        if allow_newer:
+            out.extend(f"{path}: contradicts the deposit: {p}" for p in problems)
+            return
+        out.extend(f"{path}: {p}" for p in problems)
 
     compared_with_tag = False
 
@@ -1418,10 +1442,22 @@ def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
                 where = "the archive" if path in members else "the table"
                 out.append(f"DEPOSIT.md: {path} is in {where} only")
             for path in sorted(set(members) & set(rows)):
-                compare(path, members[path], "the archive holds")
+                compare(path, members[path], "the archive holds", allow_newer=True)
+            for path in sorted((amended & set(members)) - set(newer)):
+                out.append(f"DEPOSIT.md: declares {path} amended since the deposit, but the "
+                           "archive holds the bytes recorded for it")
+            for path in sorted(amended - set(members)):
+                out.append(f"DEPOSIT.md: declares {path} amended since the deposit, but the "
+                           "archive does not hold it")
             if not out:
-                print(f"    archive: {len(members)} members of the served file match the table"
-                      + (f" and {ref}" if compared_with_tag else ""))
+                if newer:
+                    served_version = re.search(r"-v(\d+\.\d+\.\d+)\.zip$", served.group(1))
+                    called = f"v{served_version.group(1)}" if served_version else "the"
+                    print(f"    archive: {len(members)} members; {len(members) - len(newer)} match "
+                          f"the {called} deposit and {len(newer)} are newer, as DEPOSIT.md declares")
+                else:
+                    print(f"    archive: {len(members)} members of the served file match the table"
+                          + (f" and {ref}" if compared_with_tag else ""))
 
     if not out and compared_with_tag and not fetch:
         print(f"    archive: {len(rows)} members match {ref}")

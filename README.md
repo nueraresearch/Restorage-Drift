@@ -182,8 +182,9 @@ with `git fetch --tags`, or, where the clone takes only one branch, with
 which reports in its output that the comparison did not happen; `python build.py --no-archive`
 forwards the flag to both of its checker passes. Adding `--archive` goes further and
 re-downloads the served archive, checks its MD5 against the record's, and compares every member
-with the same rows; the record it reads is the `v1.2.1` deposit, so in this tree it reports the eleven members
-that moved after that deposit as differing.
+with the same rows; the record it reads is the `v1.2.1` deposit, so in this tree it reports the members that moved after
+that deposit as newer than the deposit and passes; anything that differs
+without being declared there still fails.
 
 Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 7,499 words, at the 7,500-word journal limit.
 
