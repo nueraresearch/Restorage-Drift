@@ -35,7 +35,7 @@ PAPER = ROOT / "Restorage Drift.md"
 # drift from the string the check reads and the fault would stop testing anything.
 sys.path.insert(0, str(ROOT))
 from check_thresholds import (LANDMARK_CUTOFF, LANDMARK_LEMMA, P4_CEILING, P4_CLAUSE,
-                              P4_OLD_CLAUSE, P4_STATED)
+                              P4_OLD_CLAUSE, P4_STATED, SWEEP_HEADER)
 try:
     import simulation
 except ImportError:  # the pre-1.2.0 tree has no sweep to seed
@@ -195,38 +195,50 @@ def deposit_archive_md5() -> tuple[str, str] | None:
     return f"`{md5}`", f"`{flipped}`"
 
 
-def sweep_table_seed() -> tuple[str, str, str] | None:
-    """The 1.2.0 table with one T_d moved a cycle later, appended after S1's last line.
+def manifest_digest_mutation() -> tuple[Path, str, str] | None:
+    """The first manifest's digest, one hex digit flipped.
 
-    The checker rebuilds the table from simulation.py, so a pasted copy that differs in a
-    single cell has to fail. The row is chosen for a finite T_d: an infinity cannot be
-    nudged by one. The anchor is the last non-empty line, and it must be unique, so the
-    fault cannot land somewhere other than the table's insertion point. The expected text
-    names the row that was actually moved, so a reordering cannot turn the fault into a
-    false catch through the skip note or the word-count error it also causes.
+    The construction sets are regenerated when their items change, so the seed reads the
+    digest that is actually there rather than a letter that was true once; a hard-coded
+    prefix would turn this fault into a silent skip exactly when the sets had been rebuilt.
     """
-    if simulation is None:
-        return None
-    block = simulation.table(simulation.abridged(simulation.sweep(
-        simulation.PRIOR, simulation.RECORD, simulation.THETAS, simulation.ALPHAS,
-        simulation.BETAS, 40))).splitlines()
-    body = block[2:]
-    moved = None
-    for i, line in enumerate(body):
-        cells = [c.strip() for c in line.strip().strip("|").split("|")]
-        if cells[4] != "$\\infty$":
-            cells[4] = str(int(cells[4]) + 1)
-            body[i] = "| " + " | ".join(cells) + " |"
-            moved = i + 1
-            break
-    if moved is None:
-        return None
+    for path in sorted(MANIFEST.parent.glob("*.manifest.json")):
+        m = re.search(r'"sha256": "([0-9a-f]{64})"', path.read_text(encoding="utf-8"))
+        if not m:
+            continue
+        digest = m.group(1)
+        flipped = ("0" if digest[0] != "0" else "1") + digest[1:]
+        return (path, f'"sha256": "{digest}', f'"sha256": "{flipped}')
+    return None
+
+
+def sweep_table_seed() -> tuple[str, str, str] | None:
+    """One cell of the table as placed in S1, with its T_d moved a cycle later.
+
+    The table lives in the document now, so the fault is one of its rows edited in place:
+    a second copy appended below would sit behind the real table, and a checker that reads
+    the first one would never look at it. The row is chosen for a finite T_d, because an
+    infinity cannot be nudged by one, and the expected text names the row that was moved
+    rather than the shared prefix, so neither the skip note nor a word-count error can
+    count as a catch.
+    """
     text = S1.read_text(encoding="utf-8")
-    anchor = next((ln for ln in reversed(text.splitlines()) if ln.strip()), "")
-    if not anchor or text.count(anchor) != 1:
+    lines = text.splitlines()
+    start = next((i for i, line in enumerate(lines) if line.strip() == SWEEP_HEADER), None)
+    if start is None:
         return None
-    return (anchor, anchor + "\n\n" + "\n".join([block[0], block[1], *body]),
-            f"S1: sweep table row {moved} reads")
+    for n, line in enumerate(lines[start + 2:], start=1):
+        if not line.strip().startswith("|"):
+            break
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) != 8 or cells[4] == "$\\infty$":
+            continue
+        moved = list(cells)
+        moved[4] = str(int(cells[4]) + 1)
+        if text.count(line) != 1:
+            return None
+        return (line, "| " + " | ".join(moved) + " |", f"S1: sweep table row {n} reads")
+    return None
 
 
 def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
@@ -395,8 +407,9 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
     if DRAFT.exists():
         out.append(("draft names a bare items.jsonl", DRAFT, "**Item set.**",
                     "**Item set.** `items.jsonl`.", "names a bare", ()))
-    if MANIFEST.exists():
-        out.append(("item-set manifest digest", MANIFEST, '"sha256": "8', '"sha256": "7',
+    manifest = manifest_digest_mutation()
+    if manifest is not None:
+        out.append(("item-set manifest digest", manifest[0], manifest[1], manifest[2],
                     "registration pack", ()))
     return out
 
