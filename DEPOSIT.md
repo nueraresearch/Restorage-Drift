@@ -48,9 +48,9 @@ git ls-tree -r --long v1.2.11 | awk '{n++; s+=$4} END {print n, s}'
 
 Each row's SHA-256 is the digest of that file as served in the archive, so the table is a
 manifest of the deposit and not only a byte count. `check_thresholds.py` hashes every file at
-tag `v1.2.11` and compares it with its row, which needs no network; `python
+tag `v1.2.12` and compares it with its row, which needs no network; `python
 check_thresholds.py --archive` adds the served file itself, checking its MD5 against the
-record's and comparing all 25 members with these same rows. A clone that does not hold the
+record's and comparing all 26 members with these same rows. A clone that does not hold the
 tag fails the check instead of passing without a comparison — shallow checkouts are the case
 that matters — and `--no-archive` is the explicit way to say the comparison is not being
 made, which the output then reports.
@@ -66,15 +66,14 @@ The table above was pre-filled from the working tree: every other row was read f
 files, and this file's own row was solved to its fixed point locally, so the row and the
 tree agree as written. The tag remains. Once the tree is committed and tagged,
 `--inventory v1.2.1` prints the same block, `--verify` holds a pasted copy to the tag
-before anything moves, and the plain checker prints `archive: 25 members match v1.2.1`.
+before anything moves, and the plain checker prints `archive: 26 members match v1.2.12`.
 
-For a new deposit the inventory is one command. Tag the tree provisionally, then `python
-check_thresholds.py --inventory v1.2.1` prints the whole block — the sentence above the table,
-every row's size and SHA-256 read from the tag, the total, and `DEPOSIT.md`'s own row already at
-its fixed point for this file. Paste that block, amend the commit, move the tag to it, and run
-the checker: it confirms the 25 members, and the tag it confirms is the one the deposit pushes.
-`--inventory v1.2.1 --verify` asks that question before the commit, by pasting the block into a
-copy of this file in memory and holding the copy to the tag, so a failing paste is seen without
+For a new deposit the inventory is not written by hand. `python release.py prep --version X`
+builds the tree, turns the staged index into a tree object with `git write-tree`, and emits the
+block above from that object — no provisional tag, no amend, no tag move. Its own row is solved
+to a fixed point, and `release.py tag` then commits, tags and runs this checker at the tag.
+`--inventory v1.2.12 --verify` still answers the same question by hand, by pasting the block into
+a copy of this file in memory and holding the copy to the tag, so a failing paste is seen without
 committing or moving anything.
 
 Rehearsing this on a scratch branch ends with `git checkout -f`, which discards uncommitted work
@@ -102,8 +101,8 @@ The exclusion was checked against the Git index, not against the ignore rules. A
 added, so it cannot certify absence; these commands can:
 
 ```sh
-git ls-tree -r --name-only v1.2.1 | grep -icE 'study\.(md|pdf|docx)|registration fields|registration-pack/'
-git ls-tree -r --name-only v1.2.1 | grep -icE '\.(aux|log|out|toc|synctex\.gz|pyc)$|__pycache__|\.tmp_'
+git ls-tree -r --name-only v1.2.12 | grep -icE 'study\.(md|pdf|docx)|registration fields|registration-pack/'
+git ls-tree -r --name-only v1.2.12 | grep -icE '\.(aux|log|out|toc|synctex\.gz|pyc)$|__pycache__|\.tmp_'
 git ls-files --others --exclude-standard
 ```
 
@@ -167,28 +166,29 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.2.11`; the deposit it comes from is `v1.2.10`, record 24825769, whose 26 members
-are byte-identical to the files at the `v1.2.10` tag. Publishing a release deposits it, so a
+This tree is `v1.2.12`; the deposit it comes from is `v1.2.11`, record 24825984, whose 26 members
+are byte-identical to the files at the `v1.2.11` tag. Publishing a release deposits it, so a
 tree's own version DOI is created with the record and only after the release that mints it;
 the file that describes a tree therefore names the deposit before it. This tree differs from
-that deposit in the version line and the records it moves — both Markdown sources, their four
-builds, `README.md`, `RELEASE_NOTES.md`, `CHANGELOG.md`, `.zenodo.json` and this file — and in
-nothing else: no claim, threshold, count or text moves with them. The deposit before that,
+that deposit in the version line, the two added files (`release.py`, `RELEASING.md`), and the
+records it moves — both Markdown sources, their four builds, `README.md`, `RELEASE_NOTES.md`,
+`CHANGELOG.md`, `.zenodo.json` and this file — and in nothing else: no claim, threshold, count or
+text moves with them. The deposit before that,
 `v1.2.1`, is frozen at its own DOI, and the first, `v1.0.0`, holds the 22-file tree its own
 `DEPOSIT.md` inventories.
 
 | | |
 | :---- | :---- |
-| Zenodo record | https://zenodo.org/records/24825769 |
-| Version DOI (v1.2.10) | `10.5281/zenodo.24825769` |
+| Zenodo record | https://zenodo.org/records/24825984 |
+| Version DOI (v1.2.11) | `10.5281/zenodo.24825984` |
 | Concept DOI (all versions) | `10.5281/zenodo.24655062` |
-| Registered | 2026-12-04T10:20:26Z |
+| Registered | 2026-12-04T10:26:33Z |
 | State | published, findable, open access |
-| File | `nueraresearch/Restorage-Drift-v1.2.10.zip`, 1,678,461 bytes |
-| File MD5 | `4b76352d84064333f8a38478b2b02e5f` |
+| File | `nueraresearch/Restorage-Drift-v1.2.11.zip`, 1,678,923 bytes |
+| File MD5 | `49f8a6686c61936e1b06880ac020cc09` |
 
 `--archive` reads the record URL, the served file's name and its MD5 from this file, so it
-downloads the `v1.2.10` archive, checks that MD5 against the record, and then holds the archive
+downloads the `v1.2.11` archive, checks that MD5 against the record, and then holds the archive
 to the `DEPOSIT.md` it carries: every member against the row beside it, its self row against
 its own size, and its `Total` against the sum of those rows. Only then are that manifest and
 this one compared. Because the archive is the deposit immediately before this tree, the two

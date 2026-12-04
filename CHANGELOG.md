@@ -1023,3 +1023,21 @@ corrected.
   not move.
 
 The paper is 7,799 words / 18 pp; S1 is 10,103 words / 16 pp.
+
+## [1.2.12] — 2026-12-04
+
+One release command, and the two stale lines in `DEPOSIT.md` are fixed.
+
+### Release
+
+- `release.py` prepares, tags and verifies a release: it moves the version labels, builds
+  both PDFs and DOCX files, regenerates the inventory from `git write-tree` (no provisional
+  tag, no amend, no tag move), rewrites the four artifact rows, and hashes every member of
+  the served Zenodo archive against the tag. `RELEASING.md` is the runbook.
+- `check` audits what nothing read before: the artifact table's version label, and the tags
+  named in command-shaped prose. It found `DEPOSIT.md`'s "25 members" (the tree has 26) and
+  its `--inventory v1.2.1` examples, two releases behind.
+- The citation moves to `v1.2.11` (record 24825984). The tree is 28 files.
+- Version lines `1.2.12`; no claim, threshold, count or text moves.
+
+The paper is 7,799 words / 18 pp; S1 is 10,103 words / 16 pp.
