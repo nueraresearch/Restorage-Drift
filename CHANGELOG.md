@@ -824,3 +824,22 @@ The paper is 7,499 words / 17 pp (unchanged); S1 is 10,103 words / 16 pp, the pr
 - Arm A, C and E record shares rebuilt into the survivable band [1/2, 5/8): at 1/4 a chain has crossed before cycle 0, and at 1/3 every rival survives but no crossing can occur.
 - Record texts are materialised once by `build_records.py` into `records.jsonl`, which the loop reads and refuses if it does not match the set digest.
 - The set, Standard and record digests move; the freeze record carries all three.
+
+## [1.2.2] — 2026-12-04
+
+The deposited version is `v1.2.1`; this patch only moves the citations to its DOI.
+
+### Paper
+
+- Version line `1.2.2`; text, references and word count unchanged (7,499 words, 17 pp).
+
+### S1
+
+- Version line `1.2.2`; text unchanged (5,218 words, 16 pp).
+
+### Record
+
+- `README.md`, `RELEASE_NOTES.md` and `.zenodo.json` cite version DOI `10.5281/zenodo.24821322`
+  (record 24821322, `v1.2.1`, published 4 December 2026) under concept DOI `10.5281/zenodo.24655062`.
+- `DEPOSIT.md` inventories this tree and records the served archive's 1,662,513 bytes and MD5
+  `8e62e0f1964e7eb15ab3e93dfda676ca`.
