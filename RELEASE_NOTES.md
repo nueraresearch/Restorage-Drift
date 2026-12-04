@@ -17,7 +17,10 @@ The `.pdf` and `.docx` files are the `v1.2.2` builds, made from the Markdown in 
 No text, result, threshold or claim moves. `v1.2.1` was deposited on 4 December 2026 as
 record 24821322; this patch moves the version lines and every DOI and citation reference to
 that record, so the tree a reader holds names the deposit it came from. `DEPOSIT.md` now
-inventories this tree and records the served archive's MD5.
+inventories this tree, records the served archive's MD5, and lists under *Amended since the
+deposit* the members that have moved since: `--archive` reports those as newer than the
+deposit and passes, while an undeclared difference is named as contradicting the deposit
+and fails.
 
 ## What changed in 1.2.1
 
