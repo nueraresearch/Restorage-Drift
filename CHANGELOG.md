@@ -947,3 +947,25 @@ who found the counterexample gets a test that would have caught it.
 ### Paper and S1
 
 - Version lines `1.2.3`; text, references, word counts and page counts unchanged.
+
+## [1.2.8] — 2026-12-04
+
+Each of the five citations now has a sentence saying what it supports, and the word limit's
+provenance is recorded rather than asserted.
+
+### Paper
+
+- §4 gives Alemohammad et al. (2024), Dohmatob et al. (2024), Bertrand et al. (2024) and
+  Shumailov et al. (2024) a sentence each; its iterated-learning bullet gives Suchow, Bourgin &
+  Griffiths (2017) one; §5.9 gives Mahowald et al. (2024) one. Each states what that work
+  supports, so no citation stands as a bare parenthetical.
+- The paper is 7,799 words / 18 pp; S1 is 10,103 words / 16 pp, and no claim, threshold or
+  result moves.
+
+### Record
+
+- The 8,000-word limit is recorded as the author's own for this series: first stated at 1.2.7,
+  documented here from 1.2.8, and raisable to 8,500 only with the author's express permission,
+  which nothing in this tree grants or implies.
+- Version lines `1.2.8`; `README.md`, `.zenodo.json` and `RELEASE_NOTES.md` carry the new counts.
+- `DEPOSIT.md` re-inventories the tree; the deposit it cites remains `v1.2.1`.
