@@ -843,3 +843,26 @@ The deposited version is `v1.2.1`; this patch only moves the citations to its DO
   (record 24821322, `v1.2.1`, published 4 December 2026) under concept DOI `10.5281/zenodo.24655062`.
 - `DEPOSIT.md` inventories this tree and records the served archive's 1,662,513 bytes and MD5
   `8e62e0f1964e7eb15ab3e93dfda676ca`.
+
+## [1.2.3] — 2026-12-04
+
+`--archive` proves the served file against the manifest it carries, and needs no hand list.
+
+### Checker
+
+- `--archive` now reads the `DEPOSIT.md` inside the archive: every member against its own row,
+  the carrying row against its own size, and the `Total` row against the sum of the rows.
+- It then compares that manifest with this tree's. A member whose row differs is newer
+  than the deposit and passes; a member whose bytes differ while its row does not contradicts
+  the deposit and fails.
+- The `Amended since the deposit` section is retired, so a post-deposit edit costs its
+  inventory row and nothing else.
+
+### Tests
+
+- `mutation_check.py` seeds the contradiction: it edits a file the deposit holds unchanged,
+  leaving its row alone, and expects `--archive` to fail on it.
+
+### Paper and S1
+
+- Version lines `1.2.3`; text, references, word counts and page counts unchanged.

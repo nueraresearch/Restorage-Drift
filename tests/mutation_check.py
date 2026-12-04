@@ -151,6 +151,22 @@ def deposit_artifact_row() -> tuple[str, str, str] | None:
             f"Restorage Drift.pdf reads {bumped} bytes")
 
 
+def archive_contradiction() -> tuple[Path, str, str] | None:
+    """A file the deposit holds unchanged, edited without touching its inventory row.
+
+    The row still records the served archive's bytes, so neither the tag comparison nor the
+    plain run can see this: they hold the tag's bytes to that row. Only `--archive` can name it,
+    because only there do the tree's bytes and the archive's bytes sit beside the same row.
+    """
+    target = ROOT / ".gitattributes"
+    if not target.exists():
+        return None
+    text = target.read_text(encoding="utf-8")
+    if "* text=auto eol=lf" not in text:
+        return None
+    return target, "* text=auto eol=lf", "* text=auto eol=cr"
+
+
 def inventory_emission() -> tuple[str, str] | None:
     """The line that writes the block, and the print() that adds a byte the block lacks.
 
@@ -379,6 +395,10 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
     if archive is not None:
         out.append(("DEPOSIT archive MD5", DEPOSIT, archive[0], archive[1],
                     "the served file hashes to", ("--archive",)))
+    contradiction = archive_contradiction()
+    if contradiction is not None:
+        out.append(("archive contradiction", contradiction[0], contradiction[1],
+                    contradiction[2], "contradicts the deposit", ("--archive",)))
     self_row = deposit_self_digest()
     if self_row is not None:
         out.append(("DEPOSIT self-digest", DEPOSIT, self_row[0], self_row[1],

@@ -1300,28 +1300,43 @@ def check_binaries(released: bool = True) -> list[str]:
     return out
 
 
+def parse_inventory(text: str) -> dict[str, tuple[int, str | None]]:
+    """The inventory table in a DEPOSIT.md-shaped document, keyed by path.
+
+    The working copy and the copy carried inside the served archive are read by this same
+    function, so a difference between the two tables is a difference in the documents and not
+    in two parsers.
+    """
+    rows: dict[str, tuple[int, str | None]] = {}
+    for m in re.finditer(r"^\| `([^`]+)` \| ([\d,]+) \| (`[0-9a-f]{64}`|—|-) \|$", text, re.M):
+        cell = m.group(3)
+        rows[m.group(1)] = (int(m.group(2).replace(",", "")),
+                            cell.strip("`") if cell.startswith("`") else None)
+    return rows
+
+
 ARCHIVE_RECORD = re.compile(r"^\| Zenodo record \| (https://zenodo\.org/records/(\d+)) \|$",
                              re.M)
 ARCHIVE_FILE = re.compile(r"^\| File \| `([^`]+\.zip)`, ([\d,]+) bytes \|$", re.M)
 ARCHIVE_MD5 = re.compile(r"^\| File MD5 \| `([0-9a-f]{32})` \|$", re.M)
-ARCHIVE_AMENDED = re.compile(r"^### Amended since the deposit\b(.*?)(?=^#{2,3} )", re.M | re.S)
+ARCHIVE_TOTAL = re.compile(r"^\| \*\*Total\*\* \| \*\*([\d,]+)\*\* \|$", re.M)
 
 
 def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
-    """Every member of the deposit must hold the bytes the inventory records for it.
+    """Hold this tree to its tag, and the served archive to the manifest it carries.
 
     Against git the reference is the tag: a tree tagged differently from the one that was
     served is exactly the drift this catches, and comparing 22 digests against `v1.0.0` needs
-    no network. `--archive` adds the other end of the chain - it downloads the served file,
-    checks its MD5 against the record's, and holds every member to the same rows - so
-    archive, table and tag are verified against each other rather than one against itself.
+    no network. `--archive` adds the other end of the chain, and it reads that end from the
+    archive itself: the `DEPOSIT.md` inside the zip must agree with every member beside it,
+    with its own size row and with its own total, so a served file that does not match its own
+    manifest fails before anything about this tree is considered.
 
-    A tree that is newer than the deposit is not a contradiction. DEPOSIT.md may declare, under
-    "Amended since the deposit", which members it has moved since that file was served; those
-    are reported as newer and the check passes, because a citation patch that follows a deposit
-    cannot leave the deposit untouched. Everything undeclared must still hold, and a declared
-    member that turns out to match is a failure too, so the declaration cannot outlive the
-    difference it describes.
+    Only then are the two manifests compared. A member whose row differs between them has been
+    declared changed by the tree's own table and is reported as newer than the deposit; a
+    member whose bytes differ while its row does not is a contradiction and fails, because
+    nothing declares that change. No separate list is kept, so a post-deposit edit costs its
+    row and nothing else.
 
     A clone that cannot supply the tag fails rather than passing without a comparison: a
     shallow CI checkout is exactly the case where the check would otherwise report nothing
@@ -1335,27 +1350,18 @@ def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
         print("    (no DEPOSIT.md - archive not checked)")
         return []
     text = DEPOSIT_DOC.read_text(encoding="utf-8")
-    rows: dict[str, tuple[int, str | None]] = {}
-    for m in re.finditer(r"^\| `([^`]+)` \| ([\d,]+) \| (`[0-9a-f]{64}`|—|-) \|$", text, re.M):
-        cell = m.group(3)
-        rows[m.group(1)] = (int(m.group(2).replace(",", "")),
-                            cell.strip("`") if cell.startswith("`") else None)
+    rows = parse_inventory(text)
     if not rows:
         return ["DEPOSIT.md: the inventory table carries no digests"]
     m = re.search(r"git ls-tree -r --long (\S+)", text)
     ref = m.group(1) if m else "v1.0.0"
     out: list[str] = []
-    declared = ARCHIVE_AMENDED.search(text)
-    amended = set(re.findall(r"^- `([^`]+)`", declared.group(1), re.M)) if declared else set()
     newer: list[str] = []
 
-    def compare(path: str, data: bytes, where: str, allow_newer: bool = False) -> None:
-        """Hold one file to its row: size always, digest except for the carrying file.
-
-        With `allow_newer`, a member DEPOSIT.md declares amended since the deposit counts as
-        the tree being newer rather than as a contradiction; every other difference fails.
-        """
-        size, digest = rows[path]
+    def problems_for(path: str, data: bytes, where: str,
+                     table: dict[str, tuple[int, str | None]]) -> list[str]:
+        """Hold one file to its row: size always, digest except for the carrying file."""
+        size, digest = table[path]
         problems: list[str] = []
         if len(data) != size:
             problems.append(f"{where} is {len(data):,} bytes, the table records {size:,}")
@@ -1363,22 +1369,14 @@ def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
             if digest is not None:
                 problems.append("records a digest for the file that carries the table; a file "
                                 "cannot hold its own SHA-256, so the cell must be the placeholder")
-        elif digest is None:
+            return problems
+        if digest is None:
             problems.append("no digest recorded")
-        else:
-            got = hashlib.sha256(data).hexdigest()
-            if got != digest:
-                problems.append(f"{where} hashes to {got[:16]}..., the table records "
-                                f"{digest[:16]}...")
-        if not problems:
-            return
-        if allow_newer and path in amended:
-            newer.append(path)
-            return
-        if allow_newer:
-            out.extend(f"{path}: contradicts the deposit: {p}" for p in problems)
-            return
-        out.extend(f"{path}: {p}" for p in problems)
+            return problems
+        got = hashlib.sha256(data).hexdigest()
+        if got != digest:
+            problems.append(f"{where} hashes to {got[:16]}..., the table records {digest[:16]}...")
+        return problems
 
     compared_with_tag = False
 
@@ -1403,7 +1401,7 @@ def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
         for path in sorted(tracked & set(rows)):
             blob = subprocess.run(["git", "cat-file", "blob", f"{ref}:{path}"], cwd=ROOT,
                                   capture_output=True).stdout
-            compare(path, blob, f"at {ref}")
+            out.extend(f"{path}: {p}" for p in problems_for(path, blob, f"at {ref}", rows))
 
     if fetch:
         record, served, md5_row = (ARCHIVE_RECORD.search(text), ARCHIVE_FILE.search(text),
@@ -1438,23 +1436,57 @@ def check_archive(fetch: bool = False, skip: bool = False) -> list[str]:
                         out.append(f"archive: member outside the archive root: {head}")
                         continue
                     members[tail] = z.read(info.filename)
-            for path in sorted(set(members) ^ set(rows)):
-                where = "the archive" if path in members else "the table"
-                out.append(f"DEPOSIT.md: {path} is in {where} only")
-            for path in sorted(set(members) & set(rows)):
-                compare(path, members[path], "the archive holds", allow_newer=True)
-            for path in sorted((amended & set(members)) - set(newer)):
-                out.append(f"DEPOSIT.md: declares {path} amended since the deposit, but the "
-                           "archive holds the bytes recorded for it")
-            for path in sorted(amended - set(members)):
-                out.append(f"DEPOSIT.md: declares {path} amended since the deposit, but the "
-                           "archive does not hold it")
+            carried = members.get(CARRYING_FILE)
+            if carried is None:
+                out.append("archive: the served file carries no DEPOSIT.md, so it cannot be "
+                           "held to its own manifest")
+            else:
+                carried_text = carried.decode("utf-8", "replace")
+                deposited = parse_inventory(carried_text)
+                if not deposited:
+                    out.append("archive: the DEPOSIT.md inside the served file carries no "
+                               "inventory, so the archive cannot be held to it")
+                for path in sorted(deposited):
+                    if path not in members:
+                        out.append(f"archive: {path} is in the manifest the archive carries but "
+                                   "not in the archive")
+                        continue
+                    for problem in problems_for(path, members[path], "the archive holds",
+                                                deposited):
+                        out.append(f"the archive contradicts the manifest it carries: "
+                                   f"{path}: {problem}")
+                total = ARCHIVE_TOTAL.search(carried_text)
+                if total is not None:
+                    claimed = int(total.group(1).replace(",", ""))
+                    counted = sum(size for size, _ in deposited.values())
+                    if claimed != counted:
+                        out.append("the archive contradicts the manifest it carries: its Total "
+                                   f"row says {claimed:,}, its rows sum to {counted:,}")
+
+                for path in sorted(set(rows) | set(deposited)):
+                    if path not in deposited or path not in rows:
+                        newer.append(path)          # added to, or dropped from, this tree
+                        continue
+                    if rows[path] != deposited[path]:
+                        newer.append(path)          # this tree's own table declares the change
+                        continue
+                    if path == CARRYING_FILE:
+                        continue
+                    live = ROOT / path
+                    if live.exists() and live.read_bytes() == members[path]:
+                        continue
+                    out.append(f"{path}: contradicts the deposit: this tree's table still records "
+                               "the deposit's own row, but the file no longer holds the bytes "
+                               "that row describes")
+
+            matched = len([p for p in members if p not in set(newer)])
             if not out:
                 if newer:
                     served_version = re.search(r"-v(\d+\.\d+\.\d+)\.zip$", served.group(1))
                     called = f"v{served_version.group(1)}" if served_version else "the"
-                    print(f"    archive: {len(members)} members; {len(members) - len(newer)} match "
-                          f"the {called} deposit and {len(newer)} are newer, as DEPOSIT.md declares")
+                    print(f"    archive: {len(members)} members; the archive matches the manifest "
+                          f"it carries; {matched} match this tree's table and {len(newer)} are "
+                          f"newer than the {called} deposit, as the tables themselves say")
                 else:
                     print(f"    archive: {len(members)} members of the served file match the table"
                           + (f" and {ref}" if compared_with_tag else ""))

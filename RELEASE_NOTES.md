@@ -1,26 +1,34 @@
-# Restorage Drift v1.2.2
+# Restorage Drift v1.2.3
 
 Theory paper and its companion test protocol. No empirical data.
 
 ## Contents
 
 - `Restorage Drift.md` — the theory paper, source text, 7,499 words.
-- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.2.2`, 17 pp.
+- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.2.3`, 17 pp.
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
-- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.2.2`, 16 pp.
+- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.2.3`, 16 pp.
 - Both figures, and the scripts that produce all of it.
 
-The `.pdf` and `.docx` files are the `v1.2.2` builds, made from the Markdown in this tree: they carry the 1.2.2 version line and include Section 5.6's two-candidate lemma and its closed form for $T_A$. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
+The `.pdf` and `.docx` files are the `v1.2.3` builds, made from the Markdown in this tree: they carry the 1.2.3 version line and include Section 5.6's two-candidate lemma and its closed form for $T_A$. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
+
+## What changed in 1.2.3
+
+No text, result, threshold or claim moves. `--archive` now holds the served archive to the
+`DEPOSIT.md` inside it — every member against the row beside it, its self row against its own
+size, and its `Total` against the sum of its rows — and only then compares that manifest with
+this tree's. A member whose row differs is newer than the deposit and passes; a member whose
+bytes differ while its row does not is a contradiction and fails. The hand-maintained list is
+gone, so a post-deposit edit costs its row and nothing else. `tests/mutation_check.py` gains a
+seeded fault for the contradiction case: it edits a file the deposit holds unchanged, without
+touching its row.
 
 ## What changed in 1.2.2
 
 No text, result, threshold or claim moves. `v1.2.1` was deposited on 4 December 2026 as
 record 24821322; this patch moves the version lines and every DOI and citation reference to
 that record, so the tree a reader holds names the deposit it came from. `DEPOSIT.md` now
-inventories this tree, records the served archive's MD5, and lists under *Amended since the
-deposit* the members that have moved since: `--archive` reports those as newer than the
-deposit and passes, while an undeclared difference is named as contradicting the deposit
-and fails.
+inventories this tree and records the served archive's MD5.
 
 ## What changed in 1.2.1
 
@@ -32,7 +40,7 @@ No result, threshold or claim moves. S1's §3.1 probe now offers each candidate 
 - Concept DOI (all versions): 10.5281/zenodo.24655062 — https://doi.org/10.5281/zenodo.24655062
 - Zenodo record: https://zenodo.org/records/24821322, published 4 December 2026
 
-This tree is `v1.2.2` and is not itself deposited: it is the `v1.2.1` tree with the version
+This tree is `v1.2.3` and is not itself deposited: it is the `v1.2.1` tree with the version
 line and its citations moved to the record. Cite the deposited version, `v1.2.1`, which stays
 frozen at that DOI.
 
@@ -42,7 +50,7 @@ Both figures are set entirely in Latin Modern — labels, glosses, tick labels, 
 
 ## Build
 
-Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.2.2`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
+Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.2.3`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
 
 ## What is claimed
 

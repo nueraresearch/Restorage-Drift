@@ -8,41 +8,41 @@ rather than against a page that may have been cached.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **25 files,
-1,968,267 bytes**:
+1,972,007 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `.gitattributes` | 114 | `95c07fd72d298e7f3cc311f360dda0095f4ebda1832749c2db46fe7cd53b84a6` |
 | `.gitignore` | 474 | `9d11f25fe027ba4e443c67e01b2262a25fd09767a2afbfff73622521b84e0c83` |
-| `.zenodo.json` | 2,753 | `0aa4266e3b31e7bd94dffe16608febed728fb6bdbdeb51faa09da6f83419ba32` |
+| `.zenodo.json` | 2,753 | `90d3f3a59e8f53e970ec1f652d172a60511c46418049f219dbf8a33a2711431a` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 61,352 | `f04fb9f9988bab5342d2d36f63f9ce9b0f6771a23fbd78a83a7ca710abf035f8` |
-| `DEPOSIT.md` | 15,606 | — |
-| `Iterative-Summarization Protocol.docx` | 38,583 | `55c8ef3a6f72e28f21a8812136f437af3a438e567de380cfe2ab6cc43167c1e0` |
-| `Iterative-Summarization Protocol.md` | 58,384 | `c3e664d37fac1285980a5ab4571a471230a4cb156d4ea8f517f8f7f55a17323e` |
-| `Iterative-Summarization Protocol.pdf` | 270,026 | `855dbf539e4e847007954a28aff3ccac127920fe3d9cf0e9c90ae7e64b19d0f5` |
+| `CHANGELOG.md` | 62,267 | `b94969a512e5b4a5ae27255b7447560db3bc7183c86ab6f932658f81449d2689` |
+| `DEPOSIT.md` | 15,104 | — |
+| `Iterative-Summarization Protocol.docx` | 38,584 | `56f1f6e460b3feca10b398dd3403bec4d00ea5ca62084d904368ebdc10ec0716` |
+| `Iterative-Summarization Protocol.md` | 58,384 | `955831e84d297d3560e0cd2dd5f20cbc72687501ff6484678a303275baf965e9` |
+| `Iterative-Summarization Protocol.pdf` | 270,026 | `fac0462e554801d492d59d42e71048f9129cdec83d78775e74cb6092758e13b5` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
-| `README.md` | 16,246 | `48a7294a7f7114b0924d97b8f45901df2704e922a81e45364a5ad4fa8e11e06a` |
-| `RELEASE_NOTES.md` | 5,873 | `af0317793fc9b9a3f7157ff130a533f2a8d6467470c7f2bb32d94adba5dc887b` |
-| `Restorage Drift.docx` | 323,597 | `37f251f8156578801221a05bdc169e3ca4b51d1c84f9405662470166b081b3f0` |
-| `Restorage Drift.md` | 53,382 | `ce23e8ff511e302643749bc4f6cbfa8c37beb42480624e1ef1da4e122255aabb` |
-| `Restorage Drift.pdf` | 635,242 | `7fb5d416176228200a9f39f98efb7d57964b554fd72e6ef716b0763b20588618` |
+| `README.md` | 16,421 | `3e872bbcb6077495618792e3de228baa92db5496db3a7c08d889920278a31eca` |
+| `RELEASE_NOTES.md` | 6,357 | `c09dae7d458b55fe342cad50a6fe33f58c4940b3189df5e18c5b821f7a5a7107` |
+| `Restorage Drift.docx` | 323,597 | `490c06b023f10f5c4113d110efb3ffbc23b6120c16c9e605d6d03609a3c0863f` |
+| `Restorage Drift.md` | 53,382 | `7fa42f7db9ded21e24efcfc3724bee1231fd2b67d707ebb8ad5901b4cc13fbf5` |
+| `Restorage Drift.pdf` | 635,242 | `bc9f712be92ceda4acc4f36cd05080b8b5330083f390fe4913cfb75c16dfa79b` |
 | `build.py` | 11,591 | `919c456164e61b44683bbfe8e48f5e252c788a14be61b2d77954f1c091523f10` |
-| `check_thresholds.py` | 101,827 | `4bd6803a79d082210f077a5afdd08bbe312b738afdce0616ed473e4d969ed03f` |
+| `check_thresholds.py` | 103,560 | `d906e5b89fad4ccbf89f65b777c5bf11ff94fffec7f638be8b29a5905c0f3f81` |
 | `fig-header.tex` | 200 | `ae7a1117341dda5f45d2bc8c81b400afc9f0f9716598d2c08d5924fbeb97420f` |
 | `figures/fig1-cycle.png` | 116,678 | `bf577138d0a255c194eee2fbed22071d0e45016688389dc8b66ecceeef247397` |
 | `figures/fig2-drift.png` | 190,526 | `0e081be4b901d6768395b52d2b21e83604f21c6401f2a3967f766bedc0b562c1` |
 | `figures/make_figures.py` | 12,184 | `0385928b54f87c100805dabfa0c5ebfd73dd4771ba28d5a66c488821c4b2d211` |
 | `make_docx.py` | 7,829 | `da46066aabd2f9396aa38ad6c9eee4ac9bb26a9867f6c357d64fcbcd44f3f98e` |
 | `simulation.py` | 11,376 | `7ad083d321290ce2b15a888a310ad9389840aa51c3ef16d9ad8d27e14a06ae2c` |
-| `tests/mutation_check.py` | 25,922 | `f013e6d3255addcd4f4be498c76527a3a63e6fa0bffb0c61747a5b5c7ad7d8b3` |
+| `tests/mutation_check.py` | 26,856 | `cc1672a7e95f1786b49dec4648f38da8b1b2feddf75939bb9c7390fc9227549f` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **1,968,267** | |
+| **Total** | **1,972,007** | |
 
 Reproduce the count and the total:
 
 ```sh
-git ls-tree -r --long v1.2.2 | awk '{n++; s+=$4} END {print n, s}'
+git ls-tree -r --long v1.2.3 | awk '{n++; s+=$4} END {print n, s}'
 ```
 
 Each row's SHA-256 is the digest of that file as served in the archive, so the table is a
@@ -166,13 +166,13 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.2.2`; the deposit it cites is `v1.2.1`, whose 25 members are byte-identical
-to the files at the `v1.2.1` tag. This tree differs from that deposit in the members listed under *Amended since the deposit*,
-the two Markdown sources, their four builds, `README.md`, `RELEASE_NOTES.md`, `CHANGELOG.md`,
-`.zenodo.json` and `check_thresholds.py` among them — which carry the new version line and the
+This tree is `v1.2.3`; the deposit it cites is `v1.2.1`, whose 25 members are byte-identical
+to the files at the `v1.2.1` tag. This tree differs from that deposit in the members that have
+moved since — the two Markdown sources, their four builds, `README.md`, `RELEASE_NOTES.md`,
+`CHANGELOG.md`, `.zenodo.json` and the two checkers — which carry the new version line and the
 DOI, and in this file, whose size moves with them and which no inventory comparison covers by
-digest. The version
-before the deposit, `v1.0.0`, is frozen: its record holds the 22-file tree that its own
+digest. No list of them is maintained: `--archive` reads the manifest the archive carries. The
+version before the deposit, `v1.0.0`, is frozen: its record holds the 22-file tree that its own
 `DEPOSIT.md`, at the tag, inventories.
 
 | | |
@@ -186,47 +186,28 @@ before the deposit, `v1.0.0`, is frozen: its record holds the 22-file tree that 
 | File MD5 | `8e62e0f1964e7eb15ab3e93dfda676ca` |
 
 `--archive` reads the record URL, the served file's name and its MD5 from this file, so it
-downloads the `v1.2.1` archive, checks that MD5 against the record, and then holds every member
-to the row recorded for it. The members that moved after the deposit are the ones it reports
-as newer than the deposit, and the check passes: a tree that cites a deposit rather
-than being it cannot be expected to reproduce that deposit byte for byte. Everything else is
-still measured against the archive's own bytes, and a difference DEPOSIT.md has not declared
-is named as contradicting the deposit rather than as newer. The
-version DOI names a release and is the one to cite; the concept DOI names the project and
-resolves to the newest version. A published version is not edited: `v1.2.1` keeps its DOI and
-its bytes.
-
-### Amended since the deposit
-
-`--archive` treats these members as newer than the served file rather than as contradicting
-it. Every member not listed here must hold the bytes the archive holds, and a member listed
-here that does match is a failure too, so the list cannot outlive the difference it describes.
-
-- `.zenodo.json`
-- `CHANGELOG.md`
-- `DEPOSIT.md`
-- `Iterative-Summarization Protocol.docx`
-- `Iterative-Summarization Protocol.md`
-- `Iterative-Summarization Protocol.pdf`
-- `README.md`
-- `RELEASE_NOTES.md`
-- `Restorage Drift.docx`
-- `Restorage Drift.md`
-- `Restorage Drift.pdf`
-- `check_thresholds.py`
+downloads the `v1.2.1` archive, checks that MD5 against the record, and then holds the archive
+to the `DEPOSIT.md` it carries: every member against the row beside it, its self row against
+its own size, and its `Total` against the sum of those rows. Only then are that manifest and
+this one compared. A member whose row differs has been declared changed by this tree's own
+table and is reported as newer than the deposit; a member whose bytes differ while its row
+does not is a contradiction and fails, because nothing declares it. No separate list is kept,
+so a post-deposit edit costs its row and nothing else. The version DOI names a release and is
+the one to cite; the concept DOI names the project and resolves to the newest version. A
+published version is not edited: `v1.2.1` keeps its DOI and its bytes.
 
 ## The built artifacts, as built for this version
 
-The four binaries in this tree are the `v1.2.2` builds, made from the Markdown beside them;
+The four binaries in this tree are the `v1.2.3` builds, made from the Markdown beside them;
 `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of
 the tag.
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
-| `Restorage Drift.pdf` | 635,242 | `7fb5d416176228200a9f39f98efb7d57964b554fd72e6ef716b0763b20588618` |
-| `Restorage Drift.docx` | 323,597 | `37f251f8156578801221a05bdc169e3ca4b51d1c84f9405662470166b081b3f0` |
-| `Iterative-Summarization Protocol.pdf` | 270,026 | `855dbf539e4e847007954a28aff3ccac127920fe3d9cf0e9c90ae7e64b19d0f5` |
-| `Iterative-Summarization Protocol.docx` | 38,583 | `55c8ef3a6f72e28f21a8812136f437af3a438e567de380cfe2ab6cc43167c1e0` |
+| `Restorage Drift.pdf` | 635,242 | `bc9f712be92ceda4acc4f36cd05080b8b5330083f390fe4913cfb75c16dfa79b` |
+| `Restorage Drift.docx` | 323,597 | `490c06b023f10f5c4113d110efb3ffbc23b6120c16c9e605d6d03609a3c0863f` |
+| `Iterative-Summarization Protocol.pdf` | 270,026 | `fac0462e554801d492d59d42e71048f9129cdec83d78775e74cb6092758e13b5` |
+| `Iterative-Summarization Protocol.docx` | 38,584 | `56f1f6e460b3feca10b398dd3403bec4d00ea5ca62084d904368ebdc10ec0716` |
 
 `check_thresholds.py` holds each of the four files to its size and digest on every plain run,
 which is the check to make at the tag. A build's own passes use `--build` and skip that
@@ -238,13 +219,13 @@ its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to th
 ## What this record does not establish
 
 - The whole tree is machine-checked against the tag, not against a deposit. All 24 files are
-  held to the digests above against tag `v1.2.2` on every run, and the four binaries are
+  held to the digests above against tag `v1.2.3` on every run, and the four binaries are
   additionally held from the working tree. A checkout without the tag fails the check rather
   than skipping it: `git fetch --tags` is the fix, and `--no-archive` the deliberate opt-out
-  for a tree that carries no tags. `--archive` reads the `v1.2.1` deposit, whose archive predates this
-  tree's eight changed members, so it reports those as newer than the deposit, holds the
-  remaining members and passes; at the next deposit the archive and these rows agree and the
-  declaration has nothing left to cover.
+  for a tree that carries no tags. `--archive` reads the `v1.2.1` deposit and holds it to the
+  manifest it carries before comparing that manifest with this tree's, so a member whose row
+  moved is reported as newer and a member whose bytes moved without its row is a contradiction
+  and fails.
 - The metadata check is static, and the record above is its receipt for `v1.2.1` only. It
   shows the file carried the required fields before the deposit was made; it does not cover
   a later edit to `.zenodo.json` until that edit is itself deposited.
