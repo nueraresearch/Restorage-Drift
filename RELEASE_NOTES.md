@@ -1,16 +1,32 @@
-# Restorage Drift v1.2.10
+# Restorage Drift v1.2.11
 
 Theory paper and its companion test protocol. No empirical data.
 
 ## Contents
 
 - `Restorage Drift.md` — the theory paper, source text, 7,799 words.
-- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.2.10`, 18 pp.
+- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.2.11`, 18 pp.
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
-- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.2.10`, 16 pp.
+- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.2.11`, 16 pp.
 - Both figures, and the scripts that produce all of it.
 
-The `.pdf` and `.docx` files are the `v1.2.10` builds, made from the Markdown in this tree: they carry the 1.2.10 version line and include Section 5.6's two-candidate lemma and its closed form for $T_A$ with both of the conditions that form needs. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
+The `.pdf` and `.docx` files are the `v1.2.11` builds, made from the Markdown in this tree: they carry the 1.2.11 version line and include Section 5.6's two-candidate lemma and its closed form for $T_A$ with both of the conditions that form needs. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
+
+## What changed in 1.2.11
+
+The citation moves to `v1.2.10`, and two statements in the 1.2.10 notes are corrected.
+
+`v1.2.10` was deposited as record 24825769 (DOI 10.5281/zenodo.24825769): 26 members,
+`nueraresearch/Restorage-Drift-v1.2.10.zip`, 1,678,461 bytes. The citation now names it, and
+`README.md` calls it the deposit this tree cites rather than the current public version, a
+label each release outdates.
+
+Two corrections to the 1.2.10 entry: `v1.2.1` was eight releases behind the tree that named it,
+not three; and `.zenodo.json` was not among the files that named `v1.2.1` — it carried no DOI
+and named the version it was built for.
+
+- Version lines `1.2.11`; the paper and S1 text, references, word counts and page counts do
+  not move.
 
 ## What changed in 1.2.10
 
@@ -18,9 +34,9 @@ The record now cites the deposit that exists. Nothing in the paper or S1 moves.
 
 `v1.2.9` was deposited on 4 December 2026 as record 24825293 (DOI 10.5281/zenodo.24825293),
 and its archive — `nueraresearch/Restorage-Drift-v1.2.9.zip`, 1,677,601 bytes, 26 members —
-is byte-identical to tag `v1.2.9`. The README, `DEPOSIT.md`, this file and `.zenodo.json`
-named `v1.2.1` instead: the deposit from before Section 5.6's conditions, so a reader holding
-this tree was told to cite a version three releases older.
+is byte-identical to tag `v1.2.9`. The README, `DEPOSIT.md` and this file named `v1.2.1`
+instead — the deposit from before Section 5.6's conditions — so a reader holding the tree that
+named it cited a version eight releases behind.
 
 Publishing a release deposits it, so a tree's own version DOI exists only after the release
 that mints it, and the file that describes a tree can only name the deposit before it. Both
@@ -145,16 +161,16 @@ No result, threshold or claim moves. S1's §3.1 probe now offers each candidate 
 
 ## DOI
 
-- Deposited record: `v1.2.9` — version DOI 10.5281/zenodo.24825293, https://doi.org/10.5281/zenodo.24825293
+- Deposited record: `v1.2.10` — version DOI 10.5281/zenodo.24825769, https://doi.org/10.5281/zenodo.24825769
 - Concept DOI (all versions): 10.5281/zenodo.24655062 — https://doi.org/10.5281/zenodo.24655062
-- Zenodo record: https://zenodo.org/records/24825293, published 4 December 2026
-- Deposited before it: `v1.2.1` — 10.5281/zenodo.24821322, frozen at that DOI
+- Zenodo record: https://zenodo.org/records/24825769, published 4 December 2026
+- Deposited before it: `v1.2.9` — 10.5281/zenodo.24825293; `v1.2.1` — 10.5281/zenodo.24821322
 
-This tree is `v1.2.10`. Publishing this release deposits it, so the version DOI for this exact
+This tree is `v1.2.11`. Publishing this release deposits it, so the version DOI for this exact
 tree is created with its record, and the newest version under the concept DOI is that deposit.
-The deposit that precedes it, and the one cited here, is `v1.2.9`, which holds this tree's
+The deposit that precedes it, and the one cited here, is `v1.2.10`, which holds this tree's
 paper and protocol byte for byte except for the version line and this citation paragraph. The
-deposit before that, `v1.2.1`, stays frozen at its own DOI.
+deposits before that stay frozen at their own DOIs.
 
 ## Figures
 
@@ -162,7 +178,7 @@ Both figures are set entirely in Latin Modern — labels, glosses, tick labels, 
 
 ## Build
 
-Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.2.10`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
+Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.2.11`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
 
 ## What is claimed
 

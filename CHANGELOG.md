@@ -993,7 +993,7 @@ The paper is 7,799 words / 18 pp; S1 is 10,103 words / 16 pp.
 ## [1.2.10] — 2026-12-04
 
 The record cites the deposit that exists. `v1.2.9` was deposited as record 24825293, and the
-README, `DEPOSIT.md`, `RELEASE_NOTES.md` and `.zenodo.json` still named `v1.2.1`.
+README, `DEPOSIT.md` and `RELEASE_NOTES.md` still named `v1.2.1`.
 
 ### Record
 
@@ -1003,6 +1003,23 @@ README, `DEPOSIT.md`, `RELEASE_NOTES.md` and `.zenodo.json` still named `v1.2.1`
   makes a one-version lag unavoidable: publishing a release deposits it, so a tree's own DOI
   is created after the file that describes it.
 - Version lines `1.2.10`; the paper and S1 text, references, word counts and page counts do
+  not move.
+
+The paper is 7,799 words / 18 pp; S1 is 10,103 words / 16 pp.
+
+## [1.2.11] — 2026-12-04
+
+The citation names `v1.2.10` (record 24825769), and two statements in the 1.2.10 entry are
+corrected.
+
+### Record
+
+- `README.md`, `DEPOSIT.md` and `RELEASE_NOTES.md` now name `v1.2.10`; the citation block calls
+  it the deposit this tree cites rather than the current public version, a label each release
+  outdates. `.zenodo.json` carries the version and tree it was built from, as it always has.
+- Two statements in the 1.2.10 entry are corrected: `v1.2.1` was eight releases behind the tree
+  that named it, not three, and `.zenodo.json` was not among the files that named `v1.2.1`.
+- Version lines `1.2.11`; the paper and S1 text, references, word counts and page counts do
   not move.
 
 The paper is 7,799 words / 18 pp; S1 is 10,103 words / 16 pp.
