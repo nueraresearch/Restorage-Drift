@@ -131,7 +131,7 @@ No result, threshold or claim moves. S1's §3.1 probe now offers each candidate 
 - Concept DOI (all versions): 10.5281/zenodo.24655062 — https://doi.org/10.5281/zenodo.24655062
 - Zenodo record: https://zenodo.org/records/24821322, published 4 December 2026
 
-This tree is `v1.2.8` and is not itself deposited: it is the `v1.2.1` tree with the version
+This tree is `v1.2.9` and is not itself deposited: it is the `v1.2.1` tree with the version
 line and its citations moved to the record, and with Section 5.6's closed form stated under
 the conditions it holds. Cite the deposited version, `v1.2.1`, which stays
 frozen at that DOI.
@@ -142,7 +142,7 @@ Both figures are set entirely in Latin Modern — labels, glosses, tick labels, 
 
 ## Build
 
-Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.2.8`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
+Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.2.9`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
 
 ## What is claimed
 

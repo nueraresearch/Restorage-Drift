@@ -24,7 +24,7 @@ without anything untracked or ignored. This release's tree is **26 files,
 | `Iterative-Summarization Protocol.pdf` | 270,026 | `48c5ae8f1ff3e676b6f0410ad93d75842a475d6f155f05ab4313f27bfe4e5de8` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
 | `README.md` | 17,856 | `f4f5c5f7150f8e7970ed47e6e51987b57a14ff7d7955c5e6931eb7fdb41f8b15` |
-| `RELEASE_NOTES.md` | 12,170 | `9811cda47ce3cefc45cff9c845d826b247957e3dcf330bdbcf1078a9370ad8ba` |
+| `RELEASE_NOTES.md` | 12,170 | `45109c6a26b527da9375765438ad60bba000f91289ebd1514a3d7e0aa6e698de` |
 | `Restorage Drift.docx` | 324,513 | `fc10bb9eb2eee88264fcf48b7fd6e792099e83bbc00dd5d999b7163f8311552e` |
 | `Restorage Drift.md` | 55,371 | `0e9c71c4a98ece8d89bdd71845857291dece3c2450027166da0ff3f7a15e3c63` |
 | `Restorage Drift.pdf` | 638,040 | `fc42e306f45532abc1fc472a9cd19b78b316b231c9a8aab19fe72200a0007cb8` |
