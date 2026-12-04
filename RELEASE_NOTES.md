@@ -1,16 +1,32 @@
-# Restorage Drift v1.2.8
+# Restorage Drift v1.2.9
 
 Theory paper and its companion test protocol. No empirical data.
 
 ## Contents
 
 - `Restorage Drift.md` — the theory paper, source text, 7,799 words.
-- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.2.8`, 18 pp.
+- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.2.9`, 18 pp.
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
-- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.2.8`, 16 pp.
+- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.2.9`, 16 pp.
 - Both figures, and the scripts that produce all of it.
 
-The `.pdf` and `.docx` files are the `v1.2.8` builds, made from the Markdown in this tree: they carry the 1.2.8 version line and include Section 5.6's two-candidate lemma and its closed form for $T_A$ with both of the conditions that form needs. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
+The `.pdf` and `.docx` files are the `v1.2.9` builds, made from the Markdown in this tree: they carry the 1.2.9 version line and include Section 5.6's two-candidate lemma and its closed form for $T_A$ with both of the conditions that form needs. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
+
+## What changed in 1.2.9
+
+The word limit now has a decision record of its own, and reading the built paper found nothing
+to correct.
+
+- `DECISIONS.md` is new. It records the 8,000-word limit as the author's own for this series
+  rather than an external journal's, states that it covers the theory paper and not S1, says that
+  nothing in the tree enforces it as a ceiling, and says that 8,500 needs the author's express
+  permission, which nothing here grants or implies.
+- `README.md` links that decision from the sentence that states the limit.
+- The built paper was read at 1.2.8 — every reference, and the sentence §4 gives each of the
+  five citations. They read cleanly. The two apparent joins in §4's extracted text come from
+  text extraction collapsing a bold run, not from the build: the Markdown source has the spaces.
+- Version lines `1.2.9`; the paper and S1 text, references, word counts and page counts do not
+  move.
 
 ## What changed in 1.2.8
 

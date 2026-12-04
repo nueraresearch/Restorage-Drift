@@ -969,3 +969,23 @@ provenance is recorded rather than asserted.
   which nothing in this tree grants or implies.
 - Version lines `1.2.8`; `README.md`, `.zenodo.json` and `RELEASE_NOTES.md` carry the new counts.
 - `DEPOSIT.md` re-inventories the tree; the deposit it cites remains `v1.2.1`.
+
+## [1.2.9] — 2026-12-04
+
+The word limit now has a decision record of its own, and reading the built paper at 1.2.8
+found nothing to correct.
+
+### Record
+
+- `DECISIONS.md` records the 8,000-word limit: that it is the author's own for this series
+  rather than an external journal's and was first stated at 1.2.7; that it covers the theory
+  paper and not S1; that nothing in the tree enforces it as a ceiling; and that 8,500 needs the
+  author's express permission, which nothing here grants, implies or records.
+- `README.md` links the decision from the sentence that states the limit.
+- The paper's references and the sentences §4 gives each citation were read in the 18-page build.
+  They read cleanly: every reference is present and in order, and the two apparent joins in §4's
+  extracted text come from text extraction collapsing a bold run, not from the build.
+- Version lines `1.2.9`; the paper and S1 text, references, word counts and page counts do not
+  move.
+
+The paper is 7,799 words / 18 pp; S1 is 10,103 words / 16 pp.
