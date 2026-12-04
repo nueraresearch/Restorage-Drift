@@ -844,6 +844,25 @@ The deposited version is `v1.2.1`; this patch only moves the citations to its DO
 - `DEPOSIT.md` inventories this tree and records the served archive's 1,662,513 bytes and MD5
   `8e62e0f1964e7eb15ab3e93dfda676ca`.
 
+## [1.2.6] — 2026-12-04
+
+Five works a reviewer found uncited now appear, paid for by trims so the count stays 7,499.
+
+### Paper
+
+- §4 model-collapse bullet cites Alemohammad et al. (2024), Dohmatob et al. (2024) and Bertrand
+  et al. (2024); its iterated-learning bullet cites Suchow, Bourgin & Griffiths (2017).
+- §5.9 cites Mahowald et al. (2024) where it says an emitted probability is not an observation.
+- Five reference entries added in alphabetical order; 154 words of entries and 20 of
+  parentheticals paid for by twelve trims measured in advance (§2 duplicate restatement, §4 two
+  formulations, §5.7–5.9 closings, §6 caution and example, §7 two sentences).
+- Word count unchanged at 7,499; page counts unchanged at 17 and 16.
+
+### Record
+
+- Version lines `1.2.6`; `DEPOSIT.md` re-inventories the tree, and the deposit it cites remains
+  `v1.2.1`.
+
 ## [1.2.5] — 2026-12-04
 
 The README byline now names the affiliation the paper and the deposit metadata give.

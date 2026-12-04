@@ -6,7 +6,7 @@
 
 **Corresponding author:** jbbeebe@student.fullsail.edu  ·  **ORCID:** 0009-0009-2394-9714
 
-**Version 1.2.5 — 4 December 2026.** Preprint; not peer reviewed. Companion test protocol: Supplementary Material S1.
+**Version 1.2.6 — 4 December 2026.** Preprint; not peer reviewed. Companion test protocol: Supplementary Material S1.
 
 ## **Abstract**
 
@@ -39,9 +39,7 @@ To anchor the framework clearly from the outset, the theory defines the stored s
 
 ## **2\. The Operational Cycle & Resource Constraint Principle**
 
-In restorage drift, information does not merely sit dormant between retrieval events. Instead, states move through a recurring operational loop under bounded capacity:
-
-Each pass through this cycle can be understood through five functional stages:
+Information does not sit dormant between retrievals: states move through a recurring operational loop under bounded capacity, in five functional stages:
 
 1. **Observation:** The system encounters an initial signal, event, or representation and forms an early encoding.
 2. **Compression:** Because retaining full fidelity across time and competing demands is costly, the system strips or compacts elements of the stored representation ($C$).
@@ -63,7 +61,7 @@ This equation is a compact summary of the operational mechanism rather than a cl
 
 When accumulated state complexity exceeds available preservation capacity, systems increasingly rely upon compression and reconstruction rather than perfect retention.
 
-In practical terms, when accumulated state complexity outpaces available memory, attention, bandwidth, or compute budgets, systems turn to lossy compression paired with prior-informed or inferential reconstruction. Over time, repeated application of the recursion $S_{n+1} = R(C(S_n),\, P)$ governs whether a state remains anchored to its origin or crosses into a new regime.
+Over time, repeated application of the recursion $S_{n+1} = R(C(S_n),\, P)$ governs whether a state remains anchored to its origin or crosses into a new regime.
 
 ## **3\. Worked Examples & Mode-Dependent Drift Pathways**
 
@@ -145,15 +143,15 @@ Taken together, these three examples illustrate how qualifier/schema compression
 
 ## **4\. Relationship to Existing Models**
 
-Restorage drift builds upon several established traditions in cognitive science, memory research, information theory, and probabilistic modeling while differing from each in scope and emphasis. Rather than competing with or replacing these approaches, the framework provides an organizational lens focused on cumulative state evolution under repeated compression, reconstruction, and re-storage.
+Restorage drift builds upon several established traditions in cognitive science, memory research, information theory, and probabilistic modeling while differing from each in scope and emphasis. The framework provides an organizational lens for cumulative state evolution under repeated compression, reconstruction, and re-storage.
 
 * **Reconstructive Memory:** The framework agrees with classical reconstructive-memory accounts that recollection is constructive rather than a verbatim replay of a fixed record (Bartlett, 1932). However, traditional reconstructive-memory work often centers on single retrieval episodes or immediate recall distortion, whereas restorage drift emphasizes cumulative state evolution across repeated cycles of compression, reconstruction, and re-storage ($S_{n+1} = R(C(S_n),\, P)$).
 * **Semantic Compression of Memory:** Nagy, Török, and Orbán (2020) show that compressing episodic experience through a generative model produces *systematic* rather than random distortions, and that the resulting distortion profile reproduces a range of experimental memory phenomena. This is the nearest neighbour to restorage drift in the existing literature, and the two differ in what they model rather than in what they assume: their account compresses an episode once into a semantic schema, whereas restorage drift concerns what happens when that compressed output is re-stored and compressed again, and with the threshold and attractor structure repetition produces. The accounts are complementary—their distortion profile is a natural candidate for the per-cycle error this framework's recursion accumulates.
 * **Memory Reconsolidation:** Restorage drift is compatible with memory reconsolidation research showing that retrieving a memory can place it in a labile state before it is restabilized (Nader et al., 2000). Where reconsolidation focuses on neurobiological and retrieval-induced restabilization mechanisms, restorage drift operates at a functional state-evolution level and introduces semantic drift thresholds ($T_d$), attractor states ($A$), and mode-dependent drift pathways across iterative cycles.
-* **Iterated Learning:** Restorage drift shares with iterated learning models an interest in how information transforms across repeated transmissions and converges toward structured or prior-favored forms (Smith et al., 2003; Kirby et al., 2014). The convergence of iterated Bayesian transmission on the learners' prior is established there (Griffiths & Kalish, 2007), as is the amplification of prior differences under deterministic selection, with the data bottleneck rather than the strength of the prior setting how far the resulting distribution departs from unbiased copying (Kirby, Dowman, & Griffiths, 2007). Three differences remain, and they are what restorage drift adds. The state space here is not given in advance but narrowed along the trajectory, so the limit is the prior restricted to the surviving support, and the outcomes that narrowing separates follow from that (Section 5.6). The quantities of interest are transient—the cycles at which availability, then majority, then plurality are lost—rather than the asymptotic stationary distribution alone. And the loop closes inside a single system that reads and rewrites its own state, with no learner–teacher boundary for a sampling step to cross. Beyond that, the framework extends past interpersonal or generational transmission chains to propose analogous compression-reconstruction dynamics across individual memory systems, organizations, cultural artifacts, and artificial information-processing systems.
+* **Iterated Learning:** Restorage drift shares with iterated learning models an interest in how information transforms across repeated transmissions and converges toward structured or prior-favored forms (Smith et al., 2003; Kirby et al., 2014; Suchow et al., 2017). The convergence of iterated Bayesian transmission on the learners' prior is established there (Griffiths & Kalish, 2007), as is the amplification of prior differences under deterministic selection, with the data bottleneck rather than the strength of the prior setting how far the resulting distribution departs from unbiased copying (Kirby, Dowman, & Griffiths, 2007). Three differences remain, and they are what restorage drift adds. The state space here is not given in advance but narrowed along the trajectory, so the limit is the prior restricted to the surviving support, and the outcomes that narrowing separates follow from that (Section 5.6). The quantities of interest are transient—the cycles at which availability, then majority, then plurality are lost—rather than the asymptotic stationary distribution alone. And the loop closes inside a single system that reads and rewrites its own state, with no learner–teacher boundary for a sampling step to cross. It also proposes analogous dynamics across individual memory, organizations, cultural artifacts, and artificial systems.
 * **Cultural Attraction:** Restorage drift's attractor state ($A$) aligns with cultural attraction theory, which holds that cultural items are not copied with random noise but reconstructed toward attractors set by cognitive and ecological factors, so that certain variants recur predictably across transmission (Sperber, 1996; Claidière & Sperber, 2007). The framework shares that emphasis on reconstruction toward preferred forms but differs in two respects: it locates the cause of attraction in compression under capacity rather than in content-specific factors of attraction, and it predicts a threshold ($T_d$) at which a lineage's dependence on its original state gives way to dependence on the prior.
 * **Information Bottleneck Frameworks:** Restorage drift's resource-constraint assumptions align with information bottleneck approaches that study trade-offs between compact representations and preserved task-relevant information under capacity limits (Tishby et al., 2000). The framework differs in focusing on the long-term trajectory of repeated compression-reconstruction-restoration cycles—including threshold crossings and attractor stabilization—rather than single-pass optimal encoding alone.
-* **Model Collapse in Iterative Generation:** Recent work shows that generative models trained recursively on their own outputs degrade—losing distributional tails and concentrating on high-probability regions of the original data (Shumailov et al., 2024). This is the clearest artificial instance of the mechanism restorage drift describes: each generation is compressed relative to its predecessor and reconstructed from the model's prior. The correspondence with iterated learning has since been made explicit: self-training instantiates it, and repeated training amplifies the model's prior (Ren et al., 2024), a prediction Guo et al. (2026) test over ten generations of fine-tuning and confirm, along with the non-monotonic compositionality trajectory that compression without communicative pressure predicts, and the result closest to this framework—an uninformed filter leaves degradation intact where a quality-grounded one sustains structure, which is the compression–communication tradeoff (Kirby et al., 2015). Two things separate restorage drift from that account. There the loop runs through the data, each generation a fresh fine-tune from a frozen base model, so the hypothesis space is fixed in advance by that model's prior; here the retained set is produced by the trajectory, and two systems matched on prior reach different attractors if their compressions removed different candidates (Section 5.5). And their loop carries a learning step at every cycle, whereas the claim here is that the same structure appears where re-storage alone closes it, in a single system that reads and rewrites its own state with no learner–teacher boundary.
+* **Model Collapse in Iterative Generation:** Recent work shows that generative models trained recursively on their own outputs degrade—losing distributional tails and concentrating on high-probability regions of the original data (Shumailov et al., 2024; Alemohammad et al., 2024; Dohmatob et al., 2024; Bertrand et al., 2024). This is the clearest artificial instance of the mechanism restorage drift describes: each generation is compressed relative to its predecessor and reconstructed from the model's prior. The correspondence with iterated learning has since been made explicit: self-training instantiates it, and repeated training amplifies the model's prior (Ren et al., 2024), a prediction Guo et al. (2026) test over ten generations of fine-tuning and confirm, along with the non-monotonic compositionality trajectory that compression without communicative pressure predicts, and the result closest to this framework—an uninformed filter leaves degradation intact where a quality-grounded one sustains structure, which is the compression–communication tradeoff (Kirby et al., 2015). Two things separate restorage drift from that account. There the loop runs through the data, each generation a fresh fine-tune from a frozen base model, so the hypothesis space is fixed in advance by that model's prior; here the retained set is produced by the trajectory (Section 5.5). Their loop carries a learning step every cycle, whereas here re-storage alone closes it, with no learner–teacher boundary.
 * **Bayesian and Predictive Frameworks:** Restorage drift's inclusion of a prior term ($P$) reflects the broad insight that inference and reconstruction are shaped by prior knowledge and contextual expectations (Clark, 2013). However, the framework focuses specifically on how repeated cycles of lossy compression and prior-informed re-storage alter state trajectories over time, potentially generating threshold transitions and attractor convergence rather than treating inference primarily as optimal belief updating over static hypotheses.
 
 ## **5\. A Unified Formal Model**
@@ -300,7 +298,7 @@ $$\rho_x = \rho_x(W), \qquad D_n = D_n(W, \ldots), \qquad \alpha = \alpha(W), \q
 
 These are distinct empirical relationships. Lower $W$ might reduce evidence retention, increase direct candidate removal, alter the relative influence of the prior, or produce some combination of the three. The framework does not derive the sign or functional form of any of them.
 
-Accordingly, the claim that lower resource budgets necessarily increase prior influence has to stand as a hypothesis rather than as a mathematical consequence, and no conclusion about the limit $W \to 0$ follows without specifying and justifying the relevant functions of $W$.
+Accordingly, lower resource budgets increasing prior influence stands as a hypothesis, not a mathematical consequence, and no conclusion about $W \to 0$ follows without specifying those functions.
 
 ### **5.8 Relation to Fixed-$k$ Truncation**
 
@@ -310,31 +308,31 @@ $$C(S_n)(x) \;\propto\; S_n(x)\, \mathbf{1}\!\left[x \in \operatorname{Top}_k(S_
 
 With fixed $k$, positive retained weights and positive prior weights, this operation does not by itself produce delayed candidate elimination. If the initial support holds more than $k$ candidates, the first compression selects $K = \operatorname{Top}_k(S_0)$; reconstruction preserves positive mass on every member of $K$, so each later truncation returns the same set. If the initial support holds at most $k$ candidates, the first compression removes none.
 
-Fixed-$k$ truncation therefore performs an initial support selection, not a trajectory-dependent sequence of delayed reductions. It can illustrate prior-weighted reallocation within a fixed support, but it cannot support a claim that candidates may be dropped at arbitrary later cycles. The instantiation above introduces separate mechanisms for direct removal and evidence-mediated loss rather than attributing those outcomes to the truncation operator.
+Fixed-$k$ truncation therefore performs an initial support selection, not a trajectory-dependent sequence of delayed reductions. it can illustrate prior-weighted reallocation within a fixed support, but not candidates dropped at arbitrary later cycles. The instantiation therefore separates direct removal and evidence-mediated loss rather than attributing those outcomes to the truncation operator.
 
 ### **5.9 Scope and Extensions**
 
 The model assumes irreversible loss from the active set. If a generative system can produce candidates not present in its stored state, a candidate-generation operator must be added, and its distribution, conditioning information and interaction with the prior require separate specification. Candidate generation is not evidence that an absorbing-support model has recovered a candidate it had eliminated.
 
-The evidence variable also requires application-specific operationalization. It should not be treated as observed merely because a system emits a probability or a textual answer, and the mapping from an empirical measure to $E_n(x)$, and from response frequencies to $S_n(x)$, must be justified separately for each study.
+The evidence variable also requires application-specific operationalization. It should not be treated as observed merely because a system emits a probability or a textual answer (Mahowald et al., 2024), and the mapping from an empirical measure to $E_n(x)$, and from response frequencies to $S_n(x)$, must be justified separately for each study.
 
-The contribution of this instantiation is therefore a separation of mechanisms and a set of conditional consequences. It does not establish that any particular empirical system follows the proposed dynamics.
+The contribution is therefore a separation of mechanisms and its conditional consequences; it does not establish that any particular system follows them.
 
 ## **6\. Multi-Layer & Cross-System Hypotheses**
 
 While restorage drift is illustrated through human memory and cultural examples such as the Mandela Effect, its core mechanism is formulated for resource-constrained information systems generally. The framework hypothesizes that analogous compression-reconstruction dynamics may emerge across multiple classes of information-processing systems, including biological cognition, cultural transmission, organizational memory, and artificial intelligence architectures.
 
-In organizational or technical settings, for example, summaries of meetings, incident reports, or documentation frequently compress detailed operational states into shorter artifacts that later serve as inputs for future decisions and new summaries. Similarly, in artificial intelligence systems that repeatedly summarize, retrieve, or regenerate context under token or memory budgets, iterative compression and reconstruction can amplify subtle shifts over time.
+In organizational settings, for example, summaries of meetings, incident reports or documentation compress operational states into artifacts that later feed new decisions and summaries. Similarly, in artificial intelligence systems that repeatedly summarize, retrieve, or regenerate context under token or memory budgets, iterative compression and reconstruction can amplify subtle shifts over time.
 
-Treating cross-layer alignment as a hypothesis rather than a settled conclusion keeps the framework disciplined: whether similar threshold and attractor patterns appear across biological, cultural, organizational, and artificial systems is an empirical question to be tested, not a foregone assumption.
+Treating cross-layer alignment as a hypothesis keeps the framework disciplined: whether similar patterns appear across these systems is an empirical question, not a foregone assumption.
 
 ## **7\. Predictions, Falsifiability & Open Research Questions**
 
-For restorage drift to function as a rigorous scientific framework rather than a purely post-hoc explanation, it must generate clear predictions and identify conditions that would challenge or falsify it. Section 5 supplies one instantiation in which several of these predictions take a measurable form; the statements below are the framework-level versions, which are meant to hold whether or not that particular instantiation is the right model of any given system.
+For restorage drift to be a rigorous framework rather than a post-hoc explanation, it must generate clear predictions and identify falsifying conditions. Section 5 supplies one instantiation in which several of these predictions take a measurable form; the statements below are the framework-level versions, which are meant to hold whether or not that particular instantiation is the right model of any given system.
 
 ### **Core Predictions**
 
-* **Non-Random Directional Drift:** Under resource constraints and active re-storage ($S_{n+1} = R(C(S_n),\, P)$), repeated compression-reconstruction cycles will produce directional shifts shaped by priors ($P$) and compression modes rather than purely uniform, aimless noise. Where the instantiation of Section 5.5 applies, the direction is not merely "toward the prior" in the loose sense but toward the prior raised to $\beta/(1-\alpha)$ and renormalized over the surviving set; as that exponent grows the limit concentrates on the surviving candidate of highest prior mass, or on the co-modal set where that maximum is tied.
+* **Non-Random Directional Drift:** Under resource constraints and active re-storage ($S_{n+1} = R(C(S_n),\, P)$), repeated compression-reconstruction cycles will produce directional shifts shaped by priors ($P$) and compression modes rather than purely uniform, aimless noise. Where the instantiation of Section 5.5 applies, the direction is toward the prior raised to $\beta/(1-\alpha)$ and renormalized over the surviving set; as that exponent grows the limit concentrates on the surviving candidate of highest prior mass, or on the co-modal set where that maximum is tied.
 * **Threshold Transitions ($T_d$):** As informative detail is compressed across cycles, systems will exhibit a transition point at which the original state stops retaining a majority of the reconstruction. In the instantiation this is $T_d$, the first cycle at which the original state's reconstructed mass falls below one half; where more than two candidates survive, outright overtaking—the secondary landmark $T_o$ of Section 5.6—follows later, and both are distinct from the cycle at which the original becomes unavailable, $T_A$.
 * **Attractor Convergence ($A$):** Across repeated cycles or multiple observers/instances sharing similar priors, drifted states will tend to converge toward recurring attractor configurations. Proposition 3 makes this specific rather than generic, but only in part, and only where the active set has stabilized and remains non-empty: that the limit is fixed by the prior rather than the starting state is the iterated-learning result of Griffiths and Kalish (2007), and the framework's own claim is the restriction of that limit to a retained set: under the floor of Section 5.2 the terminal set is Proposition 4's prior-mass cutoff, while the cycles at which candidates leave it remain trajectory-dependent. Where the prior's modes are tied, the attractor is co-modal and the prediction concerns that modal set rather than a single state.
 * **Mode Sensitivity:** Distinct compression modes (such as qualifier/schema compression, orthographic compression, and context removal) will produce different drift trajectories and threshold locations—in the instantiation, different retained sets and different effective balances of $\alpha$ and $\beta$, and therefore different $T_d$.
@@ -393,13 +391,19 @@ These conditions can be tested in one system where the reconstruction half of Se
 
 ## **References**
 
+Alemohammad, S., Casco-Rodriguez, J., Luzi, L., Humayun, A. I., Babaei, H., LeJeune, D., Siahkoohi, A., & Baraniuk, R. (2024). Self-consuming generative models go MAD. *International Conference on Learning Representations*.
+
 Bartlett, F. C. (1932). *Remembering: A Study in Experimental and Social Psychology*. Cambridge University Press.
+
+Bertrand, Q., Bose, A. J., Duplessis, A., Jiralerspong, M., & Gidel, G. (2024). On the stability of iterative retraining of generative models on their own data. *International Conference on Learning Representations*.
 
 Broome, F. (2009). *The Mandela Effect*. https://mandelaeffect.com
 
 Claidière, N., & Sperber, D. (2007). The role of attraction in cultural evolution. *Journal of Cognition and Culture*, 7(1–2), 89–111.
 
 Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of cognitive science. *Behavioral and Brain Sciences*, 36(3), 181–204.
+
+Dohmatob, E., Feng, Y., Yang, P., Charton, F., & Kempe, J. (2024). A tale of tails: Model collapse as a change of scaling laws. *Proceedings of the 41st International Conference on Machine Learning*, PMLR 235, 11165–11197.
 
 Griffiths, T. L., & Kalish, M. L. (2007). Language evolution by iterated learning with Bayesian agents. *Cognitive Science*, 31(3), 441–480.
 
@@ -410,6 +414,8 @@ Kirby, S., Dowman, M., & Griffiths, T. L. (2007). Innateness and culture in the 
 Kirby, S., Griffiths, T. L., & Smith, K. (2014). Iterated learning and the evolution of language. *Current Opinion in Neurobiology*, 28, 108–114.
 
 Kirby, S., Tamariz, M., Cornish, H., & Smith, K. (2015). Compression and communication in the cultural evolution of linguistic structure. *Cognition*, 141, 87–102.
+
+Mahowald, K., Ivanova, A. A., Blank, I. A., Kanwisher, N., Tenenbaum, J. B., & Fedorenko, E. (2024). Dissociating language and thought in large language models. *Trends in Cognitive Sciences*, 28(6), 517–540.
 
 Nader, K., Schafe, G. E., & Le Doux, J. E. (2000). Fear memories require protein synthesis in the amygdala for reconsolidation after retrieval. *Nature*, 406(6797), 722–726.
 
@@ -428,6 +434,8 @@ Shumailov, I., Shumaylov, Z., Zhao, Y., Papernot, N., Anderson, R., & Gal, Y. (2
 Smith, K., Kirby, S., & Brighton, H. (2003). Iterated learning: A framework for the emergence of language. *Artificial Life*, 9(4), 371–386.
 
 Sperber, D. (1996). *Explaining Culture: A Naturalistic Approach*. Blackwell.
+
+Suchow, J. W., Bourgin, D. D., & Griffiths, T. L. (2017). Evolution in mind: Evolutionary dynamics, cognitive processes, and Bayesian inference. *Trends in Cognitive Sciences*, 21(7), 522–530.
 
 Tishby, N., Pereira, F. C., & Bialek, W. (2000). The information bottleneck method. *Proceedings of the 37th Annual Allerton Conference on Communication, Control, and Computing* (1999) / arXiv:physics/0004057.
 

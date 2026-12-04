@@ -8,25 +8,25 @@ rather than against a page that may have been cached.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **25 files,
-1,982,893 bytes**:
+1,985,795 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `.gitattributes` | 114 | `95c07fd72d298e7f3cc311f360dda0095f4ebda1832749c2db46fe7cd53b84a6` |
 | `.gitignore` | 474 | `9d11f25fe027ba4e443c67e01b2262a25fd09767a2afbfff73622521b84e0c83` |
-| `.zenodo.json` | 2,788 | `14493ed9c554f1a46c0bda09285bd2b9ca71d51cd3bd8aa545f8c5cdf36a51f2` |
+| `.zenodo.json` | 2,788 | `25d0f9b30db28070aada8c043b34e17f4df81ae777522a46a381fa8aa885fe7d` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 64,116 | `8e440d9f9e4a91ddc2700b29e16157e6f684e5551eb1c682ee88032c055d1841` |
+| `CHANGELOG.md` | 64,986 | `a58458851bc09aea739a26aeccf5d48cd1f3395f24b5f7a4d263e71f7e180f65` |
 | `DEPOSIT.md` | 15,121 | — |
-| `Iterative-Summarization Protocol.docx` | 38,584 | `69869d42d9d6da31f2e56453a87994416fa86a9a4d068a2aba1e59fc53621265` |
-| `Iterative-Summarization Protocol.md` | 58,384 | `c070a05f9eaa990082ece20e8d267a54b291fd6acbf76fb0b74d016700d6eb42` |
-| `Iterative-Summarization Protocol.pdf` | 270,026 | `a68dbe6e6c956b36db3131d4620b7b87903bcb9149785087fa7d8df491e629be` |
+| `Iterative-Summarization Protocol.docx` | 38,584 | `553814c4ffc6ecca7fe69b6bed96a4adc17081493178b4600bcb80c6daeb471c` |
+| `Iterative-Summarization Protocol.md` | 58,384 | `8fc7cec22e51090ea79965bce87f64ea2bdf9b9ea78a072980e61676c9056b17` |
+| `Iterative-Summarization Protocol.pdf` | 270,026 | `8eb761bbeed79d3d80c2021d919920c2d5eaa2c1639a608f4bdc23f7badae63f` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
-| `README.md` | 16,726 | `c3c8cf5b50474dd21a3216dba6b5b2cca077d5b25b7a54e8f13837741e9bd570` |
-| `RELEASE_NOTES.md` | 8,154 | `b2131af2d5cd9b1e0f6029e859d6e2de7b23d1c17e81f6f697c0f8e251ff9dba` |
-| `Restorage Drift.docx` | 323,580 | `d0e94a8b99754bcac859ba632f3512ae4b47cfec0f4d9f02c6eaf44935175042` |
-| `Restorage Drift.md` | 53,366 | `2dd810f256aa441d70f34f6bb3569e0080cd480af22e72eccd5f512c10268eb2` |
-| `Restorage Drift.pdf` | 635,196 | `f8c76b7b27359df42ef68ef6e432249b8e993f20eda0eac2c52fa9fda6fa5ea0` |
+| `README.md` | 16,963 | `c31f7c9655b94f275969b4f5905dc082c40d1f229d4326b9194cfce3cfc10122` |
+| `RELEASE_NOTES.md` | 9,275 | `22ea955924b0e6a4b63788d3ffa2a6c35f997b6d565a31a33a90c7075ae94834` |
+| `Restorage Drift.docx` | 323,716 | `c8e47934ba369900655f466bed5c647648c600b835093f0b7005fda6694ec687` |
+| `Restorage Drift.md` | 53,342 | `fed34394b2394f1cb9610b752308561c64ef04d23bcbf3297c6307cd56b82bf1` |
+| `Restorage Drift.pdf` | 635,758 | `b1860b5a04d098c19eb79ce68632c6d60a9b6f7bc6ed0861a1b6ba602b6300b2` |
 | `build.py` | 11,591 | `919c456164e61b44683bbfe8e48f5e252c788a14be61b2d77954f1c091523f10` |
 | `check_thresholds.py` | 107,281 | `20633bddb47ac0b44576a17e949661eba32f97054879075dc1d231714c54b21b` |
 | `fig-header.tex` | 200 | `ae7a1117341dda5f45d2bc8c81b400afc9f0f9716598d2c08d5924fbeb97420f` |
@@ -37,17 +37,17 @@ without anything untracked or ignored. This release's tree is **25 files,
 | `simulation.py` | 13,765 | `c6f688594e1abedfd1c3f1d75b560c75c709ed0ca502403bd038759e366b8986` |
 | `tests/mutation_check.py` | 27,708 | `8a8cb2d48dc632e633307190560081343253092edb5872a6dbe5707e3e72f9ca` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **1,982,893** | |
+| **Total** | **1,985,795** | |
 
 Reproduce the count and the total:
 
 ```sh
-git ls-tree -r --long v1.2.5 | awk '{n++; s+=$4} END {print n, s}'
+git ls-tree -r --long v1.2.6 | awk '{n++; s+=$4} END {print n, s}'
 ```
 
 Each row's SHA-256 is the digest of that file as served in the archive, so the table is a
 manifest of the deposit and not only a byte count. `check_thresholds.py` hashes every file at
-tag `v1.2.5` and compares it with its row, which needs no network; `python
+tag `v1.2.6` and compares it with its row, which needs no network; `python
 check_thresholds.py --archive` adds the served file itself, checking its MD5 against the
 record's and comparing all 24 members with these same rows. A clone that does not hold the
 tag fails the check instead of passing without a comparison — shallow checkouts are the case
@@ -166,7 +166,7 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.2.5`; the deposit it cites is `v1.2.1`, whose 25 members are byte-identical
+This tree is `v1.2.6`; the deposit it cites is `v1.2.1`, whose 25 members are byte-identical
 to the files at the `v1.2.1` tag. This tree differs from that deposit in the members that have
 moved since — the two Markdown sources, their four builds, `README.md`, `RELEASE_NOTES.md`,
 `CHANGELOG.md`, `.zenodo.json`, `simulation.py` and the two checkers — which carry the new version line and the
@@ -198,16 +198,16 @@ published version is not edited: `v1.2.1` keeps its DOI and its bytes.
 
 ## The built artifacts, as built for this version
 
-The four binaries in this tree are the `v1.2.5` builds, made from the Markdown beside them;
+The four binaries in this tree are the `v1.2.6` builds, made from the Markdown beside them;
 `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of
 the tag.
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
-| `Restorage Drift.pdf` | 635,196 | `f8c76b7b27359df42ef68ef6e432249b8e993f20eda0eac2c52fa9fda6fa5ea0` |
-| `Restorage Drift.docx` | 323,580 | `d0e94a8b99754bcac859ba632f3512ae4b47cfec0f4d9f02c6eaf44935175042` |
-| `Iterative-Summarization Protocol.pdf` | 270,026 | `a68dbe6e6c956b36db3131d4620b7b87903bcb9149785087fa7d8df491e629be` |
-| `Iterative-Summarization Protocol.docx` | 38,584 | `69869d42d9d6da31f2e56453a87994416fa86a9a4d068a2aba1e59fc53621265` |
+| `Restorage Drift.pdf` | 635,758 | `b1860b5a04d098c19eb79ce68632c6d60a9b6f7bc6ed0861a1b6ba602b6300b2` |
+| `Restorage Drift.docx` | 323,716 | `c8e47934ba369900655f466bed5c647648c600b835093f0b7005fda6694ec687` |
+| `Iterative-Summarization Protocol.pdf` | 270,026 | `8eb761bbeed79d3d80c2021d919920c2d5eaa2c1639a608f4bdc23f7badae63f` |
+| `Iterative-Summarization Protocol.docx` | 38,584 | `553814c4ffc6ecca7fe69b6bed96a4adc17081493178b4600bcb80c6daeb471c` |
 
 `check_thresholds.py` holds each of the four files to its size and digest on every plain run,
 which is the check to make at the tag. A build's own passes use `--build` and skip that
@@ -219,7 +219,7 @@ its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to th
 ## What this record does not establish
 
 - The whole tree is machine-checked against the tag, not against a deposit. All 24 files are
-  held to the digests above against tag `v1.2.5` on every run, and the four binaries are
+  held to the digests above against tag `v1.2.6` on every run, and the four binaries are
   additionally held from the working tree. A checkout without the tag fails the check rather
   than skipping it: `git fetch --tags` is the fix, and `--no-archive` the deliberate opt-out
   for a tree that carries no tags. `--archive` reads the `v1.2.1` deposit and holds it to the
