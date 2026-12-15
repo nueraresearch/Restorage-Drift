@@ -49,10 +49,9 @@ git ls-tree -r --long v1.2.12 | awk '{n++; s+=$4} END {print n, s}'
 ```
 
 Each row's SHA-256 is the digest of that file as served in the archive, so the table is a
-manifest of the deposit and not only a byte count. `check_thresholds.py` hashes every file at
-tag `v1.2.12` and compares it with its row, which needs no network; `python
+manifest of the deposit and not only a byte count. `check_thresholds.py` hashes every file at tag `v1.3.0` and compares it with its row, which needs no network; `python
 check_thresholds.py --archive` adds the served file itself, checking its MD5 against the
-record's and comparing all 26 members with these same rows. A clone that does not hold the
+record's and comparing all 28 members with these same rows. A clone that does not hold the
 tag fails the check instead of passing without a comparison — shallow checkouts are the case
 that matters — and `--no-archive` is the explicit way to say the comparison is not being
 made, which the output then reports.
@@ -68,7 +67,7 @@ The table above was pre-filled from the working tree: every other row was read f
 files, and this file's own row was solved to its fixed point locally, so the row and the
 tree agree as written. The tag remains. Once the tree is committed and tagged,
 `--inventory v1.2.12` prints the same block, `--verify` holds a pasted copy to the tag
-before anything moves, and the plain checker prints `archive: 28 members match v1.2.12`.
+before anything moves, and the plain checker prints `archive: 28 members match v1.3.0`.
 
 For a new deposit the inventory is not written by hand. `python release.py prep --version X`
 builds the tree, turns the staged index into a tree object with `git write-tree`, and emits the
@@ -168,29 +167,33 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.2.12`; the deposit it comes from is `v1.2.11`, record 24825984, whose 26 members
-are byte-identical to the files at the `v1.2.11` tag. Publishing a release deposits it, so a
+This tree is `v1.2.12`; the deposit it comes from is `v1.2.12`, record 24829858, whose 28 members
+are byte-identical to the files at the `v1.2.12` tag. Publishing a release deposits it, so a
 tree's own version DOI is created with the record and only after the release that mints it;
 the file that describes a tree therefore names the deposit before it. This tree differs from
-that deposit in the version line, the two added files (`release.py`, `RELEASING.md`), and the
-records it moves — both Markdown sources, their four builds, `README.md`, `RELEASE_NOTES.md`,
-`CHANGELOG.md`, `.zenodo.json` and this file — and in nothing else: no claim, threshold, count or
-text moves with them. The deposit before that,
-`v1.2.1`, is frozen at its own DOI, and the first, `v1.0.0`, holds the 22-file tree its own
+that deposit in the version line and in the amendments made after the `v1.2.12` tag, which that
+record does not carry: the paper's rewritten abstract, its §2–§7 revisions and new §5.10; S1's
+§2, §6 and §8, which state the parsed-denominator policy, the 60% parsed floor, the probe audit
+trail and the run-level refusal monitor; three probe-policy decisions and the 10,000-word limit in
+`DECISIONS.md`; `release.py`'s check for a deposit newer than the cited one, with its row in
+`RELEASING.md`; and the records that quote these — `README.md`, `RELEASE_NOTES.md`,
+`CHANGELOG.md` and this file. No claim or threshold moves with any of it, and the counts stand:
+the paper at 8,000 words and S1 at 10,634, both rebuilt at `v1.3.0`. The deposit before that,
+`v1.2.11`, is frozen at its own DOI, and the first, `v1.0.0`, holds the 22-file tree its own
 `DEPOSIT.md` inventories.
 
 | | |
 | :---- | :---- |
-| Zenodo record | https://zenodo.org/records/24825984 |
-| Version DOI (v1.2.11) | `10.5281/zenodo.24825984` |
+| Zenodo record | https://zenodo.org/records/24829858 |
+| Version DOI (v1.2.12) | `10.5281/zenodo.24829858` |
 | Concept DOI (all versions) | `10.5281/zenodo.24655062` |
-| Registered | 2026-12-04T10:26:33Z |
+| Registered | 2026-12-04T11:59:13Z |
 | State | published, findable, open access |
-| File | `nueraresearch/Restorage-Drift-v1.2.11.zip`, 1,678,923 bytes |
-| File MD5 | `49f8a6686c61936e1b06880ac020cc09` |
+| File | `nueraresearch/Restorage-Drift-v1.2.12.zip`, 1,692,588 bytes |
+| File MD5 | `00e7f47e724948cc1998bf93547b112c` |
 
 `--archive` reads the record URL, the served file's name and its MD5 from this file, so it
-downloads the `v1.2.11` archive, checks that MD5 against the record, and then holds the archive
+downloads the `v1.2.12` archive, checks that MD5 against the record, and then holds the archive
 to the `DEPOSIT.md` it carries: every member against the row beside it, its self row against
 its own size, and its `Total` against the sum of those rows. Only then are that manifest and
 this one compared. Because the archive is the deposit immediately before this tree, the two
@@ -203,7 +206,7 @@ version. A published version is not edited: `v1.2.10` keeps its DOI and its byte
 
 ## The built artifacts, as built for this version
 
-The four binaries in this tree are the `v1.2.12` builds, made from the Markdown beside them;
+The four binaries below are the `v1.2.12` builds, made from the Markdown at that tag;
 `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of
 the tag.
 
@@ -223,15 +226,15 @@ its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to th
 
 ## What this record does not establish
 
-- The whole tree is machine-checked against the tag, not against a deposit. All 25 files are
+- The whole tree is machine-checked against the tag, not against a deposit. All 28 files are
   held to the digests above against tag `v1.2.12` on every run, and the four binaries are
   additionally held from the working tree. A checkout without the tag fails the check rather
   than skipping it: `git fetch --tags` is the fix, and `--no-archive` the deliberate opt-out
-  for a tree that carries no tags. `--archive` reads the `v1.2.10` deposit and holds it to the
+  for a tree that carries no tags. `--archive` reads the `v1.2.12` deposit and holds it to the
   manifest it carries before comparing that manifest with this tree's, so a member whose row
   moved is reported as newer and a member whose bytes moved without its row is a contradiction
   and fails.
-- The metadata check is static, and the record above is its receipt for `v1.2.10` only. It
+- The metadata check is static, and the record above is its receipt for `v1.2.12` only. It
   shows the file carried the required fields before the deposit was made; it does not cover
   a later edit to `.zenodo.json` until that edit is itself deposited.
 - An archive hash quoted from a dry-run transcript is not the hash GitHub serves, since it

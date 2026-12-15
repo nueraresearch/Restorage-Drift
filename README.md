@@ -6,7 +6,7 @@
 
 **A conditional theory of what repeated compression, reconstruction and re-storage do to an information state — and a pre-registration-ready protocol for testing it.**
 
-[![Version: 1.2.11](https://img.shields.io/badge/version-1.2.12-blue.svg?style=flat-square)](CHANGELOG.md)
+[![Version: 1.2.12](https://img.shields.io/badge/version-1.2.12-blue.svg?style=flat-square)](CHANGELOG.md)
 [![License: CC BY 4.0](https://img.shields.io/badge/license-CC--BY--4.0-green.svg?style=flat-square)](LICENSE)
 [![Status: Conceptual Theory](https://img.shields.io/badge/status-conceptual_theory-orange.svg?style=flat-square)](#-what-is-established-vs-not-established)
 [![Data: None](https://img.shields.io/badge/empirical_data-none-lightgrey.svg?style=flat-square)](#notice)
@@ -16,7 +16,7 @@
 [**Paper (PDF)**](Restorage%20Drift.pdf) &nbsp;|&nbsp;
 [**Paper (Markdown)**](Restorage%20Drift.md) &nbsp;|&nbsp;
 [**Protocol S1 (PDF)**](Iterative-Summarization%20Protocol.pdf) &nbsp;|&nbsp;
-[**Zenodo Record**](https://doi.org/10.5281/zenodo.24825769) &nbsp;|&nbsp;
+[**Zenodo Record** (v1.2.12)](https://doi.org/10.5281/zenodo.24829858) &nbsp;|&nbsp;
 [**Deposit Manifest**](DEPOSIT.md) &nbsp;|&nbsp;
 [**Citation**](#-citation)
 
@@ -105,12 +105,13 @@ Both figures are drawn by `figures/make_figures.py` at the parameters stated in 
 
 ## 🧪 How the framework could fail
 
-Section 7 lists four conditions that would undermine it:
+Section 7 lists five conditions that would undermine it:
 
 1. No measurable drift under strict resource constraints.
 2. Drift that is white-noise divergence with no relation to priors.
 3. No convergence or threshold behaviour across compression modes.
 4. Chains sharing a prior that converge on different attractors.
+5. A system claimed to instantiate the model reconstructs candidates that were demonstrably unavailable, with no separately specified generation mechanism.
 
 S1 specifies the test. Two of its arms are controls the framework cannot survive without — **verbatim transport** (compression is not the mechanism) and **star topology** (re-storage is not the mechanism) — and a third separates instant from gradual drift.
 
@@ -140,16 +141,14 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 
 | File | What it is |
 |---|---|
-| `Restorage Drift.md` | The theory paper, source text, 7,799 words |
+| `Restorage Drift.md` | The theory paper, source text, 8,000 words |
 | `Restorage Drift.pdf` `.docx` | The paper as built at `v1.2.12`: 18 pp |
 | `Iterative-Summarization Protocol.md` | Supplementary Material S1, the proposed validation protocol, source text |
-| `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.2.12`: 16 pp |
+| `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.3.0`: 16 pp |
 | `DEPOSIT.md` | The archived tree, file by file, with byte sizes and reproduce commands |
 
-> **Build state.** The `.pdf` and `.docx` files here are the `v1.2.12` builds: 18 pp for the paper
-> and 16 pp for S1, carrying the 1.2.11 version line, Section 5.6's two-candidate lemma and its
-> closed form for `T_A` together with the two conditions it needs, S1's table of the sweep beside the plurality claim, and S1's §3.1 probe,
-> which shows each candidate as its label and text. `python build.py` and
+> **Build state.** Both pairs are the `v1.3.0` builds: 18 pp for the paper and 16 pp for S1, made
+> from the Markdown in this tree and carrying the 1.3.0 version line. `python build.py` and
 > `python make_docx.py` reproduce them byte for byte, and `check_thresholds.py` holds them to the
 > sizes and digests `DEPOSIT.md` records. The frozen `v1.0.0` record keeps the earlier builds.
 
@@ -174,7 +173,7 @@ python tests/mutation_check.py    # every seeded fault; all must be caught, none
 python check_thresholds.py --counts
 ```
 
-That inventory check needs tag `v1.2.11` in the clone: it hashes every file `DEPOSIT.md` lists
+That inventory check needs tag `v1.3.0` in the clone: it hashes every file `DEPOSIT.md` lists
 and compares it with the tag's blob, and a clone without the tag **fails** rather than passing
 without a comparison — a shallow CI checkout is exactly the case that matters. Fetch it once
 with `git fetch --tags`, or, where the clone takes only one branch, with
@@ -183,11 +182,11 @@ with `git fetch --tags`, or, where the clone takes only one branch, with
 which reports in its output that the comparison did not happen; `python build.py --no-archive`
 forwards the flag to both of its checker passes. Adding `--archive` goes further and
 re-downloads the served archive, checks its MD5 against the record's, and compares every member
-with the same rows; the record it reads is the `v1.2.10` deposit, and it first holds that archive to the `DEPOSIT.md` carried inside it; comparing the two
+with the same rows; the record it reads is the `v1.2.12` deposit, and it first holds that archive to the `DEPOSIT.md` carried inside it; comparing the two
 manifests then reports a member whose row moved as newer than the deposit, and a member whose
 bytes moved without its row as a contradiction.
 
-Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 7,799 words, within the 8,000-word limit this preprint series sets. That limit is the author's own, stated at 1.2.7 and recorded in `CHANGELOG.md`; it may rise to 8,500 only with the author's express permission, which no file in this tree records or implies. The decision — what 8,000 covers, what would enforce it, and what would count as permission — is recorded in [`DECISIONS.md`](DECISIONS.md).
+Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 8,000 words, within the 10,000-word limit this preprint series sets. That limit is the author's own, stated at 1.2.7 and recorded in `CHANGELOG.md`, and may be raised only by a later decision recorded in [`DECISIONS.md`](DECISIONS.md). The decision — what the limit covers and what would count as a change — is recorded there.
 
 A single file by hand:
 
@@ -202,7 +201,7 @@ pandoc "Restorage Drift.md" -o "Restorage Drift.pdf" \
 
 ## 🧾 Held outside this record
 
-Two working documents are in neither this repository nor its `v1.2.11` tag, and neither is cited by the paper:
+Two working documents are in neither this repository nor its `v1.3.0` tag, and neither is cited by the paper:
 
 - `Human Restorage Study.*` — human-study design, v1.2. Its own header says it is not a supplement.
 - `Registration Fields Draft.md` — draft OSF preregistration fields, derived from S1: its error ceilings, Holm family, count lines and design figures are the protocol's own values and are re-checked against it on every build made where the file exists. Its three open values are settled: an open-weights snapshot pinned by provider, repository, revision, quantization and engine version; one OSF project holding every artifact class; and a 10% share at which a compromised arm is flagged rather than voided. The file carries no proposal markers and is ready to file; it has not been filed. The exclusion rules were never open: five objective clauses, three redraws, and no rule added after the first chain.
@@ -217,13 +216,13 @@ Semantic versioning, with one exception: the record moves when **a claim, a thre
 - **`MINOR`** — new material that tests or extends the theory without altering it.
 - **`PATCH`** — corrections that leave every claim, threshold and inventory line where it was.
 
-Version `1.0.0` is the first published tree, `1.1.0` added Proposition 4's relative-mass floor, and `1.2.0` added Section 5's parameter sweep, the two-candidate lemma and a closed form for `T_A`. `1.2.1` amended S1's probe so each candidate is offered as its label and text — the wording the registration pack and the harness already use, since a bare label has no referent. `1.2.2` moved the version lines and the citations to the deposit's version DOI. `1.2.3` taught `--archive` to hold the served archive to the `DEPOSIT.md` inside it instead of to a hand-kept list. `1.2.4` stated Section 5.6's closed form under both of its conditions, with `simulation.py` refusing to apply it otherwise and a checker plus a seeded fault holding the two together. `1.2.5` moved the README byline to Independent Researcher, as the paper and `.zenodo.json` had it. `1.2.6` added the self-consuming-training, retraining-stability, iterated-learning and formal/functional-competence citations, paid for by trimming repetition in §2, §4, §5.7–5.9 and §6. `1.2.7` restored those twelve passages, so the paper stood at 7,673 words. `1.2.8` gives each of the five citations a sentence saying what it supports, bringing the paper to 7,799 words, and records in the limit line itself where the 8,000-word limit comes from. `1.2.9` gives that limit a decision record of its own in `DECISIONS.md` — where the 8,000 comes from, what it covers, and that 8,500 needs the author's express permission — and links it from the limit line. `1.2.10` moved the citation to `v1.2.9`, the deposit that then existed, and stated the rule that makes a one-version lag unavoidable. `1.2.11` moved the citation to `v1.2.10` and corrected two statements in the 1.2.10 notes. `1.2.12` is the current one: it adds `release.py` and `RELEASING.md`, fixes two stale lines in `DEPOSIT.md`, and moves the citation to `v1.2.11`. `CHANGELOG.md` records each change and its reason.
+Version `1.0.0` is the first published tree, `1.1.0` added Proposition 4's relative-mass floor, and `1.2.0` added Section 5's parameter sweep, the two-candidate lemma and a closed form for `T_A`. `1.2.1` amended S1's probe so each candidate is offered as its label and text — the wording the registration pack and the harness already use, since a bare label has no referent. `1.2.2` moved the version lines and the citations to the deposit's version DOI. `1.2.3` taught `--archive` to hold the served archive to the `DEPOSIT.md` inside it instead of to a hand-kept list. `1.2.4` stated Section 5.6's closed form under both of its conditions, with `simulation.py` refusing to apply it otherwise and a checker plus a seeded fault holding the two together. `1.2.5` moved the README byline to Independent Researcher, as the paper and `.zenodo.json` had it. `1.2.6` added the self-consuming-training, retraining-stability, iterated-learning and formal/functional-competence citations, paid for by trimming repetition in §2, §4, §5.7–5.9 and §6. `1.2.7` restored those twelve passages, so the paper stood at 7,673 words. `1.2.8` gives each of the five citations a sentence saying what it supports, bringing the paper to 7,799 words, and records in the limit line itself where the 8,000-word limit comes from. `1.2.9` gives that limit a decision record of its own in `DECISIONS.md` — where the 8,000 comes from, what it covers, and that 8,500 needs the author's express permission — and links it from the limit line. `1.2.10` moved the citation to `v1.2.9`, the deposit that then existed, and stated the rule that makes a one-version lag unavoidable. `1.2.11` moved the citation to `v1.2.10` and corrected two statements in the 1.2.10 notes. `1.2.12` added `release.py` and `RELEASING.md`, fixed two stale lines in `DEPOSIT.md`, and moved the citation to `v1.2.11`. `1.3.0` is the current one: it ships the post-tag amendments to the paper and S1, raises the word limit to 10,000, adds three probe-policy decisions to `DECISIONS.md`, makes `release.py check` reject a skipped fold-in, and moves the citation to `v1.2.12`. `CHANGELOG.md` records each change and its reason.
 
 ---
 
 ## 📖 Citation
 
-The deposit this tree cites is the Zenodo record, [10.5281/zenodo.24825984](https://doi.org/10.5281/zenodo.24825984), which holds this repository's 26-file tree at tag `v1.2.11`, byte for byte: 26 members, `nueraresearch/Restorage-Drift-v1.2.11.zip`, 1,678,923 bytes, MD5 `49f8a6686c61936e1b06880ac020cc09`. This tree is `v1.2.12`, and it moves nothing but the citation, two stale lines in `DEPOSIT.md`, and the two files that make the release a command: the paper and S1 differ from that deposit only in the version line. Publishing a release deposits it, so the record for this exact tree is the newest version under the concept DOI [10.5281/zenodo.24655062](https://doi.org/10.5281/zenodo.24655062), reached from the record cited here. Cite the deposited version:
+The deposit this tree cites is the Zenodo record, [10.5281/zenodo.24829858](https://doi.org/10.5281/zenodo.24829858), which holds this repository's 28-file tree at tag `v1.2.12`, byte for byte: 28 members, `nueraresearch/Restorage-Drift-v1.2.12.zip`, 1,692,588 bytes, MD5 `00e7f47e724948cc1998bf93547b112c`. This tree is `v1.3.0`, and against that deposit it ships the amendments made after the `v1.2.12` tag, which the deposited record does not contain: the paper's rewritten abstract, its §2–§7 revisions and new §5.10; S1's §2, §6 and §8 on the parsed-denominator policy, the 60% parsed floor, the probe audit trail and the run-level refusal monitor; three probe-policy decisions and the 10,000-word limit in `DECISIONS.md`; and `release.py`'s check for a deposit newer than the cited one. No claim or threshold moves, and the counts are 8,000 words for the paper and 10,634 for S1. Publishing a release deposits it, so the record for this exact tree is the newest version under the concept DOI [10.5281/zenodo.24655062](https://doi.org/10.5281/zenodo.24655062), reached from the record cited here. Cite the deposited version:
 
 ```bibtex
 @article{beebe2026restorage,
@@ -232,9 +231,9 @@ The deposit this tree cites is the Zenodo record, [10.5281/zenodo.24825984](http
                Repeated Compression and Reconstruction},
   journal   = {Nuera Research and Developmental Laboratories Preprints},
   year      = {2026},
-  version   = {1.2.11},
-  doi       = {10.5281/zenodo.24825984},
-  url       = {https://doi.org/10.5281/zenodo.24825984}
+  version   = {1.2.12},
+  doi       = {10.5281/zenodo.24829858},
+  url       = {https://doi.org/10.5281/zenodo.24829858}
 }
 ```
 

@@ -1716,7 +1716,7 @@ SWEEP_HEADER = ("| $\\theta$ | $\\alpha$ | $\\beta$ | $T_A$ | $T_d$ | $T_o$ "
 # the lead changes. Whole clauses, because the bare symbols recur elsewhere in the section.
 LANDMARK_LEMMA = ("If exactly two candidates survive at $T_d$, the other holds "
                   "$1 - S_{T_d}(x^{*}) > \\tfrac{1}{2}")
-LANDMARK_CUTOFF = "$P(x^{*}) < \\theta^{(1-\\alpha)/\\beta}P(m)$"
+LANDMARK_CUTOFF = "$P(x^{*}) < \\theta^{(1-\\alpha)/\\beta}P(m')$"
 
 
 def sweep_block() -> list[str]:

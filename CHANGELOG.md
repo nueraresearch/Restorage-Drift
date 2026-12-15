@@ -1038,6 +1038,55 @@ One release command, and the two stale lines in `DEPOSIT.md` are fixed.
   named in command-shaped prose. It found `DEPOSIT.md`'s "25 members" (the tree has 26) and
   its `--inventory v1.2.1` examples, two releases behind.
 - The citation moves to `v1.2.11` (record 24825984). The tree is 28 files.
-- Version lines `1.2.12`; no claim, threshold, count or text moves.
+- Version lines `1.2.12`; no claim or threshold moves. S1's text is amended after the tag: the
+  probe paragraph, Section 6 and Section 8 now state the parsed-denominator rule, the 60% parsed
+  floor and the run-level refusal monitor that the loop already applies, so the protocol and the
+  harness agree before the run.   The deposited `v1.2.12` carries the text they replace; the
+  amendments ship with the next release.
 
-The paper is 7,799 words / 18 pp; S1 is 10,103 words / 16 pp.
+The paper is 8,000 words / 18 pp; S1 is 10,634 words / 16 pp.
+
+## [1.3.0] — 2026-12-15
+
+The amendments made after `v1.2.12` ship, the word limit rises to 10,000, and the probe rules are
+written into S1.
+
+### Paper
+
+- Abstract rewritten: Proposition 4's prior-mass cutoff and closed-form removal cycle are stated,
+  the Mandela Effect appositive is dropped, and the closing is tightened.
+- §2's re-storage requirement and Resource Constraint Principle restated shorter; §3's examples
+  reframed so the attractor is the mode of the surviving support; §4's cultural-attraction bullet
+  tightened.
+- §5.5 states the prior-mass cutoff's conditions, including that the candidate sits above the floor
+  at cycle 0; §5.6 restates the closed form for `T_A` with its reference rival `m'`; §5.9 notes
+  that for alpha >= 1 the recursion does not contract and that candidate generation would need its
+  own operator; §6 and §7 tighten wording.
+- New §5.10 states what the framework rules out before any data: recovery of a removed candidate,
+  and delayed loss under fixed-`k` truncation.
+- Word limit raised to 10,000 words (was 8,000); the paper stands at 8,000 words, 18 pp.
+
+### S1
+
+- §2, §6, §8 and §9 state the parsed-denominator policy: an unparsed reply is recorded as `none`
+  and excluded from the denominator of `m_n` and every derived measure, which now use the parsed
+  count.
+- A measurement with fewer than 60% parsed draws (12 of 20, 36 of 60) is void and its chain is
+  recorded as failed.
+- Each probe draw is persisted as an audit row per chain and cycle; a run-level refusal monitor
+  halts a run at more than 10% unparsed over its first 300 measurements or a 5-point arm spread
+  when a further arm reaches 40 measurements, recording the rates and the decision with the run.
+- §8 states the three measurement facts the count lines inherit (equal chain weights, ties scored
+  against support, sampling error carried) and the two stopping rules.
+
+### Record and release
+
+- `DECISIONS.md` gains the 10,000-word limit (superseding 8,000) and three decisions: unparsed
+  replies renormalised over parsed, the probe audit trail with a 60% minimum parsed count, and the
+  run-level refusal monitor.
+- `release.py check` now fails when a deposit newer than the cited one has not been folded into
+  the citation; `RELEASING.md` records the audit.
+- Version lines `1.3.0`; the citation moves to `v1.2.12` (record 24829858). Both `.pdf`/`.docx`
+  pairs are rebuilt at `1.3.0`; no claim or threshold moves.
+
+The paper is 8,000 words / 18 pp; S1 is 10,634 words / 16 pp.

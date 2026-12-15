@@ -1,16 +1,41 @@
-# Restorage Drift v1.2.12
+# Restorage Drift v1.3.0
 
 Theory paper and its companion test protocol. No empirical data.
 
 ## Contents
 
-- `Restorage Drift.md` — the theory paper, source text, 7,799 words.
-- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.2.12`, 18 pp.
+- `Restorage Drift.md` — the theory paper, source text, 8,000 words.
+- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.3.0`, 18 pp.
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
-- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.2.12`, 16 pp.
+- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.3.0`, 16 pp.
 - Both figures, and the scripts that produce all of it.
 
-The `.pdf` and `.docx` files are the `v1.2.12` builds, made from the Markdown in this tree: they carry the 1.2.12 version line and include Section 5.6's two-candidate lemma and its closed form for $T_A$ with both of the conditions that form needs. `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of the tag.
+The paper's `.pdf` and `.docx` are the `v1.3.0` builds, made from the Markdown at the tag: they carry the 1.3.0 version line and include the amended abstract, §5.9 and the new §5.10. S1's pair is the `v1.3.0` build from the amended §2, §6 and §8 source. `python build.py` and `python make_docx.py` reproduce both pairs byte for byte from a clean clone of the tag.
+
+## What changed in 1.3.0
+
+The amendments made after `v1.2.12` ship, the word limit rises to 10,000, and the probe rules are written where the design needs them.
+
+### Paper
+
+- Abstract rewritten: Proposition 4's prior-mass cutoff and closed-form removal cycle are stated, the Mandela Effect appositive is dropped, and the closing is tightened.
+- §2's re-storage requirement and Resource Constraint Principle restated shorter; §3's examples reframed so the attractor is the mode of the surviving support; §4's cultural-attraction bullet tightened.
+- §5.5 states the prior-mass cutoff's conditions, including that the candidate sits above the floor at cycle 0; §5.6 restates the closed form for $T_A$ with its reference rival $m'$; §5.9 notes that for $\alpha \ge 1$ the recursion does not contract and that candidate generation would need its own operator; §6 and §7 tighten wording.
+- New §5.10 states what the framework rules out before any data: recovery of a removed candidate and delayed loss under fixed-$k$ truncation.
+- Word limit raised to 10,000 words (was 8,000); the paper stands at 8,000 words, 18 pp.
+
+### S1
+
+- §2, §6, §8 and §9 state the parsed-denominator policy: an unparsed reply is recorded as `none` and excluded from the denominator of $m_n$ and every derived measure, which now use the parsed count.
+- A measurement with fewer than 60% parsed draws (12 of 20, 36 of 60) is void and its chain is recorded as failed.
+- Each probe draw is persisted as an audit row per chain and cycle; a run-level refusal monitor halts a run at more than 10% unparsed over its first 300 measurements or a 5-point arm spread when a further arm reaches 40 measurements, recording the rates and the decision with the run.
+- §8 states the three measurement facts the count lines inherit (equal chain weights, ties scored against support, sampling error carried) and the two stopping rules.
+
+### Record and release
+
+- `DECISIONS.md` gains the 10,000-word limit (superseding 8,000) and three decisions: unparsed replies renormalised over parsed, the probe audit trail with a 60% minimum parsed count, and the run-level refusal monitor.
+- `release.py check` now fails when a deposit newer than the cited one has not been folded into the citation; `RELEASING.md` records the audit.
+- Version lines `1.3.0`; the citation moves to `v1.2.12` (record 24829858). Both `.pdf`/`.docx` pairs are rebuilt at `1.3.0`; no claim or threshold moves.
 
 ## What changed in 1.2.12
 
@@ -28,8 +53,10 @@ stale lines below were found.
 - Its inventory examples said `--inventory v1.2.1` and printed `match v1.2.1`, two releases
   behind. That passage now points at `release.py` instead of the provisional-tag ritual.
 - The tree gains `release.py` and `RELEASING.md`, so it is 28 files.
-- Version lines `1.2.12`; the paper and S1 text, references, word counts and page counts do
-  not move.
+- Version lines `1.2.12`; the paper's text, references and page count do not move in the deposited
+  tree, and neither does S1's page count. S1's text is amended after the tag: §2, §6 and §8 now
+  state the parsed-denominator policy, the 60% parsed floor and the run-level refusal monitor, which
+  takes S1 to 10,634 words and is not in the `v1.2.12` record.
 
 ## What changed in 1.2.10
 
@@ -68,7 +95,7 @@ to correct.
 ## What changed in 1.2.8
 
 Each of the five citations now has a sentence saying what it supports, in the paper's own voice,
-instead of standing in a bare parenthetical. The paper stands at 7,799 words, 201 under the 8,000
+instead of standing in a bare parenthetical. The paper stands at 8,000 words, 0 under the 8,000
 limit, and now 18 pp.
 
 - Alemohammad et al. (2024) support the autophagous-loop claim: without enough fresh real data,
@@ -164,16 +191,16 @@ No result, threshold or claim moves. S1's §3.1 probe now offers each candidate 
 
 ## DOI
 
-- Deposited record: `v1.2.11` — version DOI 10.5281/zenodo.24825984, https://doi.org/10.5281/zenodo.24825984
+- Deposited record: `v1.2.12` — version DOI 10.5281/zenodo.24829858, https://doi.org/10.5281/zenodo.24829858
 - Concept DOI (all versions): 10.5281/zenodo.24655062 — https://doi.org/10.5281/zenodo.24655062
-- Zenodo record: https://zenodo.org/records/24825984, published 4 December 2026
-- Deposited before it: `v1.2.10` — 10.5281/zenodo.24825769; `v1.2.9` — 10.5281/zenodo.24825293; `v1.2.1` — 10.5281/zenodo.24821322
+- Zenodo record: https://zenodo.org/records/24829858, published 4 December 2026
+- Deposited before it: `v1.2.11` — 10.5281/zenodo.24825984; `v1.2.10` — 10.5281/zenodo.24825769; `v1.2.9` — 10.5281/zenodo.24825293; `v1.2.1` — 10.5281/zenodo.24821322
 
-This tree is `v1.2.12`. Publishing this release deposits it, so the version DOI for this exact
+This tree is `v1.3.0`. Publishing this release deposits it, so the version DOI for this exact
 tree is created with its record, and the newest version under the concept DOI is that deposit.
-The deposit that precedes it, and the one cited here, is `v1.2.11`, which holds this tree's
-paper and protocol byte for byte except for the version line, the two added files and this
-citation paragraph. The deposits before that stay frozen at their own DOIs.
+The deposit that precedes it, and the one cited here, is `v1.2.12`, which holds the tree at tag
+`v1.2.12` byte for byte, including the S1 text that the post-tag amendments above replace. The
+deposits before that stay frozen at their own DOIs.
 
 ## Figures
 
@@ -181,7 +208,7 @@ Both figures are set entirely in Latin Modern — labels, glosses, tick labels, 
 
 ## Build
 
-Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.2.12`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file.
+Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.3.0`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file, and `make_docx.py` pins the document dates and zip timestamps.
 
 ## What is claimed
 

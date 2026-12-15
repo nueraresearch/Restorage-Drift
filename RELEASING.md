@@ -34,7 +34,7 @@ by nobody:
 | version labels | `.zenodo.json`, the badge, both version lines, the last changelog entry and the notes' title disagreeing |
 | artifact label | "the four binaries are the `vX` builds" naming a version no clause used to read |
 | command prose | `--inventory`, `match`, `git ls-tree` and the `--archive` sentence naming a tag that is neither this tree nor the cited deposit, and `N members` disagreeing with the inventory |
-| citation | README's cited DOI, `DEPOSIT.md`'s deposit table and the tag this tree came from disagreeing |
+| citation | README's cited DOI, `DEPOSIT.md`'s deposit table and the tag this tree came from disagreeing, and a deposit released since the cited one that the citation never folded in |
 
 `check --online` additionally reads the cited record and holds the table's file name,
 byte count, MD5 and version to what Zenodo actually serves.

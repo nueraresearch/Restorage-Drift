@@ -336,7 +336,7 @@ def check_artifact_labels() -> list[str]:
     v = current_version()
     out = []
     for pattern, where in (
-            (r"The four binaries in this tree are the `v(\d+\.\d+\.\d+)` builds", "DEPOSIT.md"),
+            (r"The four binaries below are the `v(\d+\.\d+\.\d+)` builds", "DEPOSIT.md"),
             (r"the `v(\d+\.\d+\.\d+)` builds, made from the Markdown", "RELEASE_NOTES.md")):
         target = DEPOSIT if where == "DEPOSIT.md" else NOTES
         m = re.search(pattern, target.read_text(encoding="utf-8"))
@@ -416,6 +416,39 @@ def check_citation() -> list[str]:
     return out
 
 
+def released_tags() -> list[str]:
+    """Every `vX.Y.Z` tag in this clone, as version strings."""
+    listing = sh(["git", "tag", "--list", "v*"]).stdout or ""
+    tags = []
+    for line in listing.splitlines():
+        m = re.fullmatch(r"v(\d+\.\d+\.\d+)", line.strip())
+        if m:
+            tags.append(m.group(1))
+    return tags
+
+
+def check_citation_fold() -> list[str]:
+    """A released version between the cited deposit and this tree must be cited.
+
+    `check_citation` holds the README, the deposit table and `previous_version()` to each
+    other, so all three can agree on a deposit two releases old: nothing read the tags in
+    between. That is how the v1.2.12 record (24829858) was left out — the release was
+    deposited and the next tree still named v1.2.11. A tag newer than the cited deposit and
+    older than this tree is a fold-in that was skipped.
+    """
+    prev, v = previous_version(), current_version()
+    older, newer = version_tuple(prev), version_tuple(v)
+    skipped = sorted((t for t in released_tags() if older < version_tuple(t) < newer),
+                     key=version_tuple)
+    if not skipped:
+        return []
+    names = ", ".join(f"v{t}" for t in skipped)
+    verb = "is" if len(skipped) == 1 else "are"
+    them = "it" if len(skipped) == 1 else "them"
+    return [f"{CARRYING}: the citation names v{prev}, but {names} {verb} deposited and "
+            f"uncited; this tree is v{v}, so fold {them} in before it is released"]
+
+
 def zenodo_record(record_id: str) -> dict:
     url = f"https://zenodo.org/api/records/{record_id}"
     with urllib.request.urlopen(url, timeout=60) as response:
@@ -456,7 +489,7 @@ def check_online() -> list[str]:
 
 def check_all(online: bool = False, require_tag: bool = True) -> int:
     problems = (check_version_labels(require_tag) + check_artifact_labels()
-                + check_command_prose() + check_citation())
+                + check_command_prose() + check_citation() + check_citation_fold())
     if online:
         problems += check_online()
     for p in problems:
@@ -464,7 +497,8 @@ def check_all(online: bool = False, require_tag: bool = True) -> int:
     if problems:
         print(f"\n{len(problems)} release problem(s); nothing was written")
         return 1
-    print(f"release: v{current_version()} labels, artifact label, command prose and citation agree")
+    print(f"release: v{current_version()} labels, artifact label, command prose, citation "
+          "and fold-in agree")
     return 0
 
 
