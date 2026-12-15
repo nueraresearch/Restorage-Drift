@@ -36,7 +36,7 @@ SIM = ROOT / "simulation.py"
 # drift from the string the check reads and the fault would stop testing anything.
 sys.path.insert(0, str(ROOT))
 from check_thresholds import (LANDMARK_CUTOFF, LANDMARK_LEMMA, P4_CEILING, P4_CLAUSE,
-                              P4_OLD_CLAUSE, P4_STATED, SWEEP_HEADER)
+                              P4_OLD_CLAUSE, P4_STATED, P4_SUPPORT_STATED, SWEEP_HEADER)
 try:
     import simulation
 except ImportError:  # the pre-1.2.0 tree has no sweep to seed
@@ -393,6 +393,18 @@ def mutations() -> list[tuple[str, Path, str, str, str, tuple[str, ...]]]:
                     "states the ceiling removal cycle", ()))
         out.append(("Proposition 4 cycle-zero clause reverted", PAPER, P4_CLAUSE,
                     P4_OLD_CLAUSE, "states the old cycle-zero clause", ()))
+    if PAPER.exists() and P4_SUPPORT_STATED in PAPER.read_text(encoding="utf-8"):
+        out.append(("Proposition 4 terminal-support cutoff", PAPER, P4_SUPPORT_STATED,
+                    P4_SUPPORT_STATED.replace(r"\theta^{(1-\alpha)/\beta}",
+                                              r"\theta^{\beta/(1-\alpha)}"),
+                    "terminal-support cutoff", ()))
+    cutoff_line = "    cutoff = theta ** ((1 - alpha) / beta)"
+    if CHECKER.read_text(encoding="utf-8").count(cutoff_line) == 1:
+        # Break the cutoff the checker evaluates, not the paper's wording: the seeded and
+        # leader-change comparisons against simulation.run must report the disagreement.
+        out.append(("Proposition 4 cutoff simulation check", CHECKER, cutoff_line,
+                    "    cutoff = theta ** (beta / (1 - alpha))",
+                    "terminal-support cutoff disagrees", ()))
     row = inventory_row()
     if row is not None:
         out.append(("DEPOSIT inventory row", DEPOSIT, f"| {row[0]} |", f"| {row[1]} |",

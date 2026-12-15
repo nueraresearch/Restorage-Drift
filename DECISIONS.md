@@ -20,7 +20,7 @@ and `CHANGELOG.md` records the change at 1.2.7 and 1.2.8.
 **What it covers.** The paper's own text, counted the way `check_thresholds.py` counts it: LaTeX
 layout blocks removed, the rest split on Unicode whitespace, so the figure does not depend on the
 shell's locale. S1 is a supplement rather than the paper and is not held to this limit; it stands
-at 10,103 words by the same count.
+at 10,683 words by the same count.
 
 **What enforces it.** Nothing in this tree fails when the paper passes 8,000 words.
 `check_thresholds.py` recomputes the quoted count on every run and fails a quote that disagrees
@@ -44,7 +44,7 @@ record of its own, this one, from 1.2.9. It stands until a later decision supers
 ## The word limit: 10,000 words (supersedes 8,000)
 
 **Decision.** The theory paper is held to 10,000 words, raised from 8,000. Its source stands at
-8,000 words, 2,000 under, at 18 pp.
+8,693 words, 1,307 under, at 19 pp.
 
 **Where it comes from.** The author's own decision, recorded here in their own words. The 8,000
 limit and the 8,500 exception are superseded; the limit now stands at 10,000.

@@ -6,7 +6,7 @@
 
 **A conditional theory of what repeated compression, reconstruction and re-storage do to an information state — and a pre-registration-ready protocol for testing it.**
 
-[![Version: 1.2.12](https://img.shields.io/badge/version-1.2.12-blue.svg?style=flat-square)](CHANGELOG.md)
+[![Version: 1.2.12](https://img.shields.io/badge/version-1.3.0-blue.svg?style=flat-square)](CHANGELOG.md)
 [![License: CC BY 4.0](https://img.shields.io/badge/license-CC--BY--4.0-green.svg?style=flat-square)](LICENSE)
 [![Status: Conceptual Theory](https://img.shields.io/badge/status-conceptual_theory-orange.svg?style=flat-square)](#-what-is-established-vs-not-established)
 [![Data: None](https://img.shields.io/badge/empirical_data-none-lightgrey.svg?style=flat-square)](#notice)
@@ -22,13 +22,13 @@
 
 J.B.T. Beebe · ORCID [0009-0009-2394-9714](https://orcid.org/0009-0009-2394-9714) · Independent Researcher
 
-Version 1.2.12 — 4 December 2026. Preprint; not peer reviewed.
+Version 1.3.0 — 15 December 2026. Preprint; not peer reviewed.
 
 ---
 
 </div>
 
-> **Notice — 4 December 2026:** This repository holds a Version `1.2.12` theory paper and a proposed validation protocol. It states mechanisms and conditional results, and specifies the experiment that would test them. **No empirical data are reported, and no study has been run.** Cross-system application — to human memory, organizations, cultural transmission, or artificial systems — is a hypothesis throughout. Nothing here is evidence for the framework.
+> **Notice — 15 December 2026:** This repository holds a Version `1.3.0` theory paper and a proposed validation protocol. It states mechanisms and conditional results, and specifies the experiment that would test them. **No empirical data are reported, and no study has been run.** Cross-system application — to human memory, organizations, cultural transmission, or artificial systems — is a hypothesis throughout. Nothing here is evidence for the framework.
 
 ---
 
@@ -70,6 +70,8 @@ Under stated conditions the active candidate set is nested and eventually stabil
 
 Section 5.5 attributes the convergence itself to Griffiths & Kalish (2007) and claims only the restriction of that limit to the surviving support. Section 5.8 records why the fixed-*k* truncation used in earlier drafts cannot produce the second or third outcome: with positive retained weights it selects a support once and then does nothing.
 
+Proposition 4 states the terminal support without assuming a fixed leader: when removal follows the relative floor of §5.2 and no evidence crosses threshold after some cycle, the candidates that clear the floor at that cycle survive exactly when their prior is at least $\theta^{(1-\alpha)/\beta}$ times the largest prior among them. The closed-form removal cycle is a corollary for a candidate that leads throughout. The evidence state $E_n$ is latent: §5.9 states that $S_n$ alone cannot separate direct removal from evidence decay, and that an independent measure is needed. S1 supplies a blinded text score as a proxy, not as $E_n$ itself.
+
 ---
 
 ## 🔁 The model, in two figures
@@ -94,10 +96,10 @@ Both figures are drawn by `figures/make_figures.py` at the parameters stated in 
 
 ## ✅ What is established vs. not established
 
-| Dimension | Established in Version `1.2.12` | Not established / requires empirical work |
+| Dimension | Established in Version `1.3.0` | Not established / requires empirical work |
 | :--- | :--- | :--- |
 | **Formal structure** | Separation of removal, evidence decay and reconstruction into three operations on one state | That any observed system behaves this way |
-| **Derived results** | Three conditional results for a finite candidate universe — nested active support, finite support stabilization, convergence to a restricted power-weighted prior — and, from Proposition 4, a terminal support that is a prior-mass cutoff when removal follows a relative-mass floor | That the conditions hold in any real compression pipeline |
+| **Derived results** | Three conditional results for a finite candidate universe — nested active support, finite support stabilization, convergence to a restricted power-weighted prior — and, from Proposition 4, a terminal support that is a prior-mass cutoff independent of the initial leader when removal follows a relative-mass floor, with the removal cycle in closed form while one candidate leads throughout | That the conditions hold in any real compression pipeline, or that the latent evidence state can be identified without an independent measure |
 | **Distinguishability** | Three outcomes — gradual probability drift, direct representational loss, delayed evidence-mediated loss — that a terminal measurement need not separate | That the three are separable in practice, at achievable sample sizes |
 | **Testability** | S1 specifies a run with controls the framework cannot survive without, and a pre-specified analysis | Any chain having been run |
 
@@ -141,13 +143,13 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 
 | File | What it is |
 |---|---|
-| `Restorage Drift.md` | The theory paper, source text, 8,000 words |
-| `Restorage Drift.pdf` `.docx` | The paper as built at `v1.2.12`: 18 pp |
+| `Restorage Drift.md` | The theory paper, source text, 8,693 words |
+| `Restorage Drift.pdf` `.docx` | The paper as built at `v1.3.0`: 19 pp |
 | `Iterative-Summarization Protocol.md` | Supplementary Material S1, the proposed validation protocol, source text |
 | `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.3.0`: 16 pp |
 | `DEPOSIT.md` | The archived tree, file by file, with byte sizes and reproduce commands |
 
-> **Build state.** Both pairs are the `v1.3.0` builds: 18 pp for the paper and 16 pp for S1, made
+> **Build state.** Both pairs are the `v1.3.0` builds: 19 pp for the paper and 16 pp for S1, made
 > from the Markdown in this tree and carrying the 1.3.0 version line. `python build.py` and
 > `python make_docx.py` reproduce them byte for byte, and `check_thresholds.py` holds them to the
 > sizes and digests `DEPOSIT.md` records. The frozen `v1.0.0` record keeps the earlier builds.
@@ -166,8 +168,8 @@ That rebuilds `Restorage Drift.pdf` and `Iterative-Summarization Protocol.pdf`. 
 
 ```bash
 python check_thresholds.py        # the numbers, the inventory, and every quoted count
-python check_thresholds.py --inventory v1.2.12  # print the next deposit's inventory block
-python check_thresholds.py --inventory v1.2.12 --verify  # also hold the pasted copy to the tag
+python check_thresholds.py --inventory v1.3.0  # print the next deposit's inventory block
+python check_thresholds.py --inventory v1.3.0 --verify  # also hold the pasted copy to the tag
 python check_thresholds.py --archive  # also re-download the served archive and hash every member
 python tests/mutation_check.py    # every seeded fault; all must be caught, none may skip
 python check_thresholds.py --counts
@@ -177,7 +179,7 @@ That inventory check needs tag `v1.3.0` in the clone: it hashes every file `DEPO
 and compares it with the tag's blob, and a clone without the tag **fails** rather than passing
 without a comparison — a shallow CI checkout is exactly the case that matters. Fetch it once
 with `git fetch --tags`, or, where the clone takes only one branch, with
-`git fetch origin refs/tags/v1.2.12:refs/tags/v1.2.12`. A checkout that carries no tags by design
+`git fetch origin refs/tags/v1.3.0:refs/tags/v1.3.0`. A checkout that carries no tags by design
 — a source archive downloaded from the record, say — opts out explicitly with `--no-archive`,
 which reports in its output that the comparison did not happen; `python build.py --no-archive`
 forwards the flag to both of its checker passes. Adding `--archive` goes further and
@@ -186,7 +188,7 @@ with the same rows; the record it reads is the `v1.2.12` deposit, and it first h
 manifests then reports a member whose row moved as newer than the deposit, and a member whose
 bytes moved without its row as a contradiction.
 
-Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 8,000 words, within the 10,000-word limit this preprint series sets. That limit is the author's own, stated at 1.2.7 and recorded in `CHANGELOG.md`, and may be raised only by a later decision recorded in [`DECISIONS.md`](DECISIONS.md). The decision — what the limit covers and what would count as a change — is recorded there.
+Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 8,693 words, within the 10,000-word limit this preprint series sets. That limit is the author's own, stated at 1.2.7 and recorded in `CHANGELOG.md`, and may be raised only by a later decision recorded in [`DECISIONS.md`](DECISIONS.md). The decision — what the limit covers and what would count as a change — is recorded there.
 
 A single file by hand:
 
@@ -237,7 +239,7 @@ The deposit this tree cites is the Zenodo record, [10.5281/zenodo.24829858](http
 }
 ```
 
-Repository: https://github.com/nueraresearch/Restorage-Drift/tree/v1.2.12
+Repository: https://github.com/nueraresearch/Restorage-Drift/tree/v1.3.0
 
 ---
 

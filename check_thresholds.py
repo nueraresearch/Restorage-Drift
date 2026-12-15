@@ -1626,6 +1626,102 @@ def check_prop4_cycle() -> list[str]:
     return out
 
 
+P4_SUPPORT_STATED = (r"A_\infty = \left\{\, x \in A_N^+ : P(x) \ge "
+                     r"\theta^{(1-\alpha)/\beta} P^* \,\right\}.")
+P4_SUPPORT_WRONG = (r"A_\infty = \left\{\, x \in A_N^+ : P(x) \ge "
+                    r"\theta^{\beta/(1-\alpha)} P^* \,\right\}.")
+# The leader changes at cycle 1: candidate 0 leads the record, candidate 1 carries the
+# largest prior and overtakes it. The cutoff's P* is candidate 1's prior, not the initial
+# leader's; using the initial leader would keep all four candidates and fail the fixture.
+P4_SUPPORT_FIXTURE = ([0.20, 0.40, 0.25, 0.15], [0.50, 0.20, 0.20, 0.10],
+                      0.20, 0.5, 1.5)
+
+
+def p4_support(prior, record, theta, alpha, beta) -> list[int]:
+    """Proposition 4's terminal-support cutoff, evaluated as stated."""
+    lead = max(record)
+    cleared = [x for x, value in enumerate(record) if value >= theta * lead]
+    pstar = max(prior[x] for x in cleared)
+    cutoff = theta ** ((1 - alpha) / beta)
+    return sorted(x for x in cleared if prior[x] >= cutoff * pstar)
+
+
+def check_prop4_support(draws: int = 240, seed: int = 20261215,
+                        cycles: int = 60) -> list[str]:
+    """Hold Proposition 4's terminal-support cutoff to the stepped rule.
+
+    The proposition predicts the terminal support from the record's candidates that clear
+    the floor and the largest prior among them, without fixing which candidate leads. The
+    fixture changes leader at cycle 1 and carries a prior gap that separates the stated
+    cutoff from one using the initial leader; seeded draws add varying candidate counts
+    and parameters, including draws in which the leader changes.
+    """
+    if not PAPER_MD.exists():
+        return [f"missing source: {PAPER_MD.name}"]
+    text = PAPER_MD.read_text(encoding="utf-8")
+    out: list[str] = []
+    if P4_SUPPORT_STATED not in text:
+        out.append("Proposition 4: the paper no longer states the terminal-support cutoff")
+    if P4_SUPPORT_WRONG in text:
+        out.append("Proposition 4: the paper states the flipped-exponent terminal-support "
+                   "cutoff")
+    try:
+        import simulation as sim
+    except ImportError:
+        return out + ["Proposition 4: simulation.py is missing, so the terminal-support "
+                      "cutoff cannot be exercised"]
+
+    prior, record, theta, alpha, beta = P4_SUPPORT_FIXTURE
+    leaders = [leader for _, leader in sim._replay(
+        prior, record, theta, alpha, beta, cycles)]
+    top_prior = max(range(len(prior)), key=lambda x: prior[x])
+    if len(set(leaders)) < 2 or leaders[0] == top_prior:
+        out.append("Proposition 4: the leader-change fixture no longer changes from a "
+                   "non-top prior leader, so the terminal-support check is unexercised")
+    rule = sim.run(prior, record, alpha, beta, theta, cycles=cycles)["support"]
+    cutoff = p4_support(prior, record, theta, alpha, beta)
+    if rule != cutoff:
+        out.append(f"Proposition 4: terminal-support cutoff disagrees on the leader-change "
+                   f"fixture: the rule leaves {rule}, the cutoff gives {cutoff}")
+
+    rng = random.Random(seed)
+    checked = leader_changes = 0
+    first_mismatch = None
+    for _ in range(draws):
+        n = rng.choice((2, 3, 4, 5))
+        prior = [rng.gammavariate(1.5, 1.0) for _ in range(n)]
+        total = sum(prior)
+        prior = [value / total for value in prior]
+        record = [rng.gammavariate(1.5, 1.0) for _ in range(n)]
+        total = sum(record)
+        record = [value / total for value in record]
+        alpha = rng.uniform(0.1, 0.95)
+        beta = rng.uniform(0.2, 3.0)
+        theta = rng.uniform(0.05, 0.95)
+        leaders = [leader for _, leader in sim._replay(
+            prior, record, theta, alpha, beta, cycles)]
+        if len(set(leaders)) > 1:
+            leader_changes += 1
+        rule = sim.run(prior, record, alpha, beta, theta, cycles=cycles)["support"]
+        cutoff = p4_support(prior, record, theta, alpha, beta)
+        checked += 1
+        if rule != cutoff and first_mismatch is None:
+            first_mismatch = (rule, cutoff)
+    if checked == 0:
+        out.append("Proposition 4: no seeded draw was checked, so the terminal-support "
+                   "cutoff is unexercised")
+    if leader_changes == 0:
+        out.append("Proposition 4: no seeded draw changed leader, so the leader-change "
+                   "case is unexercised")
+    if first_mismatch is not None:
+        out.append(f"Proposition 4: terminal-support cutoff disagrees on a seeded draw: "
+                   f"the rule leaves {first_mismatch[0]}, the cutoff gives {first_mismatch[1]}")
+    if not out:
+        print(f"    terminal support: {checked} draws, {leader_changes} with a leader "
+              "change, match Proposition 4's cutoff")
+    return out
+
+
 CLOSED_FORM_ANCHORS = ("the record leads at cycle 0", "still leads at removal",
                        "the form fails")
 # The draw that exposed the missing conditions: the lead changes at cycle 1 and the form
@@ -2114,6 +2210,7 @@ def main() -> int:
     problems.extend(check_binaries("--rebuilt" not in flags and not building))
     problems.extend(check_reproduce_block())
     problems.extend(check_prop4_cycle())
+    problems.extend(check_prop4_support())
     problems.extend(check_closed_form_conditions())
     problems.extend(check_analysis_specs(text))
     problems.extend(check_quotes("--skip-pages" not in flags))
