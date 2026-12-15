@@ -167,39 +167,26 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.3.0`; the deposit it comes from is `v1.2.12`, record 24829858, whose 28 members
-are byte-identical to the files at the `v1.2.12` tag. Publishing a release deposits it, so a
-tree's own version DOI is created with the record and only after the release that mints it;
-the file that describes a tree therefore names the deposit before it. This tree differs from
-that deposit in the version line and in the amendments made after the `v1.2.12` tag, which that
-record does not carry: the paper's rewritten abstract, its §2–§7 revisions and new §5.10; S1's
-§2, §6 and §8, which state the parsed-denominator policy, the 60% parsed floor, the probe audit
-trail and the run-level refusal monitor; three probe-policy decisions and the 10,000-word limit in
-`DECISIONS.md`; `release.py`'s check for a deposit newer than the cited one, with its row in
-`RELEASING.md`; and the records that quote these — `README.md`, `RELEASE_NOTES.md`,
-`CHANGELOG.md` and this file. No claim or threshold moves with any of it, and the counts stand:
-the paper at 8,000 words and S1 at 10,634, both rebuilt at `v1.3.0`. The deposit before that,
-`v1.2.11`, is frozen at its own DOI, and the first, `v1.0.0`, holds the 22-file tree its own
-`DEPOSIT.md` inventories.
+This tree is `v1.3.0`; the deposit it comes from is `v1.3.0`, record 25247102, whose members are byte-identical to the files at the `v1.3.0` tag. The paper's rewritten abstract, its §2–§7 revisions and new §5.10; S1's §2, §6 and §8, which state the parsed-denominator policy, the 60% parsed floor, the probe audit trail and the run-level refusal monitor; three probe-policy decisions and the 10,000-word limit in `DECISIONS.md`; `release.py`'s check for a deposit newer than the cited one, with its row in `RELEASING.md`; and the records that quote these — `README.md`, `RELEASE_NOTES.md`, `CHANGELOG.md` and this file — are all carried by the `v1.3.0` deposit. The counts stand: the paper at 8,000 words and S1 at 10,634, both rebuilt at `v1.3.0`. Earlier deposits, including `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
 
 | | |
 | :---- | :---- |
-| Zenodo record | https://zenodo.org/records/24829858 |
-| Version DOI (v1.2.12) | `10.5281/zenodo.24829858` |
+| Zenodo record | https://zenodo.org/records/25247102 |
+| Version DOI (v1.3.0) | `10.5281/zenodo.25247102` |
 | Concept DOI (all versions) | `10.5281/zenodo.24655062` |
-| Registered | 2026-12-04T11:59:13Z |
+| Registered | 2026-12-15T16:42:06Z |
 | State | published, findable, open access |
-| File | `nueraresearch/Restorage-Drift-v1.2.12.zip`, 1,692,588 bytes |
-| File MD5 | `00e7f47e724948cc1998bf93547b112c` |
+| File | `nueraresearch/Restorage-Drift-v1.3.0.zip`, 1,718,761 bytes |
+| File MD5 | `6e445d164bbddd1977c9b78754d85bad` |
 
 `--archive` reads the record URL, the served file's name and its MD5 from this file, so it
-downloads the `v1.2.12` archive, checks that MD5 against the record, and then holds the archive
+downloads the `v1.3.0` archive, checks that MD5 against the record, and then holds the archive
 to the `DEPOSIT.md` it carries: every member against the row beside it, its self row against
 its own size, and its `Total` against the sum of those rows. Only then are that manifest and
-this one compared. Because the archive is the deposit immediately before this tree, the two
-tables differ exactly where this tree has moved: a member whose row differs is reported as
-newer than the deposit, the rest must match byte for byte, and a member whose bytes differ
-while its row does not is a contradiction and fails, because nothing declares it. No separate
+this one compared. Because the archive is the `v1.3.0` deposit, the two manifests are expected
+to agree member for member: a member whose row differs is reported as newer than the deposit,
+the rest must match byte for byte, and a member whose bytes differ while its row does not is a
+contradiction and fails, because nothing declares it. No separate
 list is kept, so a post-deposit edit costs its row and nothing else. The version DOI names a
 release and is the one to cite; the concept DOI names the project and resolves to the newest
 version. A published version is not edited: `v1.2.10` keeps its DOI and its bytes.
@@ -230,11 +217,11 @@ its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to th
   held to the digests above against tag `v1.3.0` on every run, and the four binaries are
   additionally held from the working tree. A checkout without the tag fails the check rather
   than skipping it: `git fetch --tags` is the fix, and `--no-archive` the deliberate opt-out
-  for a tree that carries no tags. `--archive` reads the `v1.2.12` deposit and holds it to the
+  for a tree that carries no tags. `--archive` reads the `v1.3.0` deposit and holds it to the
   manifest it carries before comparing that manifest with this tree's, so a member whose row
   moved is reported as newer and a member whose bytes moved without its row is a contradiction
   and fails.
-- The metadata check is static, and the record above is its receipt for `v1.2.12` only. It
+- The metadata check is static, and the record above is its receipt for `v1.3.0` only. It
   shows the file carried the required fields before the deposit was made; it does not cover
   a later edit to `.zenodo.json` until that edit is itself deposited.
 - An archive hash quoted from a dry-run transcript is not the hash GitHub serves, since it

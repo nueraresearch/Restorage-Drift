@@ -40,7 +40,7 @@ The amendments made after `v1.2.12` ship, the word limit rises to 10,000, and th
 - `DECISIONS.md` gains the 10,000-word limit (superseding 8,000) and three decisions: unparsed replies renormalised over parsed, the probe audit trail with a 60% minimum parsed count, and the run-level refusal monitor.
 - `release.py check` now fails when a deposit newer than the cited one has not been folded into the citation; `RELEASING.md` records the audit.
 - `check_thresholds.py` gains `check_prop4_support()`: it holds Proposition 4's terminal-support cutoff to `simulation.py` on a fixture whose leader changes at cycle 1 and on 240 seeded draws. `tests/mutation_check.py` breaks both the stated cutoff and the checker's cutoff computation.
-- Version lines `1.3.0`; the citation moves to `v1.2.12` (record 24829858). Both `.pdf`/`.docx` pairs are rebuilt at `1.3.0`; no claim or threshold moves.
+- Version lines `1.3.0`; the post-deposit update moves the citation to `v1.3.0` (record 25247102). Both `.pdf`/`.docx` pairs are rebuilt at `1.3.0`; no claim or threshold moves.
 
 ## What changed in 1.2.12
 
@@ -196,16 +196,16 @@ No result, threshold or claim moves. S1's §3.1 probe now offers each candidate 
 
 ## DOI
 
-- Deposited record: `v1.2.12` — version DOI 10.5281/zenodo.24829858, https://doi.org/10.5281/zenodo.24829858
+- Deposited record: `v1.3.0` — version DOI 10.5281/zenodo.25247102, https://doi.org/10.5281/zenodo.25247102
 - Concept DOI (all versions): 10.5281/zenodo.24655062 — https://doi.org/10.5281/zenodo.24655062
-- Zenodo record: https://zenodo.org/records/24829858, published 4 December 2026
-- Deposited before it: `v1.2.11` — 10.5281/zenodo.24825984; `v1.2.10` — 10.5281/zenodo.24825769; `v1.2.9` — 10.5281/zenodo.24825293; `v1.2.1` — 10.5281/zenodo.24821322
+- Zenodo record: https://zenodo.org/records/25247102, published 15 December 2026
+- Lab page: https://nueraresearch.com/papers/restorage-drift/
+- Deposited before it: `v1.2.12` — 10.5281/zenodo.24829858; `v1.2.11` — 10.5281/zenodo.24825984; `v1.2.10` — 10.5281/zenodo.24825769; `v1.2.9` — 10.5281/zenodo.24825293; `v1.2.1` — 10.5281/zenodo.24821322
 
-This tree is `v1.3.0`. Publishing this release deposits it, so the version DOI for this exact
-tree is created with its record, and the newest version under the concept DOI is that deposit.
-The deposit that precedes it, and the one cited here, is `v1.2.12`, which holds the tree at tag
-`v1.2.12` byte for byte, including the S1 text that the post-tag amendments above replace. The
-deposits before that stay frozen at their own DOIs.
+This tree is `v1.3.0`; the deposit for this exact tree is `v1.3.0`, record 25247102, which holds
+the repository at tag `v1.3.0` byte for byte: `nueraresearch/Restorage-Drift-v1.3.0.zip`,
+1,718,761 bytes, MD5 `6e445d164bbddd1977c9b78754d85bad`. Earlier deposits stay frozen at their own
+DOIs.
 
 ## Figures
 

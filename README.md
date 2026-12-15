@@ -6,7 +6,7 @@
 
 **A conditional theory of what repeated compression, reconstruction and re-storage do to an information state — and a pre-registration-ready protocol for testing it.**
 
-[![Version: 1.2.12](https://img.shields.io/badge/version-1.3.0-blue.svg?style=flat-square)](CHANGELOG.md)
+[![Version: 1.3.0](https://img.shields.io/badge/version-1.3.0-blue.svg?style=flat-square)](CHANGELOG.md)
 [![License: CC BY 4.0](https://img.shields.io/badge/license-CC--BY--4.0-green.svg?style=flat-square)](LICENSE)
 [![Status: Conceptual Theory](https://img.shields.io/badge/status-conceptual_theory-orange.svg?style=flat-square)](#-what-is-established-vs-not-established)
 [![Data: None](https://img.shields.io/badge/empirical_data-none-lightgrey.svg?style=flat-square)](#notice)
@@ -16,7 +16,8 @@
 [**Paper (PDF)**](Restorage%20Drift.pdf) &nbsp;|&nbsp;
 [**Paper (Markdown)**](Restorage%20Drift.md) &nbsp;|&nbsp;
 [**Protocol S1 (PDF)**](Iterative-Summarization%20Protocol.pdf) &nbsp;|&nbsp;
-[**Zenodo Record** (v1.2.12)](https://doi.org/10.5281/zenodo.24829858) &nbsp;|&nbsp;
+[**Zenodo Record** (v1.3.0)](https://doi.org/10.5281/zenodo.25247102) &nbsp;|&nbsp;
+[**Lab Page**](https://nueraresearch.com/papers/restorage-drift/) &nbsp;|&nbsp;
 [**Deposit Manifest**](DEPOSIT.md) &nbsp;|&nbsp;
 [**Citation**](#-citation)
 
@@ -184,7 +185,7 @@ with `git fetch --tags`, or, where the clone takes only one branch, with
 which reports in its output that the comparison did not happen; `python build.py --no-archive`
 forwards the flag to both of its checker passes. Adding `--archive` goes further and
 re-downloads the served archive, checks its MD5 against the record's, and compares every member
-with the same rows; the record it reads is the `v1.2.12` deposit, and it first holds that archive to the `DEPOSIT.md` carried inside it; comparing the two
+with the same rows; the record it reads is the `v1.3.0` deposit, and it first holds that archive to the `DEPOSIT.md` carried inside it; comparing the two
 manifests then reports a member whose row moved as newer than the deposit, and a member whose
 bytes moved without its row as a contradiction.
 
@@ -218,13 +219,13 @@ Semantic versioning, with one exception: the record moves when **a claim, a thre
 - **`MINOR`** — new material that tests or extends the theory without altering it.
 - **`PATCH`** — corrections that leave every claim, threshold and inventory line where it was.
 
-Version `1.0.0` is the first published tree, `1.1.0` added Proposition 4's relative-mass floor, and `1.2.0` added Section 5's parameter sweep, the two-candidate lemma and a closed form for `T_A`. `1.2.1` amended S1's probe so each candidate is offered as its label and text — the wording the registration pack and the harness already use, since a bare label has no referent. `1.2.2` moved the version lines and the citations to the deposit's version DOI. `1.2.3` taught `--archive` to hold the served archive to the `DEPOSIT.md` inside it instead of to a hand-kept list. `1.2.4` stated Section 5.6's closed form under both of its conditions, with `simulation.py` refusing to apply it otherwise and a checker plus a seeded fault holding the two together. `1.2.5` moved the README byline to Independent Researcher, as the paper and `.zenodo.json` had it. `1.2.6` added the self-consuming-training, retraining-stability, iterated-learning and formal/functional-competence citations, paid for by trimming repetition in §2, §4, §5.7–5.9 and §6. `1.2.7` restored those twelve passages, so the paper stood at 7,673 words. `1.2.8` gives each of the five citations a sentence saying what it supports, bringing the paper to 7,799 words, and records in the limit line itself where the 8,000-word limit comes from. `1.2.9` gives that limit a decision record of its own in `DECISIONS.md` — where the 8,000 comes from, what it covers, and that 8,500 needs the author's express permission — and links it from the limit line. `1.2.10` moved the citation to `v1.2.9`, the deposit that then existed, and stated the rule that makes a one-version lag unavoidable. `1.2.11` moved the citation to `v1.2.10` and corrected two statements in the 1.2.10 notes. `1.2.12` added `release.py` and `RELEASING.md`, fixed two stale lines in `DEPOSIT.md`, and moved the citation to `v1.2.11`. `1.3.0` is the current one: it ships the post-tag amendments to the paper and S1, raises the word limit to 10,000, adds three probe-policy decisions to `DECISIONS.md`, makes `release.py check` reject a skipped fold-in, and moves the citation to `v1.2.12`. `CHANGELOG.md` records each change and its reason.
+Version `1.0.0` is the first published tree, `1.1.0` added Proposition 4's relative-mass floor, and `1.2.0` added Section 5's parameter sweep, the two-candidate lemma and a closed form for `T_A`. `1.2.1` amended S1's probe so each candidate is offered as its label and text — the wording the registration pack and the harness already use, since a bare label has no referent. `1.2.2` moved the version lines and the citations to the deposit's version DOI. `1.2.3` taught `--archive` to hold the served archive to the `DEPOSIT.md` inside it instead of to a hand-kept list. `1.2.4` stated Section 5.6's closed form under both of its conditions, with `simulation.py` refusing to apply it otherwise and a checker plus a seeded fault holding the two together. `1.2.5` moved the README byline to Independent Researcher, as the paper and `.zenodo.json` had it. `1.2.6` added the self-consuming-training, retraining-stability, iterated-learning and formal/functional-competence citations, paid for by trimming repetition in §2, §4, §5.7–5.9 and §6. `1.2.7` restored those twelve passages, so the paper stood at 7,673 words. `1.2.8` gives each of the five citations a sentence saying what it supports, bringing the paper to 7,799 words, and records in the limit line itself where the 8,000-word limit comes from. `1.2.9` gives that limit a decision record of its own in `DECISIONS.md` — where the 8,000 comes from, what it covers, and that 8,500 needs the author's express permission — and links it from the limit line. `1.2.10` moved the citation to `v1.2.9`, the deposit that then existed, and stated the rule that makes a one-version lag unavoidable. `1.2.11` moved the citation to `v1.2.10` and corrected two statements in the 1.2.10 notes. `1.2.12` added `release.py` and `RELEASING.md`, fixed two stale lines in `DEPOSIT.md`, and moved the citation to `v1.2.11`. `1.3.0` is the current one: it ships the post-tag amendments to the paper and S1, raises the word limit to 10,000, adds three probe-policy decisions to `DECISIONS.md`, makes `release.py check` reject a skipped fold-in, and the post-deposit update moves the citation to `v1.3.0`. `CHANGELOG.md` records each change and its reason.
 
 ---
 
 ## 📖 Citation
 
-The deposit this tree cites is the Zenodo record, [10.5281/zenodo.24829858](https://doi.org/10.5281/zenodo.24829858), which holds this repository's 28-file tree at tag `v1.2.12`, byte for byte: 28 members, `nueraresearch/Restorage-Drift-v1.2.12.zip`, 1,692,588 bytes, MD5 `00e7f47e724948cc1998bf93547b112c`. This tree is `v1.3.0`, and against that deposit it ships the amendments made after the `v1.2.12` tag, which the deposited record does not contain: the paper's rewritten abstract, its §2–§7 revisions and new §5.10; S1's §2, §6 and §8 on the parsed-denominator policy, the 60% parsed floor, the probe audit trail and the run-level refusal monitor; three probe-policy decisions and the 10,000-word limit in `DECISIONS.md`; and `release.py`'s check for a deposit newer than the cited one. No claim or threshold moves, and the counts are 8,000 words for the paper and 10,634 for S1. Publishing a release deposits it, so the record for this exact tree is the newest version under the concept DOI [10.5281/zenodo.24655062](https://doi.org/10.5281/zenodo.24655062), reached from the record cited here. Cite the deposited version:
+The deposit this tree cites is the Zenodo record, [10.5281/zenodo.25247102](https://doi.org/10.5281/zenodo.25247102), which holds the repository at tag `v1.3.0`: `nueraresearch/Restorage-Drift-v1.3.0.zip`, 1,718,761 bytes, MD5 `6e445d164bbddd1977c9b78754d85bad`. Version 1.3.0 ships the rewritten abstract, the §2–§7 revisions and new §5.10; S1's §2, §6 and §8 on the parsed-denominator policy, the 60% parsed floor, the probe audit trail and the run-level refusal monitor; three probe-policy decisions and the 10,000-word limit in `DECISIONS.md`; and `release.py`'s check for a deposit newer than the cited one. Publishing a release deposits it; the concept DOI [10.5281/zenodo.24655062](https://doi.org/10.5281/zenodo.24655062) always resolves to the newest version. Read the paper on the lab site: <https://nueraresearch.com/papers/restorage-drift/>. Cite the deposited version:
 
 ```bibtex
 @article{beebe2026restorage,
@@ -233,9 +234,9 @@ The deposit this tree cites is the Zenodo record, [10.5281/zenodo.24829858](http
                Repeated Compression and Reconstruction},
   journal   = {Nuera Research and Developmental Laboratories Preprints},
   year      = {2026},
-  version   = {1.2.12},
-  doi       = {10.5281/zenodo.24829858},
-  url       = {https://doi.org/10.5281/zenodo.24829858}
+  version   = {1.3.0},
+  doi       = {10.5281/zenodo.25247102},
+  url       = {https://doi.org/10.5281/zenodo.25247102}
 }
 ```
 
