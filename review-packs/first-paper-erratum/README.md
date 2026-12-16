@@ -8,56 +8,44 @@ This pack is for outside review of the corrected original paper and its erratum 
 
 The frozen follow-up, record 25257889, is a separate companion. It is not part of this pack.
 
-## Start here
+## Start here: core review files
 
-1. Read [OUTSIDE-REVIEW-INVITATION.md](OUTSIDE-REVIEW-INVITATION.md).
-2. Use [OUTSIDE-REVIEW-CHECKLIST.md](OUTSIDE-REVIEW-CHECKLIST.md) to guide the check.
-3. Read the original record files in `original-record-25252400/`.
-4. Read the erratum files in `erratum-25254730/`.
-5. Use [PACK-MANIFEST.json](PACK-MANIFEST.json) to check file sizes and hashes.
+Reviewers need only the 5 files in `core/`. Do not read all the source files first.
 
-## Folder contents
+1. [OUTSIDE-REVIEW-INVITATION.md](core/OUTSIDE-REVIEW-INVITATION.md)
+2. [OUTSIDE-REVIEW-CHECKLIST.md](core/OUTSIDE-REVIEW-CHECKLIST.md)
+3. [CORRECTION-NOTE.md](core/CORRECTION-NOTE.md)
+4. [pairs.v3.corrected.report.json](core/pairs.v3.corrected.report.json)
+5. [pairs.v3.report.json](core/pairs.v3.report.json) (original report, for comparison)
 
-### `original-record-25252400/`
+## Reference files
 
-All 10 files from the original published record 25252400:
-- `items.pairs.v3.jsonl`
-- `items.pairs.v3.manifest.json`
-- `pairs.v3.freeze.json`
-- `pairs.v3.report.json`
-- `pairs.v3.raw.jsonl`
-- `pairs.v3.work.json`
-- `make_pairs_set.py`
-- `run_pairs.py`
-- `analyse_pairs.py`
-- `register_pairs.py`
+The `reference/` folder holds the other 23 source files for hash checks. Use
+[PACK-MANIFEST.json](PACK-MANIFEST.json) to check file paths, sizes, MD5, and
+SHA-256 values.
 
-`make_pairs_set.py` has 8,562 bytes, MD5
-`c458d39ac7af64a15d9cbb4c985aa406`, and SHA-256
+- `reference/original-record-25252400/` holds the remaining 9 files from
+  original record 25252400: `items.pairs.v3.jsonl`,
+  `items.pairs.v3.manifest.json`, `pairs.v3.freeze.json`, `pairs.v3.raw.jsonl`,
+  `pairs.v3.work.json`, `make_pairs_set.py`, `run_pairs.py`,
+  `analyse_pairs.py`, and `register_pairs.py`.
+- `reference/erratum-25254730/` holds the remaining 14 files from erratum
+  record 25254730: `MANIFEST.json`, `MANIFEST.sha256`, `pairs.v3.work.json`,
+  `pairs.v3.raw.jsonl`, `pairs.v3.label-corrections.json`,
+  `make_pairs_set.py`, `rescore_pairs_v3.py`, `analyse_pairs.py`,
+  `register_pairs.py`, `items.pairs.v3.jsonl`, `run_pairs.py`,
+  `pairs.v3.report.json`, `items.pairs.v3.manifest.json`, and
+  `pairs.v3.freeze.json`.
+
+All 10 original record files and all 16 erratum files are in this pack. Three
+files are in `core/` and the rest are in `reference/`.
+
+The original builder `reference/original-record-25252400/make_pairs_set.py` has
+8,562 bytes, MD5 `c458d39ac7af64a15d9cbb4c985aa406`, and SHA-256
 `3f45b593da88d5538700cface5eb97e52da779b6b90c56c8ae1a3546dabc231d`. It
-matches the original record 25252400 baseline. The old copy was restored by
-reversing the documented erratum patch. The corrected builder is in
-`erratum-25254730/make_pairs_set.py`.
-
-### `erratum-25254730/`
-
-All 16 files from erratum record 25254730:
-- `MANIFEST.json`
-- `CORRECTION-NOTE.md`
-- `pairs.v3.work.json`
-- `pairs.v3.raw.jsonl`
-- `pairs.v3.label-corrections.json`
-- `pairs.v3.corrected.report.json`
-- `MANIFEST.sha256`
-- `make_pairs_set.py`
-- `rescore_pairs_v3.py`
-- `analyse_pairs.py`
-- `register_pairs.py`
-- `items.pairs.v3.jsonl`
-- `run_pairs.py`
-- `pairs.v3.report.json`
-- `items.pairs.v3.manifest.json`
-- `pairs.v3.freeze.json`
+matches the original record baseline. The old copy was restored by reversing
+the documented erratum patch. The corrected builder is in
+`reference/erratum-25254730/make_pairs_set.py`.
 
 ## Scope note
 
