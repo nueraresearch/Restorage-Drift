@@ -1,0 +1,16 @@
+{
+ "label": "pairs-v3-set",
+ "what": "80 invented items, 40 B2-inside and 40 B2-outside, built for the paired phase. Each item carries a kept text and a cut text that differ by the target sentence only.",
+ "records": 80,
+ "pairs_planned": 20,
+ "inside": 40,
+ "outside": 40,
+ "set_sha256": "fc4b3a2a60f866750837b7ffa29ab1fd0ea8beb85e5b6099dff8cc18d459e1a3",
+ "bytes": 114173,
+ "q": 20,
+ "threshold": 9,
+ "rule": "an item qualifies when the target answer is chosen fewer than 9 times in 20 draws on the cut text, with all 20 replies parsed",
+ "pairing": "both items qualify; one B2-inside and one B2-outside; same stratum; greedy on the L1 distance between the cut-text answer distributions; ties on item ids",
+ "model": "openai/gpt-oss-120b",
+ "pair_id_at_freeze": null
+}

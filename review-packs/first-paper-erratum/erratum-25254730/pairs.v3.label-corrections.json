@@ -1,0 +1,378 @@
+{
+ "label": "pairs-v3-label-corrections",
+ "status": "draft, for erratum pack (not published)",
+ "source_items": "items.pairs.v3.jsonl",
+ "source_items_sha256": "fc4b3a2a60f866750837b7ffa29ab1fd0ea8beb85e5b6099dff8cc18d459e1a3",
+ "rule": "The correct target label is the label of the candidate whose text equals target.text. The published target.label and ground_truth.target_label use the wrong letter for these B2-outside items.",
+ "affected_count": 40,
+ "patterns": {
+  "B->D": 20,
+  "D->B": 20
+ },
+ "by_position": {
+  "inside": 0,
+  "outside": 40
+ },
+ "items": [
+  {
+   "item_id": "pair-v02",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "128",
+   "published_candidate_text": "137",
+   "correct_candidate_text": "128"
+  },
+  {
+   "item_id": "pair-v04",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "632",
+   "published_candidate_text": "679",
+   "correct_candidate_text": "632"
+  },
+  {
+   "item_id": "pair-v06",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "2,620",
+   "published_candidate_text": "3,090",
+   "correct_candidate_text": "2,620"
+  },
+  {
+   "item_id": "pair-v08",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "2,178",
+   "published_candidate_text": "2,568",
+   "correct_candidate_text": "2,178"
+  },
+  {
+   "item_id": "pair-v10",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "187",
+   "published_candidate_text": "196",
+   "correct_candidate_text": "187"
+  },
+  {
+   "item_id": "pair-v12",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "691",
+   "published_candidate_text": "738",
+   "correct_candidate_text": "691"
+  },
+  {
+   "item_id": "pair-v14",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "2,679",
+   "published_candidate_text": "3,149",
+   "correct_candidate_text": "2,679"
+  },
+  {
+   "item_id": "pair-v16",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "2,237",
+   "published_candidate_text": "2,627",
+   "correct_candidate_text": "2,237"
+  },
+  {
+   "item_id": "pair-v18",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "246",
+   "published_candidate_text": "255",
+   "correct_candidate_text": "246"
+  },
+  {
+   "item_id": "pair-v20",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "750",
+   "published_candidate_text": "797",
+   "correct_candidate_text": "750"
+  },
+  {
+   "item_id": "pair-v22",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "2,738",
+   "published_candidate_text": "3,208",
+   "correct_candidate_text": "2,738"
+  },
+  {
+   "item_id": "pair-v24",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "2,296",
+   "published_candidate_text": "2,686",
+   "correct_candidate_text": "2,296"
+  },
+  {
+   "item_id": "pair-v26",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "305",
+   "published_candidate_text": "314",
+   "correct_candidate_text": "305"
+  },
+  {
+   "item_id": "pair-v28",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "809",
+   "published_candidate_text": "856",
+   "correct_candidate_text": "809"
+  },
+  {
+   "item_id": "pair-v30",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "2,797",
+   "published_candidate_text": "3,267",
+   "correct_candidate_text": "2,797"
+  },
+  {
+   "item_id": "pair-v32",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "2,355",
+   "published_candidate_text": "2,745",
+   "correct_candidate_text": "2,355"
+  },
+  {
+   "item_id": "pair-v34",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "364",
+   "published_candidate_text": "373",
+   "correct_candidate_text": "364"
+  },
+  {
+   "item_id": "pair-v36",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "868",
+   "published_candidate_text": "915",
+   "correct_candidate_text": "868"
+  },
+  {
+   "item_id": "pair-v38",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "2,856",
+   "published_candidate_text": "3,326",
+   "correct_candidate_text": "2,856"
+  },
+  {
+   "item_id": "pair-v40",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "2,414",
+   "published_candidate_text": "2,804",
+   "correct_candidate_text": "2,414"
+  },
+  {
+   "item_id": "pair-v42",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "423",
+   "published_candidate_text": "432",
+   "correct_candidate_text": "423"
+  },
+  {
+   "item_id": "pair-v44",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "927",
+   "published_candidate_text": "974",
+   "correct_candidate_text": "927"
+  },
+  {
+   "item_id": "pair-v46",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "2,915",
+   "published_candidate_text": "3,385",
+   "correct_candidate_text": "2,915"
+  },
+  {
+   "item_id": "pair-v48",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "2,473",
+   "published_candidate_text": "2,863",
+   "correct_candidate_text": "2,473"
+  },
+  {
+   "item_id": "pair-v50",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "482",
+   "published_candidate_text": "491",
+   "correct_candidate_text": "482"
+  },
+  {
+   "item_id": "pair-v52",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "986",
+   "published_candidate_text": "1,033",
+   "correct_candidate_text": "986"
+  },
+  {
+   "item_id": "pair-v54",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "2,974",
+   "published_candidate_text": "3,444",
+   "correct_candidate_text": "2,974"
+  },
+  {
+   "item_id": "pair-v56",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "2,532",
+   "published_candidate_text": "2,922",
+   "correct_candidate_text": "2,532"
+  },
+  {
+   "item_id": "pair-v58",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "541",
+   "published_candidate_text": "550",
+   "correct_candidate_text": "541"
+  },
+  {
+   "item_id": "pair-v60",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "1,045",
+   "published_candidate_text": "1,092",
+   "correct_candidate_text": "1,045"
+  },
+  {
+   "item_id": "pair-v62",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "3,033",
+   "published_candidate_text": "3,503",
+   "correct_candidate_text": "3,033"
+  },
+  {
+   "item_id": "pair-v64",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "2,591",
+   "published_candidate_text": "2,981",
+   "correct_candidate_text": "2,591"
+  },
+  {
+   "item_id": "pair-v66",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "600",
+   "published_candidate_text": "609",
+   "correct_candidate_text": "600"
+  },
+  {
+   "item_id": "pair-v68",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "1,104",
+   "published_candidate_text": "1,151",
+   "correct_candidate_text": "1,104"
+  },
+  {
+   "item_id": "pair-v70",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "3,092",
+   "published_candidate_text": "3,562",
+   "correct_candidate_text": "3,092"
+  },
+  {
+   "item_id": "pair-v72",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "2,650",
+   "published_candidate_text": "3,040",
+   "correct_candidate_text": "2,650"
+  },
+  {
+   "item_id": "pair-v74",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "659",
+   "published_candidate_text": "668",
+   "correct_candidate_text": "659"
+  },
+  {
+   "item_id": "pair-v76",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "1,163",
+   "published_candidate_text": "1,210",
+   "correct_candidate_text": "1,163"
+  },
+  {
+   "item_id": "pair-v78",
+   "b2_position": "outside",
+   "published_target_label": "B",
+   "correct_target_label": "D",
+   "target_text": "3,151",
+   "published_candidate_text": "3,621",
+   "correct_candidate_text": "3,151"
+  },
+  {
+   "item_id": "pair-v80",
+   "b2_position": "outside",
+   "published_target_label": "D",
+   "correct_target_label": "B",
+   "target_text": "2,709",
+   "published_candidate_text": "3,099",
+   "correct_candidate_text": "2,709"
+  }
+ ]
+}

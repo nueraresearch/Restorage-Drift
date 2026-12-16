@@ -1,0 +1,38 @@
+{
+ "label": "pairs-v3-freeze",
+ "status": "registered before the first call",
+ "registered_utc": "2026-12-12T18:09:59Z",
+ "calls_before_freeze": 3,
+ "set": "items.pairs.v3.jsonl",
+ "set_sha256": "fc4b3a2a60f866750837b7ffa29ab1fd0ea8beb85e5b6099dff8cc18d459e1a3",
+ "set_bytes": 114173,
+ "items": 80,
+ "inside": 40,
+ "outside": 40,
+ "pairs_planned": 20,
+ "pairs_at_freeze": 0,
+ "pair_id_at_freeze": null,
+ "draws_per_item": 20,
+ "threshold": 9,
+ "rule": "an item qualifies when the model chooses the target answer fewer than 9 times in 20 draws on the cut text, with all 20 replies carrying a letter",
+ "conditions": {
+  "cut": "the passage without the target sentence; the screening and qualifying condition",
+  "kept": "the same passage with the target sentence restored; the comparison condition"
+ },
+ "pairing": "both items qualify; one B2-inside and one B2-outside; same stratum; greedy on the L1 distance between the cut-text answer distributions; ties broken on item ids",
+ "model": "openai/gpt-oss-120b",
+ "model_policy": "one model string on every draw; no pooling with qwen",
+ "temperature": 1.0,
+ "max_tokens": 1024,
+ "reasoning_effort": "low",
+ "no_change_rule": "no item is added, dropped, redrawn or reworded to reach the pair count after this file is written",
+ "note": "3 smoke draws were taken under the first freeze with the same set, rule, draws and model. The only code change is that the call budget is now checked before the pacing gate; the design is unchanged.",
+ "code": {
+  "run_pairs.py": "53c5ba2b1fe9db2336cb4b7501e26110b521ecad846b4e9e154d664a7d41c547",
+  "make_pairs_set.py": "3f45b593da88d5538700cface5eb97e52da779b6b90c56c8ae1a3546dabc231d"
+ },
+ "studies": {
+  "screening_phase_record": 25101790,
+  "screening_phase_doi": "10.5281/zenodo.25101790"
+ }
+}
