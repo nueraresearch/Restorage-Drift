@@ -174,6 +174,7 @@
  },
  "review_path": {
   "core_files": [
+   "core/REVIEW-BRIEF.md",
    "core/OUTSIDE-REVIEW-INVITATION.md",
    "core/OUTSIDE-REVIEW-CHECKLIST.md",
    "core/CORRECTION-NOTE.md",
@@ -182,6 +183,6 @@
   ],
   "reference_folder": "reference/",
   "reference_file_count": 23,
-  "note": "Reviewers need only the five core files. The reference folder holds the other 23 source files for hash checks."
+  "note": "Reviewers need only the six core files. Start with REVIEW-BRIEF.md. The reference folder holds the other 23 source files for hash checks."
  }
 }

@@ -9,14 +9,15 @@ I am sharing the corrected original paper, `pairs-v3`, and its erratum,
 and erratum only. The separate follow-up report is not part of this review.
 
 The review pack is on GitHub in the Restorage-Drift repository under
-`review-packs/first-paper-erratum`. Start with the five files in
-`review-packs/first-paper-erratum/core`: the invitation, the checklist, the
-correction note, the corrected report, and the original report for comparison.
-You do not need to read all the source files. The `reference/` folder holds the
-source files for hash checks.
+`review-packs/first-paper-erratum`. Start with the one-page brief and the five
+other files in `review-packs/first-paper-erratum/core`: the invitation, the
+checklist, the correction note, the corrected report, and the original report
+for comparison. You do not need to read all the source files. The `reference/`
+folder holds the source files for hash checks.
 
 Links:
 - Core review folder: https://github.com/nueraresearch/Restorage-Drift/tree/main/review-packs/first-paper-erratum/core
+- One-page brief: https://github.com/nueraresearch/Restorage-Drift/blob/main/review-packs/first-paper-erratum/core/REVIEW-BRIEF.md
 - Reference folder: https://github.com/nueraresearch/Restorage-Drift/tree/main/review-packs/first-paper-erratum/reference
 - File manifest: https://github.com/nueraresearch/Restorage-Drift/blob/main/review-packs/first-paper-erratum/PACK-MANIFEST.json
 - Corrected original record: https://zenodo.org/records/25252400

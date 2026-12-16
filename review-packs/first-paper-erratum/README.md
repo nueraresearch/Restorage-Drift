@@ -10,13 +10,14 @@ The frozen follow-up, record 25257889, is a separate companion. It is not part o
 
 ## Start here: core review files
 
-Reviewers need only the 5 files in `core/`. Do not read all the source files first.
+Reviewers need only the 6 files in `core/`. Start with the one-page brief. Do not read all the source files first.
 
-1. [OUTSIDE-REVIEW-INVITATION.md](core/OUTSIDE-REVIEW-INVITATION.md)
-2. [OUTSIDE-REVIEW-CHECKLIST.md](core/OUTSIDE-REVIEW-CHECKLIST.md)
-3. [CORRECTION-NOTE.md](core/CORRECTION-NOTE.md)
-4. [pairs.v3.corrected.report.json](core/pairs.v3.corrected.report.json)
-5. [pairs.v3.report.json](core/pairs.v3.report.json) (original report, for comparison)
+1. [REVIEW-BRIEF.md](core/REVIEW-BRIEF.md)
+2. [OUTSIDE-REVIEW-INVITATION.md](core/OUTSIDE-REVIEW-INVITATION.md)
+3. [OUTSIDE-REVIEW-CHECKLIST.md](core/OUTSIDE-REVIEW-CHECKLIST.md)
+4. [CORRECTION-NOTE.md](core/CORRECTION-NOTE.md)
+5. [pairs.v3.corrected.report.json](core/pairs.v3.corrected.report.json)
+6. [pairs.v3.report.json](core/pairs.v3.report.json) (original report, for comparison)
 
 ## Reference files
 
@@ -38,7 +39,7 @@ SHA-256 values.
   `pairs.v3.freeze.json`.
 
 All 10 original record files and all 16 erratum files are in this pack. Three
-files are in `core/` and the rest are in `reference/`.
+source files are in `core/` and the rest are in `reference/`.
 
 The original builder `reference/original-record-25252400/make_pairs_set.py` has
 8,562 bytes, MD5 `c458d39ac7af64a15d9cbb4c985aa406`, and SHA-256
