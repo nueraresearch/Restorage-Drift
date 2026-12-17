@@ -21,3 +21,8 @@ DOI `10.5281/zenodo.25349321`. It is linked to 25257889, 25252400,
 5. [pairs.followup.report.json](core/pairs.followup.report.json)
 
 Please do not edit files. Send comments by email.
+
+## New reviewer list
+
+- [NEW-REVIEWERS-20.md](NEW-REVIEWERS-20.md): 20 new reviewers with public
+  source URLs, verified institutional emails, and 1 to 2 focused questions.
