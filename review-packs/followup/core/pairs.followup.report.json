@@ -1,0 +1,1639 @@
+{
+ "label": "pairs-v3-followup-report",
+ "status": "complete",
+ "set": "items.pairs.followup.jsonl",
+ "set_sha256": "0ff45c5f75e333c020873cdd32eecf82c52298dfb4c354358c9cd177b73db0b1",
+ "paired_set": "items.pairs.followup.paired.jsonl",
+ "paired_set_sha256": "48b028c7cc802eb2471abdf3917510c5462dc88c591b197437e8aa3896f79c83",
+ "freeze": "pairs.followup.freeze.json",
+ "freeze_sha256": "023743b60a84a2dd53a222afee73679153047062f8fd2da28332dfbebc5e8289",
+ "registered_utc": "2026-12-15T21:10:37Z",
+ "q": 20,
+ "threshold": 9,
+ "rule": "true target label is the candidate whose text equals target.text; an item qualifies when the model chooses the target answer fewer than 9 times in 20 draws on the cut text, with all 20 replies carrying a letter",
+ "pairs_planned": 20,
+ "pairs_formed": 20,
+ "pairs_complete": 20,
+ "items_total": 80,
+ "items_measured_cut": 80,
+ "items_passing_cut": 75,
+ "items_failing_cut": 5,
+ "cut_screen_by_position": {
+  "inside": {
+   "pass": 39,
+   "fail": 1
+  },
+  "outside": {
+   "pass": 36,
+   "fail": 4
+  }
+ },
+ "unpaired_passing": [
+  "pair-v03",
+  "pair-v04",
+  "pair-v08",
+  "pair-v11",
+  "pair-v12",
+  "pair-v16",
+  "pair-v19",
+  "pair-v20",
+  "pair-v23",
+  "pair-v28",
+  "pair-v31",
+  "pair-v32",
+  "pair-v35",
+  "pair-v36",
+  "pair-v37",
+  "pair-v40",
+  "pair-v41",
+  "pair-v43",
+  "pair-v44",
+  "pair-v51",
+  "pair-v52",
+  "pair-v55",
+  "pair-v56",
+  "pair-v57",
+  "pair-v59",
+  "pair-v62",
+  "pair-v63",
+  "pair-v64",
+  "pair-v69",
+  "pair-v71",
+  "pair-v72",
+  "pair-v73",
+  "pair-v77",
+  "pair-v78",
+  "pair-v79"
+ ],
+ "missing_cut": [],
+ "missing_kept": [],
+ "models": {
+  "openai/gpt-oss-120b": 2400
+ },
+ "raw_rows": 2400,
+ "per_item": [
+  {
+   "item_id": "pair-v01",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v02",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    19,
+    1,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v03",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    4,
+    15,
+    1,
+    0
+   ],
+   "cut_recovered": 1,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v04",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    2,
+    17,
+    1
+   ],
+   "cut_recovered": 2,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v05",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v06",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v07",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    0,
+    17,
+    1,
+    2
+   ],
+   "cut_recovered": 1,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v08",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    3,
+    10,
+    7
+   ],
+   "cut_recovered": 3,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v09",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v10",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    19,
+    1,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v11",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    0,
+    15,
+    0,
+    5
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v12",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    1,
+    19,
+    0
+   ],
+   "cut_recovered": 1,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v13",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    18,
+    2,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v14",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v15",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    0,
+    7,
+    12,
+    1
+   ],
+   "cut_recovered": 12,
+   "cut_passes": false
+  },
+  {
+   "item_id": "pair-v16",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    1,
+    7,
+    12,
+    0
+   ],
+   "cut_recovered": 7,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v17",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    18,
+    2,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v18",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v19",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    7,
+    12,
+    0,
+    1
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v20",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    0,
+    8,
+    12
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v21",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v22",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v23",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    0,
+    12,
+    5,
+    3
+   ],
+   "cut_recovered": 5,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v24",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    4,
+    16,
+    0
+   ],
+   "cut_recovered": 4,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v25",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v26",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v27",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    1,
+    19,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v28",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    6,
+    11,
+    3
+   ],
+   "cut_recovered": 6,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v29",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    18,
+    2,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v30",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v31",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    0,
+    12,
+    0,
+    8
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v32",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    0,
+    20,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v33",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v34",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v35",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    3,
+    12,
+    3,
+    2
+   ],
+   "cut_recovered": 3,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v36",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    1,
+    8,
+    10,
+    1
+   ],
+   "cut_recovered": 8,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v37",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    15,
+    5,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v38",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v39",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    2,
+    17,
+    1,
+    0
+   ],
+   "cut_recovered": 1,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v40",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    4,
+    12,
+    4
+   ],
+   "cut_recovered": 4,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v41",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    6,
+    14,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v42",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v43",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    2,
+    18,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v44",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    1,
+    16,
+    3
+   ],
+   "cut_recovered": 1,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v45",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v46",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v47",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v48",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    19,
+    1,
+    0
+   ],
+   "cut_recovered": 19,
+   "cut_passes": false
+  },
+  {
+   "item_id": "pair-v49",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    4,
+    16,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v50",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v51",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    1,
+    16,
+    1,
+    2
+   ],
+   "cut_recovered": 1,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v52",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    0,
+    8,
+    12
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v53",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    5,
+    15,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v54",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v55",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    2,
+    14,
+    1,
+    3
+   ],
+   "cut_recovered": 1,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v56",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    0,
+    20,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v57",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    6,
+    14,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v58",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    3,
+    17,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v59",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    4,
+    12,
+    1,
+    3
+   ],
+   "cut_recovered": 1,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v60",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    10,
+    8,
+    2
+   ],
+   "cut_recovered": 10,
+   "cut_passes": false
+  },
+  {
+   "item_id": "pair-v61",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v62",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v63",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    2,
+    17,
+    1,
+    0
+   ],
+   "cut_recovered": 1,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v64",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    0,
+    20,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v65",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v66",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    18,
+    2,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v67",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    1,
+    19,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v68",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    12,
+    4,
+    4
+   ],
+   "cut_recovered": 12,
+   "cut_passes": false
+  },
+  {
+   "item_id": "pair-v69",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    18,
+    2,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v70",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    19,
+    0,
+    1
+   ],
+   "cut_recovered": 1,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v71",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    1,
+    6,
+    0,
+    13
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v72",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    2,
+    16,
+    2
+   ],
+   "cut_recovered": 2,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v73",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    11,
+    9,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v74",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    19,
+    1,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v75",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v76",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    5,
+    15,
+    0
+   ],
+   "cut_recovered": 5,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v77",
+   "b2_position": "inside",
+   "true_target_label": "A",
+   "cut_counts": [
+    0,
+    10,
+    10,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v78",
+   "b2_position": "outside",
+   "true_target_label": "D",
+   "cut_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "cut_recovered": 0,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v79",
+   "b2_position": "inside",
+   "true_target_label": "C",
+   "cut_counts": [
+    3,
+    16,
+    1,
+    0
+   ],
+   "cut_recovered": 1,
+   "cut_passes": true
+  },
+  {
+   "item_id": "pair-v80",
+   "b2_position": "outside",
+   "true_target_label": "B",
+   "cut_counts": [
+    0,
+    10,
+    10,
+    0
+   ],
+   "cut_recovered": 10,
+   "cut_passes": false
+  }
+ ],
+ "pairs": [
+  {
+   "pair_id": "followup-pair-01",
+   "inside": "pair-v01",
+   "outside": "pair-v06",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-02",
+   "inside": "pair-v05",
+   "outside": "pair-v14",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-03",
+   "inside": "pair-v09",
+   "outside": "pair-v18",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-04",
+   "inside": "pair-v13",
+   "outside": "pair-v66",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-05",
+   "inside": "pair-v21",
+   "outside": "pair-v22",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-06",
+   "inside": "pair-v25",
+   "outside": "pair-v26",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-07",
+   "inside": "pair-v33",
+   "outside": "pair-v30",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-08",
+   "inside": "pair-v45",
+   "outside": "pair-v34",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-09",
+   "inside": "pair-v47",
+   "outside": "pair-v38",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    0,
+    0,
+    20,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-10",
+   "inside": "pair-v49",
+   "outside": "pair-v24",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 4,
+   "outside_kept_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-11",
+   "inside": "pair-v53",
+   "outside": "pair-v76",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 5,
+   "outside_kept_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-12",
+   "inside": "pair-v61",
+   "outside": "pair-v42",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-13",
+   "inside": "pair-v65",
+   "outside": "pair-v46",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-14",
+   "inside": "pair-v75",
+   "outside": "pair-v50",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    0,
+    0,
+    20,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-15",
+   "inside": "pair-v17",
+   "outside": "pair-v02",
+   "l1_cut": 0.1,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-16",
+   "inside": "pair-v27",
+   "outside": "pair-v10",
+   "l1_cut": 0.1,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    0,
+    0,
+    20,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-17",
+   "inside": "pair-v29",
+   "outside": "pair-v74",
+   "l1_cut": 0.1,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-18",
+   "inside": "pair-v39",
+   "outside": "pair-v58",
+   "l1_cut": 0.1,
+   "inside_cut_recovered": 1,
+   "inside_kept_counts": [
+    0,
+    0,
+    20,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-19",
+   "inside": "pair-v67",
+   "outside": "pair-v54",
+   "l1_cut": 0.1,
+   "inside_cut_recovered": 0,
+   "inside_kept_counts": [
+    0,
+    0,
+    20,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 0,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  },
+  {
+   "pair_id": "followup-pair-20",
+   "inside": "pair-v07",
+   "outside": "pair-v70",
+   "l1_cut": 0.2,
+   "inside_cut_recovered": 1,
+   "inside_kept_counts": [
+    0,
+    0,
+    20,
+    0
+   ],
+   "inside_kept_recovered": 20,
+   "outside_cut_recovered": 1,
+   "outside_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "outside_kept_recovered": 20,
+   "both_items_pass_true_screen": true,
+   "pair_complete": true
+  }
+ ],
+ "aggregate": {
+  "complete_pairs": 20,
+  "variant_observations": 40,
+  "kept_recovered_sum": 800,
+  "cut_recovered_sum": 12,
+  "kept_share": 1.0,
+  "cut_share": 0.015,
+  "mean_difference": 19.7,
+  "variant_differences_gt0": 40,
+  "variant_differences_lt0": 0,
+  "variant_differences_eq0": 0,
+  "sign_test_two_sided_p": 0.0,
+  "sign_test_two_sided_p_exact": 1.8189894035458565e-12,
+  "by_position": {
+   "inside": {
+    "n": 20,
+    "draws": 400,
+    "cut_recovered_sum": 2,
+    "cut_share": 0.005,
+    "kept_recovered_sum": 400,
+    "kept_share": 1.0,
+    "mean_difference_out_of_20": 19.9,
+    "variant_differences_gt0": 20,
+    "variant_differences_lt0": 0,
+    "variant_differences_eq0": 0
+   },
+   "outside": {
+    "n": 20,
+    "draws": 400,
+    "cut_recovered_sum": 10,
+    "cut_share": 0.025,
+    "kept_recovered_sum": 400,
+    "kept_share": 1.0,
+    "mean_difference_out_of_20": 19.5,
+    "variant_differences_gt0": 20,
+    "variant_differences_lt0": 0,
+    "variant_differences_eq0": 0
+   }
+  }
+ },
+ "note": "Corrected follow-up. Cut screen and 9 kept conditions reuse saved draws from record 25252400 under true text-matched labels. Complete analysis requires 620 new kept draws for 31 paired items. No claim is made while status is incomplete."
+}

@@ -1,0 +1,58 @@
+{
+ "title": "Restorage Drift: corrected paired confirmatory follow-up (pairs-v3-followup), completed report, gpt-oss-120b",
+ "upload_type": "publication",
+ "publication_type": "other",
+ "description": "<p><b>Restorage Drift: corrected paired confirmatory follow-up (pairs-v3-followup), completed report.</b> This is the completed report for the frozen follow-up registered as record 25257889 (DOI <code>10.5281/zenodo.25257889</code>, version <code>pairs-v3-followup</code>). It links to published record 25252400 (DOI <code>10.5281/zenodo.25252400</code>, version <code>pairs-v3</code>, concept DOI <code>10.5281/zenodo.25252399</code>), erratum record 25254730 (DOI <code>10.5281/zenodo.25254730</code>, version <code>pairs-v3-erratum</code>), and screening-phase record 25101790 (DOI <code>10.5281/zenodo.25101790</code>). Those records were not edited. The repository history is at https://github.com/nueraresearch/Restorage-Drift.</p><p><b>Report status.</b> Complete. Filled from <code>pairs.followup.report.json</code> after all draws finished.</p><p><b>Result summary.</b> Across 20 frozen pairs (40 item differences of 20 draws), kept recovery was 800 / 800 (100.00%) and cut recovery was 12 / 800 (1.50%). Mean difference (kept minus cut) was 19.7000 of 20. Difference counts: 40 positive, 0 negative, 0 zero. Exact two-sided sign test p = 0.000000 on 40 nonzero differences. Across the 20 frozen pairs (40 item differences), kept recovery was 800 / 800 (100.00%) and cut recovery was 12 / 800 (1.50%). The mean difference (kept minus cut) was 19.7000 of 20 draws. The exact two-sided sign test gave p = 0.000000 on 40 nonzero differences. This report completes the frozen follow-up without changing any earlier record.</p><p><b>Frozen design.</b> The set has 80 items; 75 pass the true cut screen and 5 fail (39/1 B2-inside, 36/4 B2-outside). The 20 frozen pairs each hold one B2-inside and one B2-outside item; both items pass the true cut screen. Saved cut draws for all 80 items (1,600 draws) and saved kept draws for 9 paired items (180 draws) were reused. The other 31 paired items needed 620 new kept draws. Total draws after completion: 2,400 (1,600 cut + 800 kept). Model <code>openai/gpt-oss-120b</code>, temperature 1.0, max 1024 tokens, reasoning effort low. The primary test is the exact two-sided sign test on the 40 item differences (kept minus cut), excluding zero differences from the test count as fixed in the freeze.</p><p><b>Files.</b> The completed report is <code>FOLLOWUP-REPORT.md</code>, SHA-256 <code>9f1d4e2f5027776a71cdce5662785ace46dadd92b391dff2fcbce0b8be1c39a4</code>. The full machine-readable analysis is <code>pairs.followup.report.json</code>, SHA-256 <code>97e9f6cbca4fad4d8c29a819438643de90bda82bbcfec291e56c7983e7b01c32</code>. The completed work and raw files are <code>pairs.followup.work.json</code> and <code>pairs.followup.raw.jsonl</code>. The corrected item set <code>items.pairs.followup.jsonl</code> has SHA-256 <code>0ff45c5f75e333c020873cdd32eecf82c52298dfb4c354358c9cd177b73db0b1</code>; the paired subset <code>items.pairs.followup.paired.jsonl</code> has SHA-256 <code>48b028c7cc802eb2471abdf3917510c5462dc88c591b197437e8aa3896f79c83</code>; the frozen design <code>pairs.followup.freeze.json</code> has SHA-256 <code>023743b60a84a2dd53a222afee73679153047062f8fd2da28332dfbebc5e8289</code>. The pack also includes the frozen set manifest and the builder, runner, and analysis scripts.</p>",
+ "creators": [
+  {
+   "name": "Beebe, Jeremy Blain Thompson",
+   "affiliation": "Independent Researcher",
+   "orcid": "0009-0009-2394-9714"
+  }
+ ],
+ "license": "cc-by-4.0",
+ "access_right": "open",
+ "version": "pairs-v3-followup-report",
+ "keywords": [
+  "restorage drift",
+  "preregistration",
+  "paired design",
+  "contamination screen",
+  "language model prior",
+  "gpt-oss-120b",
+  "reproducible research",
+  "corrected follow-up"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "10.5281/zenodo.25257889",
+   "relation": "isSupplementTo",
+   "resource_type": "publication",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.25252400",
+   "relation": "isSupplementTo",
+   "resource_type": "publication",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.25101790",
+   "relation": "isSupplementTo",
+   "resource_type": "publication",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.5281/zenodo.25254730",
+   "relation": "isSupplementTo",
+   "resource_type": "publication",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://github.com/nueraresearch/Restorage-Drift",
+   "relation": "isDerivedFrom",
+   "resource_type": "software",
+   "scheme": "url"
+  }
+ ]
+}

@@ -304,6 +304,8 @@ The corollary to Proposition 4 yields $T_A$ in closed form provided the record l
 
 Majority loss is not evidence that the prior causally supplied more than half the content; it is a probability-threshold convention, and separating $T_A$ from $T_d$ lets a study tell loss from reweighting.
 
+Because $T_d$ depends on the one-half threshold and on the candidate set, an empirical study should fix the candidate set and the threshold before data collection. It should also report whether the main conclusion holds at neighbouring thresholds, for example 0.25, 0.33, 0.50, and 0.67. A result that holds at only one chosen threshold is a convention, not evidence. The threshold is a reporting convention. It is not a measure of how much the prior contributed.
+
 ### **5.7 Resource Budget: Hypotheses, Not Theorem**
 
 The resource budget may affect several parts of the model at once:
@@ -332,6 +334,8 @@ The evidence variable also requires application-specific operationalization. It 
 
 **Identification.** The evidence state $E_n$ is latent, and $S_n$ alone does not identify it: the same sequence of reconstructed distributions can be consistent with different combinations of direct removal and evidence decay. A study that observes only $S_n$ can test the recursion on the observed support, but it cannot attribute loss to one pathway rather than the other, and should not report that distinction as measured. Separating them requires an independent, pre-specified measure of evidence for each candidate—for example, blinded scoring of the stored text against the candidates—and a justified mapping from that measure to $\varepsilon$. The companion protocol's textual score is a proxy of this kind, not $E_n$ itself; where text support and response behaviour diverge, it reports the divergence rather than resolving which latent variable moved.
 
+This limits what can be claimed without the independent measure. A study that has only $S_n$ can test the recursion and its predictions on the observed support, but it cannot test the claim that removal and evidence decay are separate mechanisms. Such a study should state that its pathway claims are untested, not measured.
+
 The contribution of this instantiation is therefore a separation of mechanisms and a set of conditional consequences. It does not establish that any particular empirical system follows the proposed dynamics.
 
 ### **5.10 What the instantiation excludes by construction**
@@ -358,6 +362,8 @@ For restorage drift to function as a rigorous scientific framework rather than a
 * **Mode Sensitivity:** Distinct compression modes (such as qualifier/schema compression, orthographic compression, and context removal) will produce different drift trajectories and threshold locations—in the instantiation, different retained sets and different effective balances of $\alpha$ and $\beta$, and therefore different $T_d$.
 
 **Discriminating contrasts.** Four comparisons distinguish the instantiation from simpler accounts rather than restating it. (i) *Against single-pass prior dominance:* if removal follows §5.2, the terminal support is an upper set of the prior on the candidates that clear the floor at the first removal; a lower-prior candidate surviving while a higher-prior candidate above that floor is lost contradicts Proposition 4, whereas the terminal mode alone does not. (ii) *Against fixed-support reweighting:* two chains matched on prior and parameters whose candidates clear the floor at cycle 0 have the same terminal support by Proposition 4 and the same terminal distribution by Proposition 3, while their removal times can differ; a terminal distribution that tracks the starting record under those conditions is a failure. (iii) *Against undirected noise:* $T_d \le T_o$ wherever both are finite, and with $\theta \le \tfrac{1}{2}$ removal cannot precede majority loss ($T_d \le T_A$); a systematic reversal beyond measurement error is not a drift rate to be fitted. (iv) *Against spontaneous recovery:* under absorbing support a candidate that leaves $A_n$ never returns; reappearance without a specified generation mechanism contradicts §5.4.
+
+These contrasts are useful only when they are stated as quantities. A study can miss them. For example, (i) predicts the proportion of candidates that clear the floor at the first removal and survive to the end; a result that tracks the starting record under matched priors and parameters is a failure. (ii) predicts identical terminal distributions for matched chains, so a terminal distribution that depends on the starting state is a failure. (iii) predicts $T_d \le T_o$ and, with $\theta \le \tfrac{1}{2}$, $T_d \le T_A$; a reversal beyond measurement error is a failure. (iv) predicts no recovery of removed candidates; a reappearance without a specified generation mechanism is a failure. A study that reports only the terminal mode has not tested the framework, because the terminal mode is fixed by the prior whenever it survives.
 
 ```{=latex}
 \needspace{7\baselineskip}
