@@ -7,8 +7,10 @@ This pack is for outside review of the completed follow-up report only.
 - Analysis JSON: `pairs.followup.report.json`
 
 The frozen follow-up record is 25257889, version `pairs-v3-followup`,
-DOI `10.5281/zenodo.25257889`. The report record will be a separate new
-record linked to 25257889, 25252400, 25254730, and 25101790.
+DOI `10.5281/zenodo.25257889`. The completed report is published as record
+25349321, version `pairs-v3-followup-report`,
+DOI `10.5281/zenodo.25349321`. It is linked to 25257889, 25252400,
+25254730, and 25101790.
 
 ## Core review files
 
