@@ -487,9 +487,26 @@ def check_online() -> list[str]:
     return out
 
 
+def check_author() -> list[str]:
+    """Run the author metadata check; its problems join the release gate."""
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check-author.py")],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode == 0:
+        if proc.stdout.strip():
+            print(f"    {proc.stdout.strip()}")
+        return []
+    lines = [line.strip() for line in (proc.stderr or proc.stdout).splitlines() if line.strip()]
+    return lines or ["citation or author metadata does not use Beebe, J.B.T."]
+
+
 def check_all(online: bool = False, require_tag: bool = True) -> int:
     problems = (check_version_labels(require_tag) + check_artifact_labels()
-                + check_command_prose() + check_citation() + check_citation_fold())
+                + check_command_prose() + check_citation() + check_citation_fold()
+                + check_author())
     if online:
         problems += check_online()
     for p in problems:
@@ -497,8 +514,8 @@ def check_all(online: bool = False, require_tag: bool = True) -> int:
     if problems:
         print(f"\n{len(problems)} release problem(s); nothing was written")
         return 1
-    print(f"release: v{current_version()} labels, artifact label, command prose, citation "
-          "and fold-in agree")
+    print(f"release: v{current_version()} labels, artifact label, command prose, citation, "
+          "author metadata and fold-in agree")
     return 0
 
 
@@ -510,6 +527,9 @@ def tag(new: str, message: str | None) -> None:
         raise Fail("unstaged changes are present; stage them or revert them before tagging")
     if tag_exists(f"v{new}"):
         raise Fail(f"tag v{new} already exists")
+    if subprocess.run([sys.executable, str(ROOT / "scripts" / "check-author.py")],
+                      cwd=ROOT).returncode != 0:
+        raise Fail("citation or author metadata does not use Beebe, J.B.T.")
     sh_out(["git", "add", "-A"])
     p = subprocess.run(["git", "commit", "-m", message or f"Release v{new}"], cwd=ROOT)
     if p.returncode != 0:

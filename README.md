@@ -21,7 +21,7 @@
 [**Deposit Manifest**](DEPOSIT.md) &nbsp;|&nbsp;
 [**Citation**](#-citation)
 
-J.B.T. Beebe · ORCID [0009-0009-2394-9714](https://orcid.org/0009-0009-2394-9714) · Independent Researcher
+Beebe, J.B.T. · ORCID [0009-0009-2394-9714](https://orcid.org/0009-0009-2394-9714) · Independent Researcher
 
 Version 1.3.0 — 15 December 2026. Preprint; not peer reviewed.
 
@@ -183,8 +183,8 @@ with `git fetch --tags`, or, where the clone takes only one branch, with
 `git fetch origin refs/tags/v1.3.0:refs/tags/v1.3.0`. A checkout that carries no tags by design
 — a source archive downloaded from the record, say — opts out explicitly with `--no-archive`,
 which reports in its output that the comparison did not happen; `python build.py --no-archive`
-forwards the flag to both of its checker passes. Adding `--archive` goes further and
-re-downloads the served archive, checks its MD5 against the record's, and compares every member
+forwards the flag to both of its checker passes. Adding `--archive` goes further and re-downloads
+the served archive, checks its MD5 against the record's, and compares every member
 with the same rows; the record it reads is the `v1.3.0` deposit, and it first holds that archive to the `DEPOSIT.md` carried inside it; comparing the two
 manifests then reports a member whose row moved as newer than the deposit, and a member whose
 bytes moved without its row as a contradiction.
