@@ -21,7 +21,8 @@ ROWS = (
     ("5b Pair ordering", 20, 1 / 3, 0.75, 14, 9),
     ("5c Support cutoff", 20, 1 / 16, 0.75, 14, 9),
     ("7 Mode sensitivity", 40, 0.50, 0.80, 28, 23),
-    ("9 Evidence lag", 120, 0.27, 0.80, 90, 84),
+    # Two independent uniform landmark times over cycles 0..10: (11 + 10 + 9) / 121 = 30/121.
+    ("9 Evidence lag", 120, 30 / 121, 0.80, 90, 84),
 )
 
 

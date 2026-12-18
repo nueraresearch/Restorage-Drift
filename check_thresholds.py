@@ -126,7 +126,9 @@ ROWS = [
     {"key": "7", "label": "7 Mode sensitivity", "n": ITEMS, "p0": 0.50, "p1": 0.80,
      "support": 28, "failure": 23,
      "text": ["at least 28 of 40 items", "Sign agreement in 23 or fewer"]},
-    {"key": "9", "label": "9 Evidence lag", "n": CODED_CHAINS, "p0": 0.27, "p1": 0.80,
+    # Prediction 9's null: two independent uniform landmark times over cycles 0..10, lag 0..2,
+    # counts (11 + 10 + 9) / 11^2 = 30/121; the table displays it to two decimals as .25.
+    {"key": "9", "label": "9 Evidence lag", "n": CODED_CHAINS, "p0": 30 / 121, "p1": 0.80,
      "support": 90, "failure": 84,
      "text": ["at least 90 of the 120 coded chains", "84 or fewer is failure"]},
 ]

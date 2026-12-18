@@ -1164,4 +1164,4 @@ The paper is 8,963 words / 19 pp; S1 is 10,683 words / 16 pp.
   has been selected or submitted to.
 - Version labels move to `1.4.0`; binaries rebuilt; deposit inventory regenerated.
 
-The paper is 9,945 words / 22 pp; S1 is 11,216 words / 17 pp.
+The paper is 9,945 words / 22 pp; S1 is 11,251 words / 17 pp.

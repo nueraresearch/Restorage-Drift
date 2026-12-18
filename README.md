@@ -6,7 +6,7 @@
 
 **A conditional theory of what repeated compression, reconstruction and re-storage do to an information state — with a proposed direct-validation protocol and an archived, documented empirical programme.**
 
-[![Version: 1.3.1](https://img.shields.io/badge/version-1.3.1-blue.svg?style=flat-square)](CHANGELOG.md)
+[![Version: 1.3.1](https://img.shields.io/badge/version-1.4.0-blue.svg?style=flat-square)](CHANGELOG.md)
 [![License: CC BY 4.0](https://img.shields.io/badge/license-CC--BY--4.0-green.svg?style=flat-square)](LICENSE)
 [![Status: Theoretical contribution](https://img.shields.io/badge/status-theoretical_contribution-orange.svg?style=flat-square)](#-what-is-established-vs-not-established)
 [![Empirical research: Archived](https://img.shields.io/badge/empirical_research-archived-yellow.svg?style=flat-square)](#-empirical-research-status)
@@ -23,13 +23,13 @@
 
 Beebe, J.B.T. · ORCID [0009-0009-2394-9714](https://orcid.org/0009-0009-2394-9714) · Independent Researcher
 
-Version 1.3.1 — 18 December 2026. Preprint; not peer reviewed.
+Version 1.4.0 — 18 December 2026. Preprint; not peer reviewed.
 
 ---
 
 </div>
 
-> **Notice — 18 December 2026:** This repository holds a Version `1.3.1` theoretical paper and a proposed direct-validation protocol. The theory states mechanisms and conditional results. Related empirical studies have been completed and archived, but none independently tests the complete multi-cycle Restorage Drift mechanism. The direct iterative-summarization protocol (S1) has not been run. Cross-system application — to human memory, organizations, cultural transmission, or artificial systems — remains a hypothesis throughout.
+> **Notice — 18 December 2026:** This repository holds a Version `1.4.0` theoretical paper and a proposed direct-validation protocol. The theory states mechanisms and conditional results. Related empirical studies have been completed and archived, but none independently tests the complete multi-cycle Restorage Drift mechanism. The direct iterative-summarization protocol (S1) has not been run. Cross-system application — to human memory, organizations, cultural transmission, or artificial systems — remains a hypothesis throughout.
 
 ---
 
@@ -110,7 +110,7 @@ Both figures are drawn by `figures/make_figures.py` at the parameters stated in 
 
 ## ✅ What is established vs. not established
 
-| Dimension | Established in Version `1.3.1` | Not established / requires empirical work |
+| Dimension | Established in Version `1.4.0` | Not established / requires empirical work |
 | :--- | :--- | :--- |
 | **Formal structure** | Separation of removal, evidence decay and reconstruction into three operations on one state | That any observed system behaves this way |
 | **Derived results** | Three conditional results for a finite candidate universe — nested active support, finite support stabilization, convergence to a restricted power-weighted prior — and, from Proposition 4, a terminal support that is a prior-mass cutoff independent of the initial leader when removal follows a relative-mass floor, with the removal cycle in closed form while one candidate leads throughout | That the conditions hold in any real compression pipeline, or that the latent evidence state can be identified without an independent measure |
@@ -162,9 +162,9 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 | File | What it is |
 |---|---|
 | `Restorage Drift.md` | The theory paper, source text, 9,945 words |
-| `Restorage Drift.pdf` `.docx` | The paper as built at `v1.3.1`: 22 pp |
+| `Restorage Drift.pdf` `.docx` | The paper as built at `v1.4.0`: 22 pp |
 | `Iterative-Summarization Protocol.md` | Supplementary Material S1, the proposed validation protocol, source text |
-| `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.3.1`: 17 pp |
+| `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.4.0`: 17 pp |
 | `RESEARCH-HISTORY.md` | Chronological empirical record, checksums, evidence classification and traceability |
 | `DEPOSIT.md` | The archived tree, file by file, with byte sizes and reproduce commands |
 
@@ -189,18 +189,18 @@ That rebuilds `Restorage Drift.pdf` and `Iterative-Summarization Protocol.pdf`. 
 
 ```bash
 python check_thresholds.py        # the numbers, the inventory, and every quoted count
-python check_thresholds.py --inventory v1.3.1  # print the next deposit's inventory block
-python check_thresholds.py --inventory v1.3.1 --verify  # also hold the pasted copy to the tag
+python check_thresholds.py --inventory v1.4.0  # print the next deposit's inventory block
+python check_thresholds.py --inventory v1.4.0 --verify  # also hold the pasted copy to the tag
 python check_thresholds.py --archive  # also re-download the served archive and hash every member
 python tests/mutation_check.py    # every seeded fault; all must be caught, none may skip
 python check_thresholds.py --counts
 ```
 
-That inventory check needs tag `v1.3.1` in the clone: it hashes every file `DEPOSIT.md` lists
+That inventory check needs tag `v1.4.0` in the clone: it hashes every file `DEPOSIT.md` lists
 and compares it with the tag's blob, and a clone without the tag **fails** rather than passing
 without a comparison — a shallow CI checkout is exactly the case that matters. Fetch it once
 with `git fetch --tags`, or, where the clone takes only one branch, with
-`git fetch origin refs/tags/v1.3.1:refs/tags/v1.3.1`. A checkout that carries no tags by design
+`git fetch origin refs/tags/v1.4.0:refs/tags/v1.4.0`. A checkout that carries no tags by design
 — a source archive downloaded from the record, say — opts out explicitly with `--no-archive`,
 which reports in its output that the comparison did not happen; `python build.py --no-archive`
 forwards the flag to both of its checker passes. Adding `--archive` goes further and re-downloads
@@ -224,7 +224,7 @@ pandoc "Restorage Drift.md" -o "Restorage Drift.pdf" \
 
 ## 🧾 Held outside this record
 
-Two working documents are in neither this repository nor its `v1.3.1` tag, and neither is cited by the paper:
+Two working documents are in neither this repository nor its `v1.4.0` tag, and neither is cited by the paper:
 
 - `Human Restorage Study.*` — human-study design, v1.2. Its own header says it is not a supplement.
 - `Registration Fields Draft.md` — draft OSF preregistration fields, derived from S1: its error ceilings, Holm family, count lines and design figures are the protocol's own values and are re-checked against it on every build made where the file exists. Its three open values are settled: an open-weights snapshot pinned by provider, repository, revision, quantization and engine version; one OSF project holding every artifact class; and a 10% share at which a compromised arm is flagged rather than voided. The file carries no proposal markers and is ready to file; it has not been filed. The exclusion rules were never open: five objective clauses, three redraws, and no rule added after the first chain.
@@ -245,7 +245,7 @@ Version `1.0.0` is the first published tree, `1.1.0` added Proposition 4's relat
 
 ## 📖 Citation
 
-The deposit this tree cites is the Zenodo record, [10.5281/zenodo.25247102](https://doi.org/10.5281/zenodo.25247102), which holds the repository at tag `v1.3.0`: `nueraresearch/Restorage-Drift-v1.3.0.zip`, 1,718,761 bytes, MD5 `6e445d164bbddd1977c9b78754d85bad`. Version 1.3.0 ships the rewritten abstract, the §2–§7 revisions and new §5.10; S1's §2, §6 and §8 on the parsed-denominator policy, the 60% parsed floor, the probe audit trail and the run-level refusal monitor; three probe-policy decisions and the 10,000-word limit in `DECISIONS.md`; and `release.py`'s check for a deposit newer than the cited one. Publishing a release deposits it; the concept DOI [10.5281/zenodo.24655062](https://doi.org/10.5281/zenodo.24655062) always resolves to the newest version. The v1.3.1 preprint is record 25386527; the latest repository deposit is `v1.3.0`, and this tree is the `v1.4.0` release candidate. Read the paper on the lab site: <https://nueraresearch.com/papers/restorage-drift/>. Cite the deposited version:
+The deposit this tree cites is the Zenodo record, [10.5281/zenodo.25247102](https://doi.org/10.5281/zenodo.25247102), which holds the repository at tag `v1.3.0`: `nueraresearch/Restorage-Drift-v1.3.0.zip`, 1,718,761 bytes, MD5 `6e445d164bbddd1977c9b78754d85bad`. Version 1.3.0 ships the rewritten abstract, the §2–§7 revisions and new §5.10; S1's §2, §6 and §8 on the parsed-denominator policy, the 60% parsed floor, the probe audit trail and the run-level refusal monitor; three probe-policy decisions and the 10,000-word limit in `DECISIONS.md`; and `release.py`'s check for a deposit newer than the cited one. Publishing a release deposits it; the concept DOI [10.5281/zenodo.24655062](https://doi.org/10.5281/zenodo.24655062) always resolves to the newest version. The v1.3.1 preprint is record 25386527; the latest repository deposit is `v1.3.0`, and this tree is the `v1.4.0` release. Read the paper on the lab site: <https://nueraresearch.com/papers/restorage-drift/>. Cite the deposited version:
 
 ```bibtex
 @article{beebe2026restorage,
@@ -260,7 +260,7 @@ The deposit this tree cites is the Zenodo record, [10.5281/zenodo.25247102](http
 }
 ```
 
-Repository: https://github.com/nueraresearch/Restorage-Drift/tree/v1.3.1
+Repository: https://github.com/nueraresearch/Restorage-Drift/tree/v1.4.0
 
 ---
 

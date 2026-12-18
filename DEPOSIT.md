@@ -51,30 +51,34 @@ available in the records or working files named in `RESEARCH-HISTORY.md`.
 ## The source archive
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
-without anything untracked or ignored. This release's tree is **90 files,
-3,383,906 bytes**:
+without anything untracked or ignored. This release's tree is **100 files,
+3,567,887 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `.gitattributes` | 114 | `95c07fd72d298e7f3cc311f360dda0095f4ebda1832749c2db46fe7cd53b84a6` |
 | `.gitignore` | 474 | `9d11f25fe027ba4e443c67e01b2262a25fd09767a2afbfff73622521b84e0c83` |
-| `.zenodo.json` | 3,301 | `88e39bc6589e24e78e049e9d745b50d34fd2a0932563673d5ff58557566551a9` |
+| `.zenodo.json` | 4,158 | `e9870af4a617ccfb7ecf327ae6bc052d594d3b184704bd23fb1c1981aa5397f4` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 75,074 | `b44d9f600289b78c9447e6baf7d0355191e53cc52bdb629b72c320399e929ca7` |
+| `CHANGELOG.md` | 78,503 | `baf9b928326727515d758c0d9d8bd43efa5a506e1ab54720f1bc984fe03c0ec8` |
 | `DECISIONS.md` | 9,313 | `afcc7dc6547565813a2c6c95d1011415973ce77d49f0dffa9e35e44ca56c26c6` |
-| `DEPOSIT.md` | 24,198 | — |
-| `Iterative-Summarization Protocol.docx` | 40,025 | `7df8d12e6ae8443d841183cbdb555ddcdf89f776a7a928c90edc66621ff3fbf8` |
-| `Iterative-Summarization Protocol.md` | 61,638 | `aa4f2978277ee0a0103e33100b9012c6574b8afc599732c7994afea4b1048519` |
-| `Iterative-Summarization Protocol.pdf` | 272,934 | `c537450266f11503b2719391a035792c9c3834cb49c032c6f2aad5bfccc57733` |
+| `DEPOSIT.md` | 29,073 | — |
+| `EVIDENCE-MAP.md` | 16,692 | `4e4d8eb54d8aac118aab0d877bea9ff3a6af29c61ee3b7a71e4c067732554e11` |
+| `Iterative-Summarization Protocol.docx` | 41,455 | `10661be93b1ff3c02f608cf12ee158308f28d759a6eee30859a686d4ea3b5dd0` |
+| `Iterative-Summarization Protocol.md` | 65,133 | `bddde524906521c3a95e7af71daa6d51471c6b9696cb20c05c605ae1f39fccb8` |
+| `Iterative-Summarization Protocol.pdf` | 278,213 | `d3789eb1302a30a66471563051a5317954441a3dea281387322a2ed47b7a0924` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
-| `README.md` | 20,089 | `55ea263ed3eed9a58becf9d8c04e41acc81e6653128228545a5c4298d08369be` |
-| `RELEASE_NOTES.md` | 19,161 | `bb390a8bb09507d4429c2006b7d20319ce67dd4a2e94f5278ebc9511a209092b` |
+| `PREDICTION-AUDIT.md` | 27,773 | `da50226c62f6a509b45025bf25645bf70afa7f23f51e13268d39db61aeae5330` |
+| `README.md` | 23,036 | `45e4bacc13d3dff436af500169c3b77b974d168d6f1b9e6c2ddc2373ae47d2c1` |
+| `RELEASE_NOTES.md` | 22,523 | `c21195f88b45ebe7d21a756a7ff1b2015a6474b88b4812df60aca0fc86ae7a1f` |
 | `RELEASING.md` | 6,953 | `13f9e1df4e12c16fbca5cab1ccc2b951d89935ec4c804eb224646c8b93ef3010` |
-| `Restorage Drift.docx` | 327,716 | `8101138b59562f9da2ed27b1b02c08c66f5664b42f4d6aaff543edbcd0b8ed90` |
-| `Restorage Drift.md` | 62,974 | `650fb2c3be1a613967ded3b2922f6061b4931e66f806c87886cfeccc11b10b4d` |
-| `Restorage Drift.pdf` | 647,518 | `c10e918959736e90351b491edcb669f43b6de1c3e2debb0dcd06a826986f8f24` |
+| `REPRODUCING.md` | 14,114 | `4d8247b25878fb479f1a1db377a596d20d0a2d80d85554ed56a9c192923f5862` |
+| `RESEARCH-HISTORY.md` | 39,861 | `65e644a90e137dafa90d50033f39bc0bf185ea216cf6c8a51d06cb2acf276b3a` |
+| `Restorage Drift.docx` | 331,204 | `6f6cf1ebbb6abdb8ed3e7852117e34437aee7e39acac0f7f1d2d9544a83abe63` |
+| `Restorage Drift.md` | 70,402 | `156c2372baa741b6b3cf89af653426ab433842d7b9b3d7e273faf11d6f0e30b3` |
+| `Restorage Drift.pdf` | 660,845 | `820cba81187f7195340b874f29b187cd62b72bdafcab59c629af85b5f35641c3` |
 | `build.py` | 11,591 | `919c456164e61b44683bbfe8e48f5e252c788a14be61b2d77954f1c091523f10` |
-| `check_thresholds.py` | 112,145 | `b9d7d116c1561e9b33286c2b4681295e309088ef3a55b7863d6c057d5fbec722` |
+| `check_thresholds.py` | 113,295 | `ba14756cf0ce54977ccb7a795b7b2da4139fcd681404f7f62815340e6aba816c` |
 | `fig-header.tex` | 200 | `ae7a1117341dda5f45d2bc8c81b400afc9f0f9716598d2c08d5924fbeb97420f` |
 | `figures/fig1-cycle.png` | 116,678 | `bf577138d0a255c194eee2fbed22071d0e45016688389dc8b66ecceeef247397` |
 | `figures/fig2-drift.png` | 190,526 | `0e081be4b901d6768395b52d2b21e83604f21c6401f2a3967f766bedc0b562c1` |
@@ -89,16 +93,17 @@ without anything untracked or ignored. This release's tree is **90 files,
 | `registration-pack/pairs-v3-replication/replication.work.json` | 9,973 | `299d8124c02f533b30a25967d2919095359bf1ada073a5ef4e5f60b05f8e3bce` |
 | `registration-pack/pairs-v3-replication/run_sequential.log` | 16,298 | `01bc947ea9b504225871d107c02c5548e6e7214a670f4b34119f9feb6f758d15` |
 | `registration-pack/pairs-v3-replication/run_sequential.py` | 6,303 | `6ca5ce1d7f0e49a214444f613591d18fcacbc1d7093b86ae10d1daf5064fd3d6` |
-| `release.py` | 33,236 | `4f1c33c1c0208c85c99467f8e88bb8b6c2a8919dd9338d64808ad1ccd5e8873a` |
-| `review-packs/README.md` | 455 | `9e69376cc8bee97f28c3c0b551292c84c64cabdaa2780dc7a0531b2ae594173f` |
-| `review-packs/first-paper-erratum/PACK-MANIFEST.json` | 7,434 | `e71d659759dfd44d3ee27b7ff32a87de869165de202f1583702c37526dfb127a` |
-| `review-packs/first-paper-erratum/README.md` | 2,724 | `9cd5dc6c8cad3648a8e33db9a3dcff8faeef24156239b1a82ae2c20ebbd20e2b` |
-| `review-packs/first-paper-erratum/core/CORRECTION-NOTE.md` | 6,271 | `ab5d66f33e4a19fb27b196769692657c3c6b9fc5c970b3aa52ee098cd12e0223` |
+| `release.py` | 33,841 | `05ea04dfadfeab2189c11aac72e8beacd07dde72fb27c5b9e35d7303502bab8b` |
+| `review-packs/README.md` | 498 | `33cf8f13bbb079e40b7719de339e95321b062a8933ff703ffbd7dcc6efe182d4` |
+| `review-packs/first-paper-erratum/PACK-MANIFEST.json` | 7,683 | `145ba3c16d48c06168c90dc9e7e56df70666ae246134b823611215b8f3e53a05` |
+| `review-packs/first-paper-erratum/README.md` | 3,314 | `5d7ad62b2c05ee9699e566423b18c8be9d7779951a612b79d611999c760bcd30` |
+| `review-packs/first-paper-erratum/core/CORRECTION-NOTE.md` | 6,700 | `4e0fd7195da59cbfc516c69b24bb64937a4e71b39f9b7074b0bb90a75aa2ba87` |
 | `review-packs/first-paper-erratum/core/OUTSIDE-REVIEW-CHECKLIST.md` | 2,707 | `bdce39a6e827b51ce61d0042a0436d2be33e33adc82c57b92718e020167cff95` |
 | `review-packs/first-paper-erratum/core/OUTSIDE-REVIEW-INVITATION.md` | 2,525 | `aa8e12ca0e6797a21ac08011a892dbdd2644095e251e7521c4c7146abb8eb031` |
 | `review-packs/first-paper-erratum/core/REVIEW-BRIEF.md` | 3,241 | `1a675c7a5557627b6794eff2e4b15173e753adc4dd1584b65d9e4f1087766da5` |
 | `review-packs/first-paper-erratum/core/pairs.v3.corrected.report.json` | 48,575 | `d8f9d710498609482eb1bbaac8ea531afead64ef9821cd4486a9494500f7e5bc` |
 | `review-packs/first-paper-erratum/core/pairs.v3.report.json` | 22,301 | `1e0000e1684b8c531a34062d7acf5b2d70a2ea92d0b72312b204c9363b0e6289` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/CORRECTION-NOTE.md` | 6,271 | `ab5d66f33e4a19fb27b196769692657c3c6b9fc5c970b3aa52ee098cd12e0223` |
 | `review-packs/first-paper-erratum/reference/erratum-25254730/MANIFEST.json` | 6,709 | `ec53752b44d881d10bcc81da1ad6538fc49dec2a2f694678d95e1c5dd4c7ad32` |
 | `review-packs/first-paper-erratum/reference/erratum-25254730/MANIFEST.sha256` | 80 | `b74efb1ebc2b76cebdd418cf37d0954644804a4e46139755845d578661a44041` |
 | `review-packs/first-paper-erratum/reference/erratum-25254730/analyse_pairs.py` | 7,806 | `29d7e6b3ce508ef9482843726bce7935416c976ec9efd8a45984572e57f5c3c5` |
@@ -143,15 +148,20 @@ without anything untracked or ignored. This release's tree is **90 files,
 | `review-packs/followup/core/followup.report.metadata.json` | 4,644 | `1ff283ff0e3020e471ca5a1fd40190739997e103a4e63eed0ae5fd3e9c3e82e0` |
 | `review-packs/followup/core/pairs.followup.report.json` | 26,723 | `97e9f6cbca4fad4d8c29a819438643de90bda82bbcfec291e56c7983e7b01c32` |
 | `scripts/check-author.py` | 2,122 | `40c1654d4443db8d2b20dfdad377d874b9a25b93f3586aa04ca1982699da8a8f` |
-| `simulation.py` | 13,765 | `c6f688594e1abedfd1c3f1d75b560c75c709ed0ca502403bd038759e366b8986` |
+| `scripts/prediction_audit.py` | 5,229 | `d711b01eec56a8eedf4d33b89a46b566632ccb2852850b2c7254b2288e2bb590` |
+| `simulation.py` | 14,041 | `217a96e5c724b83df543d45a9dc3398e22805395f99ffb28d01e6190ae5394e7` |
+| `submission/ABSTRACT-KEYWORDS-DECLARATIONS.md` | 8,576 | `9d1cad5da947a54a7c92a319fae74841206d9def81a9ee54a9db39c1369892fa` |
+| `submission/COVER-LETTER.md` | 3,197 | `739baaa7e32c9744b880e570a60642ccdb8e80fbbe18ed52ea74a9482bd2b1a8` |
+| `submission/README.md` | 3,042 | `53675fc43c79c71c4ca9707f06cba6bc5a1ae90e462b3839955fb5013a3ff2e3` |
+| `submission/SUBMISSION-CHECKLIST.md` | 5,967 | `c903cd3bcb8a16bde17cb651e0c6bef0c5492241dbea4882dafb7600082a4d50` |
 | `tests/mutation_check.py` | 28,622 | `91922d13e7da2ed6df7efa60aad90c94ab0974e324e2cc5195fb98bc39d143d9` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **3,383,906** | |
+| **Total** | **3,567,887** | |
 
 Reproduce the count and the total:
 
 ```sh
-git ls-tree -r --long v1.3.1 | awk '{n++; s+=$4} END {print n, s}'
+git ls-tree -r --long v1.4.0 | awk '{n++; s+=$4} END {print n, s}'
 ```
 
 Each row's SHA-256 is the digest of that file as served in the archive, so the table is a
@@ -277,7 +287,7 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.3.1`; the deposit it comes from is `v1.3.0`, record 25247102, whose members are byte-identical to the files at the `v1.3.0` tag. The `v1.3.1` tag aligned the paper with preprint record 25386527 but has no GitHub release and no Zenodo repository archive. This release (`v1.4.0`) includes the empirical-status and theoretical-scope corrections, the prediction audit, evidence map, reproduction guide and submission package described in `CHANGELOG.md`; its rebuilt paper is 9,945 words / 22 pp and S1 is 11,216 words / 17 pp. Earlier deposits, including `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
+This tree is `v1.4.0`; the deposit it comes from is `v1.3.0`, record 25247102, whose members are byte-identical to the files at the `v1.3.0` tag. The `v1.3.1` tag aligned the paper with preprint record 25386527 but has no GitHub release and no Zenodo repository archive. This release (`v1.4.0`) includes the empirical-status and theoretical-scope corrections, the prediction audit, evidence map, reproduction guide and submission package described in `CHANGELOG.md`; its rebuilt paper is 9,945 words / 22 pp and S1 is 11,251 words / 17 pp. Earlier deposits, including `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
 
 | | |
 | :---- | :---- |
@@ -303,16 +313,16 @@ version. A published version is not edited: `v1.2.10` keeps its DOI and its byte
 
 ## The built artifacts, as built for this version
 
-The four binaries below are the `v1.3.1` builds, made from the Markdown at that tag;
+The four binaries below are the `v1.4.0` builds, made from the Markdown at that tag;
 `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of
 the tag.
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
-| `Restorage Drift.pdf` | 647,518 | `c10e918959736e90351b491edcb669f43b6de1c3e2debb0dcd06a826986f8f24` |
-| `Restorage Drift.docx` | 327,716 | `8101138b59562f9da2ed27b1b02c08c66f5664b42f4d6aaff543edbcd0b8ed90` |
-| `Iterative-Summarization Protocol.pdf` | 272,934 | `c537450266f11503b2719391a035792c9c3834cb49c032c6f2aad5bfccc57733` |
-| `Iterative-Summarization Protocol.docx` | 40,025 | `7df8d12e6ae8443d841183cbdb555ddcdf89f776a7a928c90edc66621ff3fbf8` |
+| `Restorage Drift.pdf` | 660,845 | `820cba81187f7195340b874f29b187cd62b72bdafcab59c629af85b5f35641c3` |
+| `Restorage Drift.docx` | 331,204 | `6f6cf1ebbb6abdb8ed3e7852117e34437aee7e39acac0f7f1d2d9544a83abe63` |
+| `Iterative-Summarization Protocol.pdf` | 278,213 | `d3789eb1302a30a66471563051a5317954441a3dea281387322a2ed47b7a0924` |
+| `Iterative-Summarization Protocol.docx` | 41,455 | `10661be93b1ff3c02f608cf12ee158308f28d759a6eee30859a686d4ea3b5dd0` |
 
 `check_thresholds.py` holds each of the four files to its size and digest on every plain run,
 which is the check to make at the tag. A build's own passes use `--build` and skip that
@@ -328,7 +338,7 @@ its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to th
   chain under S1 has been run and the complete multi-cycle mechanism is not established.
   See `RESEARCH-HISTORY.md`.
 - The whole tree is machine-checked against the tag, not against a deposit. All 100 files are
-  held to the digests above against tag `v1.3.1` on every run, and the four binaries are
+  held to the digests above against tag `v1.4.0` on every run, and the four binaries are
   additionally held from the working tree. A checkout without the tag fails the check rather
   than skipping it: `git fetch --tags` is the fix, and `--no-archive` the deliberate opt-out
   for a tree that carries no tags. `--archive` reads the `v1.3.0` deposit and holds it to the

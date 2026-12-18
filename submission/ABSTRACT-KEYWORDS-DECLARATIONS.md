@@ -14,7 +14,7 @@ Independent Researcher
 Corresponding author: jbbeebe@student.fullsail.edu
 ORCID: 0009-0009-2394-9714
 
-Current manuscript version in this tree: Version 1.3.1 — 18 December 2026.
+Current manuscript version in this tree: Version 1.4.0 — 18 December 2026.
 Published preprint: Version 1.3.1, Zenodo record [25386527](https://doi.org/10.5281/zenodo.25386527).
 No v1.4.0 DOI is claimed here; a release DOI exists only after deposit.
 
@@ -30,26 +30,18 @@ Human recollection is reconstructive rather than archival, but the reconstructio
 
 - Paper source: 9,945 words; built PDF: 22 pp. This is within the series' own
   10,000-word limit. Check the chosen venue's separate limit.
-- Supplementary Material S1 (`Iterative-Summarization Protocol.md`): 11,216
+- Supplementary Material S1 (`Iterative-Summarization Protocol.md`): 11,251
   words; built PDF: 17 pp. S1 is a proposed protocol and has not been run.
 
 ## Declarations
 
 **Funding.** None to declare.
 
-
-
 **Conflicts of interest.** The author declares no competing interests.
-
-
 
 **Data availability.** This theoretical article reports no new empirical data. The related one-step empirical programme is archived separately: initial paired screen (record 25252400; target-label error in 40 of 80 items), published erratum and withdrawal of affected counts (record 25254730), frozen follow-up design (record 25257889), completed follow-up report and data (record 25349321), and a small qwen replication in `registration-pack/pairs-v3-replication/`. `RESEARCH-HISTORY.md` maps each dataset, protocol, analysis and archival record to its claim and limits. No direct multi-cycle data exist. For the proposed S1 study, the only pre-run artefacts are two unmeasured construction pilot sets, `items.real.jsonl` and `items.pilot.jsonl`; the forty-item confirmatory set is built and screened before any chain runs, registered under the manifest that identifies it, and released when the first chain is analysed rather than published in this repository. Publishing it here would place the item text in the training data of any model that later reads the repository, which is the contamination the protocol's screen exists to detect. Everything the run produces, together with the materials, prompts and analysis code, will be deposited in a public repository on execution, as Supplementary Material S1 specifies.
 
-
-
 **Author contributions (CRediT).** J.B.T. Beebe: Conceptualization, Methodology, Formal analysis, Writing – original draft, Writing – review & editing.
-
-
 
 **Ethics.** Not applicable. No human participants or animals were involved.
 

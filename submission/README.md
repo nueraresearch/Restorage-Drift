@@ -34,7 +34,7 @@ been submitted to a portal.
   one-step contrast is confirmatory. A small four-pair qwen replication is in
   `registration-pack/pairs-v3-replication/`.
 - Current counts measured from the source tree: paper 9,945 words, 22 pp in
-  the PDF, within this series' 10,000-word limit; S1 is 11,216 words, 17 pp.
+  the PDF, within this series' 10,000-word limit; S1 is 11,251 words, 17 pp.
   Recheck the chosen venue's own limits.
 - See [`../EVIDENCE-MAP.md`](../EVIDENCE-MAP.md),
   [`../RESEARCH-HISTORY.md`](../RESEARCH-HISTORY.md),
