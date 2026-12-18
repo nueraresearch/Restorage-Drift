@@ -199,9 +199,11 @@ def build() -> None:
     env["PATH"] = f"{Path.home() / '.local/bin'}:{env.get('PATH', '')}"
     if not shutil.which("pandoc"):
         raise Fail("pandoc is not on PATH; see BUILDING.md for the static install")
+    doc_py = Path.home() / ".venvs/docs/bin/python"
+    doc_python = str(doc_py) if doc_py.exists() else sys.executable
     for cmd in ([sys.executable, "build.py", "--skip-figures", "--no-archive"],
-                [str(Path.home() / ".venvs/docs/bin/python"), "make_docx.py", "Restorage Drift"],
-                [str(Path.home() / ".venvs/docs/bin/python"), "make_docx.py",
+                [doc_python, "make_docx.py", "Restorage Drift"],
+                [doc_python, "make_docx.py",
                  "Iterative-Summarization Protocol"]):
         p = subprocess.run([str(c) for c in cmd], cwd=ROOT, env=env)
         if p.returncode != 0:
