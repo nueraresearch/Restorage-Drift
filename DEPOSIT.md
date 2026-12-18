@@ -6,15 +6,15 @@ rather than against a page that may have been cached.
 
 ## Research artifacts in this record
 
-Version `v1.3.1` carries the theoretical paper, S1, and materials from the related
+Version `v1.4.0` carries the theoretical paper, S1, and materials from the related
 empirical research programme. The programmes are separate: the empirical studies test a
 one-step paired-recovery contrast and do not validate the complete multi-cycle theory.
 `RESEARCH-HISTORY.md` is the authoritative trace of datasets, protocols, analyses,
 corrections and limits.
 
-Included in the tree at tag `v1.3.1`:
+Included in the tree at tag `v1.4.0`:
 
-- `Restorage Drift.md`, `.pdf` and `.docx` — the v1.3.1 theoretical preprint, and
+- `Restorage Drift.md`, `.pdf` and `.docx` — the v1.4.0 theoretical manuscript, and
   `Iterative-Summarization Protocol.*` — S1, the proposed direct-validation protocol.
 - `review-packs/first-paper-erratum/` — outside-review pack for original paired record
   25252400 and erratum record 25254730, with core reports and all reference source files.
@@ -24,8 +24,8 @@ Included in the tree at tag `v1.3.1`:
 - `registration-pack/pairs-v3-replication/` — the nine frozen qwen replication files:
   code, inputs, freeze, draws, analysis, report and run log.
 
-The working tree also adds `RESEARCH-HISTORY.md`; it is prepared after the `v1.3.1` tag
-and is not in the inventory table below until the next release.
+This release also includes `RESEARCH-HISTORY.md`, `EVIDENCE-MAP.md`, `PREDICTION-AUDIT.md`,
+`REPRODUCING.md`, the venue-neutral `submission/` package, and `scripts/prediction_audit.py`.
 
 Held in separate Zenodo deposits rather than copied wholesale into this tree:
 
@@ -39,9 +39,13 @@ Held in separate Zenodo deposits rather than copied wholesale into this tree:
 | [25386527](https://zenodo.org/records/25386527) | Revised v1.3.1 preprint (4 files): Markdown, PDF, DOCX and theory brief. |
 | [25247102](https://zenodo.org/records/25247102) | Last repository deposit (`v1.3.0`, one archive file). |
 
+Tag-only tag (not deposited): `v1.3.1` — aligned the paper with preprint record 25386527;
+it has no GitHub release and no Zenodo repository archive. The previous repository deposit
+is `v1.3.0`.
+
 The full `openai/gpt-oss-120b` follow-up raw/work data and frozen design, the
-item-construction working packs, the future S1 v1.4.0 Stage 1 package, and the exploratory
-analysis inputs remain outside the `v1.3.1` tag under `registration-pack/` and are
+item-construction working packs, the S1 Stage 1 package, and the exploratory
+analysis inputs remain outside the `v1.4.0` tag under `registration-pack/` and are
 available in the records or working files named in `RESEARCH-HISTORY.md`.
 
 ## The source archive
@@ -151,9 +155,9 @@ git ls-tree -r --long v1.3.1 | awk '{n++; s+=$4} END {print n, s}'
 ```
 
 Each row's SHA-256 is the digest of that file as served in the archive, so the table is a
-manifest of the deposit and not only a byte count. `check_thresholds.py` hashes every file at tag `v1.3.1` and compares it with its row, which needs no network; `python
+manifest of the deposit and not only a byte count. `check_thresholds.py` hashes every file at tag `v1.4.0` and compares it with its row, which needs no network; `python
 check_thresholds.py --archive` adds the served file itself, checking its MD5 against the
-record's and comparing all 90 members with these same rows. A clone that does not hold the
+record's and comparing all 100 members with these same rows. A clone that does not hold the
 tag fails the check instead of passing without a comparison — shallow checkouts are the case
 that matters — and `--no-archive` is the explicit way to say the comparison is not being
 made, which the output then reports.
@@ -168,14 +172,14 @@ a commit and a measurement per pass — until the row and the tag agree.
 The table above was pre-filled from the working tree: every other row was read from the
 files, and this file's own row was solved to its fixed point locally, so the row and the
 tree agree as written. The tag remains. Once the tree is committed and tagged,
-`--inventory v1.3.1` prints the same block, `--verify` holds a pasted copy to the tag
-before anything moves, and the plain checker prints `archive: 90 members match v1.3.1`.
+`--inventory v1.4.0` prints the same block, `--verify` holds a pasted copy to the tag
+before anything moves, and the plain checker prints `archive: 100 members match v1.4.0`.
 
 For a new deposit the inventory is not written by hand. `python release.py prep --version X`
 builds the tree, turns the staged index into a tree object with `git write-tree`, and emits the
 block above from that object — no provisional tag, no amend, no tag move. Its own row is solved
 to a fixed point, and `release.py tag` then commits, tags and runs this checker at the tag.
-`--inventory v1.3.1 --verify` still answers the same question by hand, by pasting the block into
+`--inventory v1.4.0 --verify` still answers the same question by hand, by pasting the block into
 a copy of this file in memory and holding the copy to the tag, so a failing paste is seen without
 committing or moving anything.
 
@@ -193,7 +197,7 @@ would print more and is not what Zenodo receives.
 
 ## What is included and what stays out
 
-The `v1.3.1` tag includes the research artifacts listed above. The remaining
+The `v1.4.0` tag includes the research artifacts listed above. The remaining
 `registration-pack/` working material stays outside the tag even though `.gitignore` also
 lists `registration-pack/`: the qwen replication folder was force-added, so ignore rules do
 not decide what is tracked. Outside the tag are the full gpt-oss paired and follow-up
@@ -208,15 +212,14 @@ entry says nothing about whether a file was committed before the rule was added,
 cannot certify absence:
 
 ```sh
-git ls-tree -r --name-only v1.3.1 | grep -E '^registration-pack/'
-git ls-tree -r --name-only v1.3.1 | grep -icE 'study\.(md|pdf|docx)|registration fields'
-git ls-tree -r --name-only v1.3.1 | grep -icE '\.(aux|log|out|toc|synctex\.gz|pyc)$|__pycache__|\.tmp_'
+git ls-tree -r --name-only v1.4.0 | grep -E '^registration-pack/'
+git ls-tree -r --name-only v1.4.0 | grep -icE 'study\.(md|pdf|docx)|registration fields'
+git ls-tree -r --name-only v1.4.0 | grep -icE '\.(aux|log|out|toc|synctex\.gz|pyc)$|__pycache__|\.tmp_'
 ```
 
 The first command lists only the nine files under `registration-pack/pairs-v3-replication/`;
-the next two return `0`. Ignored working material is absent from the index. The
-`RESEARCH-HISTORY.md` file is a later working-tree addition and is not yet in the tag
-inventory below.
+the next two return `0`. Ignored working material is absent from the index.
+`RESEARCH-HISTORY.md` is included in the tag inventory below.
 
 ## The registration, and what ties it to this deposit
 
@@ -274,7 +277,7 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.3.1`; the deposit it comes from is `v1.3.0`, record 25247102, whose members are byte-identical to the files at the `v1.3.0` tag. The tagged `v1.3.1` tree syncs the paper with the published v1.3.1 preprint (record 25386527), moves the paper and S1 version lines to `1.3.1`, rebuilds the four binaries, adds the frozen qwen replication folder, and updates the quoted paper count to 8,963 words. The working tree now also carries the empirical-status and theoretical-scope corrections described above and in `CHANGELOG.md`; its rebuilt paper is 9,945 words / 22 pp and S1 is 11,216 words / 17 pp. Earlier deposits, including `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
+This tree is `v1.3.1`; the deposit it comes from is `v1.3.0`, record 25247102, whose members are byte-identical to the files at the `v1.3.0` tag. The `v1.3.1` tag aligned the paper with preprint record 25386527 but has no GitHub release and no Zenodo repository archive. This release (`v1.4.0`) includes the empirical-status and theoretical-scope corrections, the prediction audit, evidence map, reproduction guide and submission package described in `CHANGELOG.md`; its rebuilt paper is 9,945 words / 22 pp and S1 is 11,216 words / 17 pp. Earlier deposits, including `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
 
 | | |
 | :---- | :---- |
@@ -304,14 +307,6 @@ The four binaries below are the `v1.3.1` builds, made from the Markdown at that 
 `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of
 the tag.
 
-The working tree carries later empirical-status corrections and rebuilds all four files:
-`Restorage Drift.pdf` (660,872 bytes), `Restorage Drift.docx` (331,139 bytes),
-`Iterative-Summarization Protocol.pdf` (275,502 bytes) and
-`Iterative-Summarization Protocol.docx` (40,481 bytes). Those working-tree digests are not yet
-in the `v1.3.1` tag inventory or the table below; a future release records them. Until then a
-plain `check_thresholds.py` reports those four binary differences, while
-`python3 check_thresholds.py --build` checks the rebuilt documents and quoted counts.
-
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `Restorage Drift.pdf` | 647,518 | `c10e918959736e90351b491edcb669f43b6de1c3e2debb0dcd06a826986f8f24` |
@@ -332,7 +327,7 @@ its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to th
   exist and a corrected follow-up is confirmatory for its frozen one-step contrast, but no
   chain under S1 has been run and the complete multi-cycle mechanism is not established.
   See `RESEARCH-HISTORY.md`.
-- The whole tree is machine-checked against the tag, not against a deposit. All 90 files are
+- The whole tree is machine-checked against the tag, not against a deposit. All 100 files are
   held to the digests above against tag `v1.3.1` on every run, and the four binaries are
   additionally held from the working tree. A checkout without the tag fails the check rather
   than skipping it: `git fetch --tags` is the fix, and `--no-archive` the deliberate opt-out

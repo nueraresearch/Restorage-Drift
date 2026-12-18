@@ -1,33 +1,56 @@
-# Restorage Drift v1.3.1
+# Restorage Drift v1.4.0
 
 Theory paper and its companion proposed direct-validation protocol, with a documented empirical research programme archived separately. The direct protocol has not been run.
 
 ## Contents
 
 - `Restorage Drift.md` — the theory paper, source text, 9,945 words.
-- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.3.1`, 22 pp (working tree; 19 pp in frozen record 25386527).
+- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.4.0`, 22 pp (19 pp in the v1.3.1 preprint record 25386527).
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
-- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.3.1`, 17 pp (working tree; 16 pp in frozen record 25386527).
-- `RESEARCH-HISTORY.md` — archive checks, chronology, evidence classification and traceability (working-tree addition).
+- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.4.0`, 17 pp (16 pp in the v1.3.1 preprint record 25386527).
+- `RESEARCH-HISTORY.md` — archive checks, chronology, evidence classification and traceability.
+- `EVIDENCE-MAP.md` — claim-to-evidence map and correction history.
+- `PREDICTION-AUDIT.md` and `scripts/prediction_audit.py` — prediction audit, validation levels and reproducible power calculations.
+- `REPRODUCING.md` — offline verification and rebuild commands.
+- `submission/` — venue-neutral cover letter, checklist, abstract, keywords and declarations.
 - `review-packs/` — erratum and follow-up outside-review packs.
 - `registration-pack/pairs-v3-replication/` — frozen qwen replication code, inputs, draws and report.
 - Both figures, and the scripts that produce all of it.
 
-The paper's `.pdf` and `.docx` are the `v1.3.1` builds, made from the Markdown at the tag: they carry the 1.3.1 version line and include the revised abstract, the recast Proposition 4 and its corollary, the identification paragraph in §5.9 and the reframed §5.10. S1's pair is the `v1.3.1` build from the amended source. `python build.py` and `python make_docx.py` reproduce both pairs byte for byte from a clean clone of the tag.
+The paper's `.pdf` and `.docx` are the `v1.4.0` builds, made from the Markdown at the tag: they carry the 1.4.0 version line and include the theoretical-scope strengthening, the direct-validation standard and the corrected empirical-status statement. S1's pair is the `v1.4.0` build with the prediction-audit clarifications. `python build.py` and `python make_docx.py` reproduce both pairs byte for byte from a clean clone of the tag.
+
+## What changed in 1.4.0
+
+This release prepares the theory paper for journal submission and records the Phase 1–5 strengthening. No new empirical data were collected; the direct multi-cycle protocol remains proposed and unrun.
+
+### Theory paper
+
+- Marks each proposition and corollary as a theoretical claim, defines every central construct, states seven scope limits, and gives local assumptions, readings and limits for each result.
+- Adds a narrow novelty statement relative to iterated learning, a direct-validation standard, an empirical-status summary and a corrected Data availability statement.
+- Reports the follow-up reuse structure: 1,600 cut draws and 180 kept draws reused, 620 new kept draws added, and confirmatory status only for the frozen one-step contrast.
+- Restricts the closed-form removal-cycle corollary to the strongest rival above the initial floor and updates `closed_form_T_A()` and its checker fixture.
+
+### Protocol S1
+
+- Adds Prediction 1 null-sensitivity values.
+- Replaces the independent-only joint-power remark for Prediction 5 with exact values under a stated beta-binomial dependence model.
+- Specifies failure and indeterminate bands for Predictions 6 and 7 median effects, B1 censoring under Prediction 9, and Prediction 9 counting and censoring.
+- States that the closed-form expression for `T_A` is restricted to its stated conditions.
+
+### Audit, evidence and submission
+
+- Adds `PREDICTION-AUDIT.md` with the nine-prediction audit table, three validation levels, operationalization hierarchy and outcome logic; `scripts/prediction_audit.py` reproduces the arithmetic.
+- Adds `EVIDENCE-MAP.md` mapping claims to records, data, scripts, reports and limits, with correction history and follow-up reuse counts.
+- Adds `REPRODUCING.md` with offline verification, rebuild and archived-analysis commands.
+- Reconciles the published erratum status: record 25254730 is published; the archived note's pre-publication wording is preserved only in the byte-exact archived copy.
+- Adds the venue-neutral `submission/` package; no journal is selected and no portal submission is made.
+- Version labels move to `1.4.0`; all four binaries are rebuilt and the deposit inventory is regenerated.
 
 ## What changed in 1.3.1
 
-- Working tree synced with the published v1.3.1 preprint (record 25386527): paper header, PDF and DOCX rebuilt.
-- Version lines and release labels move to `1.3.1`; the quoted paper count is 8,963 words.
-- The frozen qwen replication folder is added to the tree.
-
-## Working-tree corrections: empirical status and theoretical scope
-
-- The earlier statement that no empirical data exist and no study has been run was incorrect. Related paired-recovery studies have been conducted and archived; see `RESEARCH-HISTORY.md`.
-- The initial paired record 25252400 had a target-label error in 40 of 80 items. Published erratum record 25254730 withdraws the affected numbers. A corrected follow-up was frozen in record 25257889 and completed in record 25349321; a small qwen replication is in the repository.
-- None of these studies independently establishes the complete multi-cycle Restorage Drift mechanism. The direct protocol in S1 has not been run.
-- The theory paper now marks each proposition and corollary as a theoretical claim; defines every central construct; states seven scope limits; gives local assumptions, plain-language readings and limits for each result; adds a direct-validation standard; traces its empirical summary to records, datasets and analyses; and corrects its Data availability statement. Its empirical citations remain reported literature, not new analyses.
-- The closed-form removal-cycle corollary and `closed_form_T_A()` now explicitly restrict the leading rival to the strongest rival above the initial floor. A higher-prior rival below the floor leaves at cycle 0 and cannot set the floor. `check_thresholds.py` exercises this case.
+- Synced the tree with the published v1.3.1 preprint (record 25386527): paper header, PDF and DOCX rebuilt.
+- Version lines and release labels moved to `1.3.1`; the quoted paper count was 8,963 words.
+- Added the frozen qwen replication folder to the tree.
 
 ## What changed in 1.3.0
 
@@ -213,16 +236,18 @@ No result, threshold or claim moves. S1's §3.1 probe now offers each candidate 
 
 ## DOI
 
-- Deposited record: `v1.3.0` — version DOI 10.5281/zenodo.25247102, https://doi.org/10.5281/zenodo.25247102
+- Deposited repository record: `v1.3.0` — version DOI 10.5281/zenodo.25247102, https://doi.org/10.5281/zenodo.25247102
+- Preprint record: `v1.3.1` — 10.5281/zenodo.25386527, https://doi.org/10.5281/zenodo.25386527
 - Concept DOI (all versions): 10.5281/zenodo.24655062 — https://doi.org/10.5281/zenodo.24655062
 - Zenodo record: https://zenodo.org/records/25247102, published 15 December 2026
 - Lab page: https://nueraresearch.com/papers/restorage-drift/
 - Deposited before it: `v1.2.12` — 10.5281/zenodo.24829858; `v1.2.11` — 10.5281/zenodo.24825984; `v1.2.10` — 10.5281/zenodo.24825769; `v1.2.9` — 10.5281/zenodo.24825293; `v1.2.1` — 10.5281/zenodo.24821322
 
-This tree is `v1.3.0`; the deposit for this exact tree is `v1.3.0`, record 25247102, which holds
+This tree is `v1.4.0`; the deposit it comes from is `v1.3.0`, record 25247102, which holds
 the repository at tag `v1.3.0` byte for byte: `nueraresearch/Restorage-Drift-v1.3.0.zip`,
-1,718,761 bytes, MD5 `6e445d164bbddd1977c9b78754d85bad`. Earlier deposits stay frozen at their own
-DOIs.
+1,718,761 bytes, MD5 `6e445d164bbddd1977c9b78754d85bad`. The v1.3.1 tag has no GitHub release
+or Zenodo repository archive; its paper was posted as preprint record 25386527. Earlier deposits
+stay frozen at their own DOIs; the v1.4.0 GitHub release will be archived as a new version.
 
 ## Figures
 
@@ -230,7 +255,7 @@ Both figures are set entirely in Latin Modern — labels, glosses, tick labels, 
 
 ## Build
 
-Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.3.0`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file, and `make_docx.py` pins the document dates and zip timestamps.
+Both PDFs rebuild byte-for-byte from a clean clone of the tag they were made from, `v1.4.0`: `build.py` pins the timestamp pdfTeX writes and replaces each trailer `/ID` with a digest of the file, and `make_docx.py` pins the document dates and zip timestamps.
 
 ## What is claimed
 

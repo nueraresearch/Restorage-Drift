@@ -1117,7 +1117,7 @@ replication folder is added to the tree. No claim or threshold moves.
 
 The paper is 8,963 words / 19 pp; S1 is 10,683 words / 16 pp.
 
-## [Unreleased] — empirical-status correction
+## [1.4.0] — 2026-12-18
 
 - Corrected the public research narrative: `README.md`, `Restorage Drift.md`,
   `Iterative-Summarization Protocol.md`, `DEPOSIT.md`, `RELEASE_NOTES.md` and
@@ -1152,5 +1152,16 @@ The paper is 8,963 words / 19 pp; S1 is 10,683 words / 16 pp.
   that rival, requires the target to lead at cycle 0, and returns None when the form
   does not apply. `check_thresholds.py` adds a fixture where the globally highest-prior
   rival is below the floor and leaves at cycle 0 while another above-floor rival leads.
+- Phase 4 prediction audit: added `PREDICTION-AUDIT.md` and `scripts/prediction_audit.py`.
+  S1 now reports Prediction 1 null sensitivity, Prediction 5 joint power under a
+  stated beta-binomial dependence model, explicit median-effect failure bands for
+  Predictions 6 and 7, Prediction 9 counting and censoring, and B1 censoring failure
+  and indeterminate bands.
+- Phase 5 evidence and reproduction: added `EVIDENCE-MAP.md` and `REPRODUCING.md`;
+  documented follow-up reuse (1,600 cut + 180 kept reused, 620 new kept); reconciled
+  published erratum status in the review pack without altering archived record bytes.
+- Phase 7 submission package: added venue-neutral `submission/` materials. No journal
+  has been selected or submitted to.
+- Version labels move to `1.4.0`; binaries rebuilt; deposit inventory regenerated.
 
 The paper is 9,945 words / 22 pp; S1 is 11,216 words / 17 pp.

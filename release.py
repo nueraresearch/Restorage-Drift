@@ -427,6 +427,15 @@ def released_tags() -> list[str]:
     return tags
 
 
+def tag_only_versions() -> set[str]:
+    """Tags explicitly recorded in DEPOSIT.md as not deposited."""
+    versions = set()
+    for line in DEPOSIT.read_text(encoding="utf-8").splitlines():
+        if line.startswith("Tag-only tag (not deposited):"):
+            versions.update(re.findall(r"`v(\d+\.\d+\.\d+)`", line))
+    return versions
+
+
 def check_citation_fold() -> list[str]:
     """A released version between the cited deposit and this tree must be cited.
 
@@ -434,11 +443,14 @@ def check_citation_fold() -> list[str]:
     other, so all three can agree on a deposit two releases old: nothing read the tags in
     between. That is how the v1.2.12 record (24829858) was left out — the release was
     deposited and the next tree still named v1.2.11. A tag newer than the cited deposit and
-    older than this tree is a fold-in that was skipped.
+    older than this tree is a fold-in that was skipped. A tag explicitly recorded in DEPOSIT.md
+    as tag-only (no GitHub release or Zenodo repository archive) is not a skipped deposit.
     """
     prev, v = previous_version(), current_version()
     older, newer = version_tuple(prev), version_tuple(v)
-    skipped = sorted((t for t in released_tags() if older < version_tuple(t) < newer),
+    ignored = tag_only_versions()
+    skipped = sorted((t for t in released_tags()
+                      if older < version_tuple(t) < newer and t not in ignored),
                      key=version_tuple)
     if not skipped:
         return []
