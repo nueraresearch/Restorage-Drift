@@ -1,16 +1,23 @@
-# Restorage Drift v1.3.0
+# Restorage Drift v1.3.1
 
 Theory paper and its companion test protocol. No empirical data.
 
 ## Contents
 
 - `Restorage Drift.md` — the theory paper, source text, 8,963 words.
-- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.3.0`, 19 pp.
+- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.3.1`, 19 pp.
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
-- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.3.0`, 16 pp.
+- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.3.1`, 16 pp.
+- `registration-pack/pairs-v3-replication/` — frozen qwen replication code, inputs, draws and report.
 - Both figures, and the scripts that produce all of it.
 
-The paper's `.pdf` and `.docx` are the `v1.3.0` builds, made from the Markdown at the tag: they carry the 1.3.0 version line and include the revised abstract, the recast Proposition 4 and its corollary, the identification paragraph in §5.9 and the reframed §5.10. S1's pair is the `v1.3.0` build from the amended §2, §6, §7 and §8 source. `python build.py` and `python make_docx.py` reproduce both pairs byte for byte from a clean clone of the tag.
+The paper's `.pdf` and `.docx` are the `v1.3.1` builds, made from the Markdown at the tag: they carry the 1.3.1 version line and include the revised abstract, the recast Proposition 4 and its corollary, the identification paragraph in §5.9 and the reframed §5.10. S1's pair is the `v1.3.1` build from the amended source. `python build.py` and `python make_docx.py` reproduce both pairs byte for byte from a clean clone of the tag.
+
+## What changed in 1.3.1
+
+- Working tree synced with the published v1.3.1 preprint (record 25386527): paper header, PDF and DOCX rebuilt.
+- Version lines and release labels move to `1.3.1`; the quoted paper count is 8,963 words.
+- The frozen qwen replication folder is added to the tree.
 
 ## What changed in 1.3.0
 

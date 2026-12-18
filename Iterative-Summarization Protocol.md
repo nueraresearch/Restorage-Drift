@@ -2,7 +2,7 @@
 
 *Supplementary Material S1 accompanying “Restorage Drift: A Theory of Information State Evolution Under Repeated Compression and Reconstruction.”*
 
-**Version 1.3.0 — 15 December 2026.** Pre-registration draft; no data collected.
+**Version 1.3.1 — 18 December 2026.** Pre-registration draft; no data collected.
 
 ## **1\. What this protocol is for**
 

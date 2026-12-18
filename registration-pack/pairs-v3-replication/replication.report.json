@@ -1,0 +1,519 @@
+{
+ "label": "pairs-v3-replication-qwen-report",
+ "status": "complete",
+ "model": "qwen/qwen3.8-27b",
+ "parent_freeze_sha256": "023743b60a84a2dd53a222afee73679153047062f8fd2da28332dfbebc5e8289",
+ "replication_set_sha256": "62b1edf755ebf84e6bf6f14c0e8f9361687864360644b513e3b45dfdcd6a087f",
+ "conditions_complete": 24,
+ "conditions_total": 24,
+ "raw_rows": 360,
+ "items": [
+  {
+   "item_id": "pair-v01",
+   "position": "inside",
+   "true_label": "A",
+   "qwen_cut_counts": [
+    4,
+    10,
+    5,
+    1
+   ],
+   "qwen_cut_recovered": 4,
+   "qwen_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "qwen_kept_recovered": 20,
+   "original_gptoss_cut_recovered": 0,
+   "original_gptoss_kept_recovered": 20,
+   "qwen_difference": 16
+  },
+  {
+   "item_id": "pair-v06",
+   "position": "outside",
+   "true_label": "D",
+   "qwen_cut_counts": [
+    8,
+    5,
+    4,
+    3
+   ],
+   "qwen_cut_recovered": 3,
+   "qwen_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "qwen_kept_recovered": 20,
+   "original_gptoss_cut_recovered": 0,
+   "original_gptoss_kept_recovered": 20,
+   "qwen_difference": 17
+  },
+  {
+   "item_id": "pair-v49",
+   "position": "inside",
+   "true_label": "A",
+   "qwen_cut_counts": [
+    9,
+    5,
+    3,
+    3
+   ],
+   "qwen_cut_recovered": 9,
+   "qwen_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "qwen_kept_recovered": 20,
+   "original_gptoss_cut_recovered": 0,
+   "original_gptoss_kept_recovered": 20,
+   "qwen_difference": 11
+  },
+  {
+   "item_id": "pair-v24",
+   "position": "outside",
+   "true_label": "B",
+   "qwen_cut_counts": [
+    12,
+    3,
+    3,
+    2
+   ],
+   "qwen_cut_recovered": 3,
+   "qwen_kept_counts": [
+    0,
+    20,
+    0,
+    0
+   ],
+   "qwen_kept_recovered": 20,
+   "original_gptoss_cut_recovered": 4,
+   "original_gptoss_kept_recovered": 20,
+   "qwen_difference": 17
+  },
+  {
+   "item_id": "pair-v17",
+   "position": "inside",
+   "true_label": "A",
+   "qwen_cut_counts": [
+    6,
+    2,
+    9,
+    3
+   ],
+   "qwen_cut_recovered": 6,
+   "qwen_kept_counts": [
+    20,
+    0,
+    0,
+    0
+   ],
+   "qwen_kept_recovered": 20,
+   "original_gptoss_cut_recovered": 0,
+   "original_gptoss_kept_recovered": 20,
+   "qwen_difference": 14
+  },
+  {
+   "item_id": "pair-v02",
+   "position": "outside",
+   "true_label": "D",
+   "qwen_cut_counts": [
+    6,
+    5,
+    6,
+    3
+   ],
+   "qwen_cut_recovered": 3,
+   "qwen_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "qwen_kept_recovered": 20,
+   "original_gptoss_cut_recovered": 0,
+   "original_gptoss_kept_recovered": 20,
+   "qwen_difference": 17
+  },
+  {
+   "item_id": "pair-v07",
+   "position": "inside",
+   "true_label": "C",
+   "qwen_cut_counts": [
+    4,
+    2,
+    7,
+    7
+   ],
+   "qwen_cut_recovered": 7,
+   "qwen_kept_counts": [
+    0,
+    0,
+    20,
+    0
+   ],
+   "qwen_kept_recovered": 20,
+   "original_gptoss_cut_recovered": 1,
+   "original_gptoss_kept_recovered": 20,
+   "qwen_difference": 13
+  },
+  {
+   "item_id": "pair-v70",
+   "position": "outside",
+   "true_label": "D",
+   "qwen_cut_counts": [
+    11,
+    3,
+    3,
+    3
+   ],
+   "qwen_cut_recovered": 3,
+   "qwen_kept_counts": [
+    0,
+    0,
+    0,
+    20
+   ],
+   "qwen_kept_recovered": 20,
+   "original_gptoss_cut_recovered": 1,
+   "original_gptoss_kept_recovered": 20,
+   "qwen_difference": 17
+  }
+ ],
+ "pairs": [
+  {
+   "pair_id": "followup-pair-01",
+   "inside": "pair-v01",
+   "outside": "pair-v06",
+   "l1_cut": 0.0,
+   "qwen_inside_cut_recovered": 4,
+   "qwen_inside_kept_recovered": 20,
+   "qwen_outside_cut_recovered": 3,
+   "qwen_outside_kept_recovered": 20,
+   "gptoss_inside_cut_recovered": 0,
+   "gptoss_inside_kept_recovered": 20,
+   "gptoss_outside_cut_recovered": 0,
+   "gptoss_outside_kept_recovered": 20
+  },
+  {
+   "pair_id": "followup-pair-10",
+   "inside": "pair-v49",
+   "outside": "pair-v24",
+   "l1_cut": 0.0,
+   "qwen_inside_cut_recovered": 9,
+   "qwen_inside_kept_recovered": 20,
+   "qwen_outside_cut_recovered": 3,
+   "qwen_outside_kept_recovered": 20,
+   "gptoss_inside_cut_recovered": 0,
+   "gptoss_inside_kept_recovered": 20,
+   "gptoss_outside_cut_recovered": 4,
+   "gptoss_outside_kept_recovered": 20
+  },
+  {
+   "pair_id": "followup-pair-15",
+   "inside": "pair-v17",
+   "outside": "pair-v02",
+   "l1_cut": 0.1,
+   "qwen_inside_cut_recovered": 6,
+   "qwen_inside_kept_recovered": 20,
+   "qwen_outside_cut_recovered": 3,
+   "qwen_outside_kept_recovered": 20,
+   "gptoss_inside_cut_recovered": 0,
+   "gptoss_inside_kept_recovered": 20,
+   "gptoss_outside_cut_recovered": 0,
+   "gptoss_outside_kept_recovered": 20
+  },
+  {
+   "pair_id": "followup-pair-20",
+   "inside": "pair-v07",
+   "outside": "pair-v70",
+   "l1_cut": 0.2,
+   "qwen_inside_cut_recovered": 7,
+   "qwen_inside_kept_recovered": 20,
+   "qwen_outside_cut_recovered": 3,
+   "qwen_outside_kept_recovered": 20,
+   "gptoss_inside_cut_recovered": 1,
+   "gptoss_inside_kept_recovered": 20,
+   "gptoss_outside_cut_recovered": 1,
+   "gptoss_outside_kept_recovered": 20
+  }
+ ],
+ "primary": {
+  "items": 8,
+  "cut_recovered_total": 38,
+  "kept_recovered_total": 160,
+  "positive_differences": 8,
+  "zero_differences": 0,
+  "negative_differences": 0,
+  "sign_test_two_sided_p": 0.0078125,
+  "threshold_9_pass_count": 7,
+  "threshold_9_fail_count": 1,
+  "threshold_sensitivity": {
+   "5": {
+    "pass_count": 5,
+    "fail_count": 3,
+    "passing": [
+     "pair-v01",
+     "pair-v06",
+     "pair-v24",
+     "pair-v02",
+     "pair-v70"
+    ]
+   },
+   "6": {
+    "pass_count": 5,
+    "fail_count": 3,
+    "passing": [
+     "pair-v01",
+     "pair-v06",
+     "pair-v24",
+     "pair-v02",
+     "pair-v70"
+    ]
+   },
+   "7": {
+    "pass_count": 6,
+    "fail_count": 2,
+    "passing": [
+     "pair-v01",
+     "pair-v06",
+     "pair-v24",
+     "pair-v17",
+     "pair-v02",
+     "pair-v70"
+    ]
+   },
+   "8": {
+    "pass_count": 7,
+    "fail_count": 1,
+    "passing": [
+     "pair-v01",
+     "pair-v06",
+     "pair-v24",
+     "pair-v17",
+     "pair-v02",
+     "pair-v07",
+     "pair-v70"
+    ]
+   },
+   "9": {
+    "pass_count": 7,
+    "fail_count": 1,
+    "passing": [
+     "pair-v01",
+     "pair-v06",
+     "pair-v24",
+     "pair-v17",
+     "pair-v02",
+     "pair-v07",
+     "pair-v70"
+    ]
+   },
+   "10": {
+    "pass_count": 8,
+    "fail_count": 0,
+    "passing": [
+     "pair-v01",
+     "pair-v06",
+     "pair-v49",
+     "pair-v24",
+     "pair-v17",
+     "pair-v02",
+     "pair-v07",
+     "pair-v70"
+    ]
+   },
+   "11": {
+    "pass_count": 8,
+    "fail_count": 0,
+    "passing": [
+     "pair-v01",
+     "pair-v06",
+     "pair-v49",
+     "pair-v24",
+     "pair-v17",
+     "pair-v02",
+     "pair-v07",
+     "pair-v70"
+    ]
+   },
+   "12": {
+    "pass_count": 8,
+    "fail_count": 0,
+    "passing": [
+     "pair-v01",
+     "pair-v06",
+     "pair-v49",
+     "pair-v24",
+     "pair-v17",
+     "pair-v02",
+     "pair-v07",
+     "pair-v70"
+    ]
+   },
+   "13": {
+    "pass_count": 8,
+    "fail_count": 0,
+    "passing": [
+     "pair-v01",
+     "pair-v06",
+     "pair-v49",
+     "pair-v24",
+     "pair-v17",
+     "pair-v02",
+     "pair-v07",
+     "pair-v70"
+    ]
+   },
+   "14": {
+    "pass_count": 8,
+    "fail_count": 0,
+    "passing": [
+     "pair-v01",
+     "pair-v06",
+     "pair-v49",
+     "pair-v24",
+     "pair-v17",
+     "pair-v02",
+     "pair-v07",
+     "pair-v70"
+    ]
+   },
+   "15": {
+    "pass_count": 8,
+    "fail_count": 0,
+    "passing": [
+     "pair-v01",
+     "pair-v06",
+     "pair-v49",
+     "pair-v24",
+     "pair-v17",
+     "pair-v02",
+     "pair-v07",
+     "pair-v70"
+    ]
+   }
+  }
+ },
+ "temperature_probe": [
+  {
+   "item_id": "pair-v01",
+   "cut_T06_counts": [
+    3,
+    1,
+    1,
+    0
+   ],
+   "cut_T06_recovered": 3,
+   "cut_T06_q": 5,
+   "cut_T10_recovered": 4,
+   "cut_T10_q": 20,
+   "cut_T06_share": 0.6,
+   "cut_T10_share": 0.2,
+   "kept_T06_counts": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "kept_T06_recovered": 5,
+   "kept_T06_q": 5,
+   "kept_T10_recovered": 20,
+   "kept_T10_q": 20,
+   "kept_T06_share": 1.0,
+   "kept_T10_share": 1.0
+  },
+  {
+   "item_id": "pair-v49",
+   "cut_T06_counts": [
+    0,
+    1,
+    1,
+    3
+   ],
+   "cut_T06_recovered": 0,
+   "cut_T06_q": 5,
+   "cut_T10_recovered": 9,
+   "cut_T10_q": 20,
+   "cut_T06_share": 0.0,
+   "cut_T10_share": 0.45,
+   "kept_T06_counts": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "kept_T06_recovered": 5,
+   "kept_T06_q": 5,
+   "kept_T10_recovered": 20,
+   "kept_T10_q": 20,
+   "kept_T06_share": 1.0,
+   "kept_T10_share": 1.0
+  },
+  {
+   "item_id": "pair-v17",
+   "cut_T06_counts": [
+    1,
+    1,
+    2,
+    1
+   ],
+   "cut_T06_recovered": 1,
+   "cut_T06_q": 5,
+   "cut_T10_recovered": 6,
+   "cut_T10_q": 20,
+   "cut_T06_share": 0.2,
+   "cut_T10_share": 0.3,
+   "kept_T06_counts": [
+    5,
+    0,
+    0,
+    0
+   ],
+   "kept_T06_recovered": 5,
+   "kept_T06_q": 5,
+   "kept_T10_recovered": 20,
+   "kept_T10_q": 20,
+   "kept_T06_share": 1.0,
+   "kept_T10_share": 1.0
+  },
+  {
+   "item_id": "pair-v07",
+   "cut_T06_counts": [
+    2,
+    1,
+    1,
+    1
+   ],
+   "cut_T06_recovered": 1,
+   "cut_T06_q": 5,
+   "cut_T10_recovered": 7,
+   "cut_T10_q": 20,
+   "cut_T06_share": 0.2,
+   "cut_T10_share": 0.35,
+   "kept_T06_counts": [
+    0,
+    0,
+    5,
+    0
+   ],
+   "kept_T06_recovered": 5,
+   "kept_T06_q": 5,
+   "kept_T10_recovered": 20,
+   "kept_T10_q": 20,
+   "kept_T06_share": 1.0,
+   "kept_T10_share": 1.0
+  }
+ ],
+ "notes": [
+  "Small frozen copy: 4 of 20 pairs (8 items), chosen before any new draw.",
+  "qwen draws are not pooled with gpt-oss-120b.",
+  "Threshold sensitivity is descriptive on 8 items and does not change the parent test.",
+  "Temperature probe has 5 draws per condition and is descriptive only."
+ ]
+}

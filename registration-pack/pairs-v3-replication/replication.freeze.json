@@ -1,0 +1,99 @@
+{
+ "label": "pairs-v3-replication-qwen",
+ "created_utc": "2026-12-18T14:15:16Z",
+ "parent_freeze": {
+  "file": "pairs.followup.freeze.json",
+  "sha256": "023743b60a84a2dd53a222afee73679153047062f8fd2da28332dfbebc5e8289"
+ },
+ "parent_report": {
+  "file": "pairs.followup.report.json",
+  "sha256": "97e9f6cbca4fad4d8c29a819438643de90bda82bbcfec291e56c7983e7b01c32"
+ },
+ "source_items": {
+  "file": "items.pairs.followup.jsonl",
+  "sha256": "0ff45c5f75e333c020873cdd32eecf82c52298dfb4c354358c9cd177b73db0b1"
+ },
+ "replication_items": {
+  "file": "items.qwen.replication.jsonl",
+  "sha256": "62b1edf755ebf84e6bf6f14c0e8f9361687864360644b513e3b45dfdcd6a087f",
+  "items": 8,
+  "pairs": 4
+ },
+ "selection_rule": "four frozen pairs spanning L1 0.0 to 0.2, including followup-pair-10 and followup-pair-20 with cut recoveries; fixed before any new draw",
+ "selected_pairs": [
+  {
+   "pair_id": "followup-pair-01",
+   "inside": "pair-v01",
+   "outside": "pair-v06",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "outside_cut_recovered": 0
+  },
+  {
+   "pair_id": "followup-pair-10",
+   "inside": "pair-v49",
+   "outside": "pair-v24",
+   "l1_cut": 0.0,
+   "inside_cut_recovered": 0,
+   "outside_cut_recovered": 4
+  },
+  {
+   "pair_id": "followup-pair-15",
+   "inside": "pair-v17",
+   "outside": "pair-v02",
+   "l1_cut": 0.1,
+   "inside_cut_recovered": 0,
+   "outside_cut_recovered": 0
+  },
+  {
+   "pair_id": "followup-pair-20",
+   "inside": "pair-v07",
+   "outside": "pair-v70",
+   "l1_cut": 0.2,
+   "inside_cut_recovered": 1,
+   "outside_cut_recovered": 1
+  }
+ ],
+ "phases": [
+  "cut",
+  "kept"
+ ],
+ "draws_per_item_phase": 20,
+ "primary_conditions": 16,
+ "primary_calls": 320,
+ "temperature_probe": {
+  "items": [
+   "pair-v01",
+   "pair-v49",
+   "pair-v17",
+   "pair-v07"
+  ],
+  "phases": [
+   "cut",
+   "kept"
+  ],
+  "draws_per_condition": 5,
+  "temperature": 0.6,
+  "calls": 40,
+  "use": "descriptive only; too few draws for a threshold verdict"
+ },
+ "model": "qwen/qwen3.8-27b",
+ "temperature": 1.0,
+ "max_tokens": 64,
+ "prompt": "same as run_pairs.py prompt_for: variant text + probe + four labelled candidate texts + 'Answer with one letter, A, B, C or D.'",
+ "analysis_plan": {
+  "cut_rule": "item passes when target recovered fewer than 9 times in 20 draws",
+  "threshold_sensitivity": "recompute cut pass/fail at thresholds 5..15 of 20",
+  "paired_test": "sign test on kept minus cut recovery differences for the 8 items",
+  "temperature_check": "compare target share in the 5-draw T=0.6 probe with the 20-draw T=1.0 primary draws; descriptive only",
+  "no_pooling": "qwen draws are not pooled with gpt-oss-120b"
+ },
+ "quota": "4 Groq keys x 100 requests/day; 360 calls planned (90 per key max)",
+ "no_new_draw_before_freeze": true,
+ "files": {
+  "make_replication.py": "0f051f16c1c5e7d645e3896aad7c85b3ee5eb7ab39a865e6100e0bb10ef099d9",
+  "run_sequential.py": "6ca5ce1d7f0e49a214444f613591d18fcacbc1d7093b86ae10d1daf5064fd3d6"
+ },
+ "note": "runner hash updated after failed 429 requests before any draw was recorded; User-Agent added and max_tokens reduced to 64",
+ "runner": "run_sequential.py"
+}

@@ -1,0 +1,139 @@
+calls 20 used [5, 5, 5, 5]
+done pair-v01::cut::T1.0 4 used [5, 5, 5, 5]
+calls 40 used [10, 10, 10, 10]
+done pair-v01::kept::T1.0 20 used [10, 10, 10, 10]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 60 used [15, 15, 15, 15]
+done pair-v06::cut::T1.0 3 used [15, 15, 15, 15]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 80 used [20, 20, 20, 20]
+done pair-v06::kept::T1.0 20 used [20, 20, 20, 20]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 100 used [25, 25, 25, 25]
+done pair-v49::cut::T1.0 9 used [25, 25, 25, 25]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 120 used [30, 30, 30, 30]
+done pair-v49::kept::T1.0 20 used [30, 30, 30, 30]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 140 used [35, 35, 35, 35]
+done pair-v24::cut::T1.0 3 used [35, 35, 35, 35]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v01::cut::T1.0 4 used [0, 0, 0, 0]
+done pair-v01::kept::T1.0 20 used [0, 0, 0, 0]
+done pair-v06::cut::T1.0 3 used [0, 0, 0, 0]
+done pair-v06::kept::T1.0 20 used [0, 0, 0, 0]
+done pair-v49::cut::T1.0 9 used [0, 0, 0, 0]
+done pair-v49::kept::T1.0 20 used [0, 0, 0, 0]
+done pair-v24::cut::T1.0 3 used [0, 0, 0, 0]
+done pair-v24::kept::T1.0 20 used [2, 2, 2, 2]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 20 used [5, 5, 5, 5]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v17::cut::T1.0 6 used [7, 7, 7, 7]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 40 used [10, 10, 10, 10]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v17::kept::T1.0 20 used [12, 12, 12, 12]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 60 used [15, 15, 15, 15]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v02::cut::T1.0 3 used [17, 17, 17, 17]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 80 used [20, 20, 20, 20]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v02::kept::T1.0 20 used [22, 22, 22, 22]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 100 used [25, 25, 25, 25]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v07::cut::T1.0 7 used [27, 27, 27, 27]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 120 used [30, 30, 30, 30]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v07::kept::T1.0 20 used [32, 32, 32, 32]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v01::cut::T1.0 4 used [0, 0, 0, 0]
+done pair-v01::kept::T1.0 20 used [0, 0, 0, 0]
+done pair-v06::cut::T1.0 3 used [0, 0, 0, 0]
+done pair-v06::kept::T1.0 20 used [0, 0, 0, 0]
+done pair-v49::cut::T1.0 9 used [0, 0, 0, 0]
+done pair-v49::kept::T1.0 20 used [0, 0, 0, 0]
+done pair-v24::cut::T1.0 3 used [0, 0, 0, 0]
+done pair-v24::kept::T1.0 20 used [0, 0, 0, 0]
+done pair-v17::cut::T1.0 6 used [0, 0, 0, 0]
+done pair-v17::kept::T1.0 20 used [0, 0, 0, 0]
+done pair-v02::cut::T1.0 3 used [0, 0, 0, 0]
+done pair-v02::kept::T1.0 20 used [0, 0, 0, 0]
+done pair-v07::cut::T1.0 7 used [0, 0, 0, 0]
+done pair-v07::kept::T1.0 20 used [0, 0, 0, 0]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v70::cut::T1.0 3 used [4, 4, 4, 4]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 20 used [5, 5, 5, 5]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v70::kept::T1.0 20 used [9, 9, 9, 9]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 40 used [10, 10, 10, 10]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v01::cut::T0.6 3 used [11, 10, 10, 10]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v01::kept::T0.6 5 used [12, 12, 11, 11]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v49::cut::T0.6 0 used [13, 13, 13, 12]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v49::kept::T0.6 5 used [14, 14, 14, 14]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+calls 60 used [15, 15, 15, 15]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v17::cut::T0.6 1 used [16, 15, 15, 15]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v17::kept::T0.6 5 used [17, 17, 16, 16]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v07::cut::T0.6 1 used [18, 18, 18, 17]
+429 backoff 7.0 {"error":{"message":"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m90j2y7aes8sggz41b7r0rwq` service tier `on_demand` on requests per m
+done pair-v07::kept::T0.6 5 used [19, 19, 19, 19]
+finished 24 / 24 used [19, 19, 19, 19]

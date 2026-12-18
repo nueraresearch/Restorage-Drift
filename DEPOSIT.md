@@ -7,28 +7,28 @@ rather than against a page that may have been cached.
 ## The source archive
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
-without anything untracked or ignored. This release's tree is **28 files,
-2,092,949 bytes**:
+without anything untracked or ignored. This release's tree is **90 files,
+3,383,906 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `.gitattributes` | 114 | `95c07fd72d298e7f3cc311f360dda0095f4ebda1832749c2db46fe7cd53b84a6` |
 | `.gitignore` | 474 | `9d11f25fe027ba4e443c67e01b2262a25fd09767a2afbfff73622521b84e0c83` |
-| `.zenodo.json` | 3,301 | `6d8d382f0671581ba2a7bdb067a1d312610181394aee6fe64aab1b5ecf29fdab` |
+| `.zenodo.json` | 3,301 | `88e39bc6589e24e78e049e9d745b50d34fd2a0932563673d5ff58557566551a9` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 74,661 | `fa60d433c6fb57abbb3bbc41b64c120b60f57efd730db786b3013334d2602d46` |
+| `CHANGELOG.md` | 75,074 | `b44d9f600289b78c9447e6baf7d0355191e53cc52bdb629b72c320399e929ca7` |
 | `DECISIONS.md` | 9,313 | `afcc7dc6547565813a2c6c95d1011415973ce77d49f0dffa9e35e44ca56c26c6` |
-| `DEPOSIT.md` | 15,963 | — |
-| `Iterative-Summarization Protocol.docx` | 40,025 | `afc4da0a2bd7832b549601dc67cf316b0906d434214cb7a8fcc5133162c7ea77` |
-| `Iterative-Summarization Protocol.md` | 61,638 | `1939b2db14a30622ba42e143bda4ba10ba343640651520a4a808091c18b4eeee` |
-| `Iterative-Summarization Protocol.pdf` | 272,752 | `37c52c2e92262d6d14050c7fb2be22979d0d33cf83b523c61883ba497300bbd8` |
+| `DEPOSIT.md` | 24,198 | — |
+| `Iterative-Summarization Protocol.docx` | 40,025 | `7df8d12e6ae8443d841183cbdb555ddcdf89f776a7a928c90edc66621ff3fbf8` |
+| `Iterative-Summarization Protocol.md` | 61,638 | `aa4f2978277ee0a0103e33100b9012c6574b8afc599732c7994afea4b1048519` |
+| `Iterative-Summarization Protocol.pdf` | 272,934 | `c537450266f11503b2719391a035792c9c3834cb49c032c6f2aad5bfccc57733` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
-| `README.md` | 19,920 | `746a134687717a4a856781c7fd759d70f70ed92ffd76eb19db0f4593b3a6e423` |
-| `RELEASE_NOTES.md` | 18,806 | `a89d07fb9d6971500912c1c5ec8ec926431e390c5b0042e767c7c2120f6d1976` |
+| `README.md` | 20,089 | `55ea263ed3eed9a58becf9d8c04e41acc81e6653128228545a5c4298d08369be` |
+| `RELEASE_NOTES.md` | 19,161 | `bb390a8bb09507d4429c2006b7d20319ce67dd4a2e94f5278ebc9511a209092b` |
 | `RELEASING.md` | 6,953 | `13f9e1df4e12c16fbca5cab1ccc2b951d89935ec4c804eb224646c8b93ef3010` |
-| `Restorage Drift.docx` | 327,207 | `1d72b18da2cc3f4b67f0b854224b023ef98438f01bf2fd25c9cc6fd46716c9e0` |
-| `Restorage Drift.md` | 61,309 | `b9e8444db194c03f619cbbf8a6d751ef145eca0c52c1e677f7e7a5314628de16` |
-| `Restorage Drift.pdf` | 646,077 | `cca32db1d44164a085f2d61439da4d679f103229baeb7fd14921670c8289a38f` |
+| `Restorage Drift.docx` | 327,716 | `8101138b59562f9da2ed27b1b02c08c66f5664b42f4d6aaff543edbcd0b8ed90` |
+| `Restorage Drift.md` | 62,974 | `650fb2c3be1a613967ded3b2922f6061b4931e66f806c87886cfeccc11b10b4d` |
+| `Restorage Drift.pdf` | 647,518 | `c10e918959736e90351b491edcb669f43b6de1c3e2debb0dcd06a826986f8f24` |
 | `build.py` | 11,591 | `919c456164e61b44683bbfe8e48f5e252c788a14be61b2d77954f1c091523f10` |
 | `check_thresholds.py` | 112,145 | `b9d7d116c1561e9b33286c2b4681295e309088ef3a55b7863d6c057d5fbec722` |
 | `fig-header.tex` | 200 | `ae7a1117341dda5f45d2bc8c81b400afc9f0f9716598d2c08d5924fbeb97420f` |
@@ -36,22 +36,84 @@ without anything untracked or ignored. This release's tree is **28 files,
 | `figures/fig2-drift.png` | 190,526 | `0e081be4b901d6768395b52d2b21e83604f21c6401f2a3967f766bedc0b562c1` |
 | `figures/make_figures.py` | 12,184 | `0385928b54f87c100805dabfa0c5ebfd73dd4771ba28d5a66c488821c4b2d211` |
 | `make_docx.py` | 7,829 | `da46066aabd2f9396aa38ad6c9eee4ac9bb26a9867f6c357d64fcbcd44f3f98e` |
-| `release.py` | 32,394 | `0960a044e6c1c2e438e9f7657bfcd6014281ddfadd3bd5009af489eb05be90e4` |
+| `registration-pack/pairs-v3-replication/analyse_replication.py` | 9,715 | `8fbfd6bf16ec2cae4fa784ecf3f59837a28570efacc678adce121c86aac6106d` |
+| `registration-pack/pairs-v3-replication/items.qwen.replication.jsonl` | 11,377 | `62b1edf755ebf84e6bf6f14c0e8f9361687864360644b513e3b45dfdcd6a087f` |
+| `registration-pack/pairs-v3-replication/make_replication.py` | 4,741 | `0f051f16c1c5e7d645e3896aad7c85b3ee5eb7ab39a865e6100e0bb10ef099d9` |
+| `registration-pack/pairs-v3-replication/replication.freeze.json` | 3,102 | `863091f28f1c03f290d5dcae4604e336a8fb0be7fc2c66daa36f950c3efe32ac` |
+| `registration-pack/pairs-v3-replication/replication.raw.jsonl` | 48,004 | `54852a0c4ae92e1b4944c5ccde7e2cfc30e31373f661fda0295691c19263f5da` |
+| `registration-pack/pairs-v3-replication/replication.report.json` | 9,544 | `e6d5399bbc323c03fe81e4750e935239b456f7b2453199dec5027a3cd61b42e6` |
+| `registration-pack/pairs-v3-replication/replication.work.json` | 9,973 | `299d8124c02f533b30a25967d2919095359bf1ada073a5ef4e5f60b05f8e3bce` |
+| `registration-pack/pairs-v3-replication/run_sequential.log` | 16,298 | `01bc947ea9b504225871d107c02c5548e6e7214a670f4b34119f9feb6f758d15` |
+| `registration-pack/pairs-v3-replication/run_sequential.py` | 6,303 | `6ca5ce1d7f0e49a214444f613591d18fcacbc1d7093b86ae10d1daf5064fd3d6` |
+| `release.py` | 33,236 | `4f1c33c1c0208c85c99467f8e88bb8b6c2a8919dd9338d64808ad1ccd5e8873a` |
+| `review-packs/README.md` | 455 | `9e69376cc8bee97f28c3c0b551292c84c64cabdaa2780dc7a0531b2ae594173f` |
+| `review-packs/first-paper-erratum/PACK-MANIFEST.json` | 7,434 | `e71d659759dfd44d3ee27b7ff32a87de869165de202f1583702c37526dfb127a` |
+| `review-packs/first-paper-erratum/README.md` | 2,724 | `9cd5dc6c8cad3648a8e33db9a3dcff8faeef24156239b1a82ae2c20ebbd20e2b` |
+| `review-packs/first-paper-erratum/core/CORRECTION-NOTE.md` | 6,271 | `ab5d66f33e4a19fb27b196769692657c3c6b9fc5c970b3aa52ee098cd12e0223` |
+| `review-packs/first-paper-erratum/core/OUTSIDE-REVIEW-CHECKLIST.md` | 2,707 | `bdce39a6e827b51ce61d0042a0436d2be33e33adc82c57b92718e020167cff95` |
+| `review-packs/first-paper-erratum/core/OUTSIDE-REVIEW-INVITATION.md` | 2,525 | `aa8e12ca0e6797a21ac08011a892dbdd2644095e251e7521c4c7146abb8eb031` |
+| `review-packs/first-paper-erratum/core/REVIEW-BRIEF.md` | 3,241 | `1a675c7a5557627b6794eff2e4b15173e753adc4dd1584b65d9e4f1087766da5` |
+| `review-packs/first-paper-erratum/core/pairs.v3.corrected.report.json` | 48,575 | `d8f9d710498609482eb1bbaac8ea531afead64ef9821cd4486a9494500f7e5bc` |
+| `review-packs/first-paper-erratum/core/pairs.v3.report.json` | 22,301 | `1e0000e1684b8c531a34062d7acf5b2d70a2ea92d0b72312b204c9363b0e6289` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/MANIFEST.json` | 6,709 | `ec53752b44d881d10bcc81da1ad6538fc49dec2a2f694678d95e1c5dd4c7ad32` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/MANIFEST.sha256` | 80 | `b74efb1ebc2b76cebdd418cf37d0954644804a4e46139755845d578661a44041` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/analyse_pairs.py` | 7,806 | `29d7e6b3ce508ef9482843726bce7935416c976ec9efd8a45984572e57f5c3c5` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/items.pairs.v3.jsonl` | 114,173 | `fc4b3a2a60f866750837b7ffa29ab1fd0ea8beb85e5b6099dff8cc18d459e1a3` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/items.pairs.v3.manifest.json` | 771 | `6e0fcafec5c2a72199d324e7752f870f1dab16eebfef14ae74ac1ba4ae7b13d2` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/make_pairs_set.py` | 9,256 | `bb4c3db034085a2a50922d4eaf5a5aa00490e8e6f61cc6e16dd957cf11395cf3` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/pairs.v3.freeze.json` | 1,784 | `e812f5752950c1944ae45362726d6e31ab22eec2eb52157d2bb6876e3a4f1e1e` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/pairs.v3.label-corrections.json` | 9,831 | `ebb8f57fe8762ae2dfdcd03bc0ab8d70e4924ca6c2e702206a7e30f92084c601` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/pairs.v3.raw.jsonl` | 266,360 | `c18271e5356e9dd3a91adfc45136c6432366677f09bd0b8a6a56613a2a2bcc70` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/pairs.v3.report.json` | 22,301 | `1e0000e1684b8c531a34062d7acf5b2d70a2ea92d0b72312b204c9363b0e6289` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/pairs.v3.work.json` | 51,808 | `73eab5a885c0d3ae638e9e9e7eb621f05771dbbf1645ecdf37573a56d86be825` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/register_pairs.py` | 3,644 | `4821b27dd613eb434be5194170f6b9d04e629367db3821bffe4ea2451739fae3` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/rescore_pairs_v3.py` | 11,362 | `d0d31c0433289a38170c0ed4e66d36bcf6bac31b7ead55843e06eafbd84f8b82` |
+| `review-packs/first-paper-erratum/reference/erratum-25254730/run_pairs.py` | 8,166 | `53c5ba2b1fe9db2336cb4b7501e26110b521ecad846b4e9e154d664a7d41c547` |
+| `review-packs/first-paper-erratum/reference/original-record-25252400/analyse_pairs.py` | 7,806 | `29d7e6b3ce508ef9482843726bce7935416c976ec9efd8a45984572e57f5c3c5` |
+| `review-packs/first-paper-erratum/reference/original-record-25252400/items.pairs.v3.jsonl` | 114,173 | `fc4b3a2a60f866750837b7ffa29ab1fd0ea8beb85e5b6099dff8cc18d459e1a3` |
+| `review-packs/first-paper-erratum/reference/original-record-25252400/items.pairs.v3.manifest.json` | 771 | `6e0fcafec5c2a72199d324e7752f870f1dab16eebfef14ae74ac1ba4ae7b13d2` |
+| `review-packs/first-paper-erratum/reference/original-record-25252400/make_pairs_set.py` | 8,562 | `3f45b593da88d5538700cface5eb97e52da779b6b90c56c8ae1a3546dabc231d` |
+| `review-packs/first-paper-erratum/reference/original-record-25252400/pairs.v3.freeze.json` | 1,784 | `e812f5752950c1944ae45362726d6e31ab22eec2eb52157d2bb6876e3a4f1e1e` |
+| `review-packs/first-paper-erratum/reference/original-record-25252400/pairs.v3.raw.jsonl` | 266,360 | `c18271e5356e9dd3a91adfc45136c6432366677f09bd0b8a6a56613a2a2bcc70` |
+| `review-packs/first-paper-erratum/reference/original-record-25252400/pairs.v3.work.json` | 51,808 | `73eab5a885c0d3ae638e9e9e7eb621f05771dbbf1645ecdf37573a56d86be825` |
+| `review-packs/first-paper-erratum/reference/original-record-25252400/register_pairs.py` | 3,644 | `4821b27dd613eb434be5194170f6b9d04e629367db3821bffe4ea2451739fae3` |
+| `review-packs/first-paper-erratum/reference/original-record-25252400/run_pairs.py` | 8,166 | `53c5ba2b1fe9db2336cb4b7501e26110b521ecad846b4e9e154d664a7d41c547` |
+| `review-packs/followup/EMAIL-SEND-LOG.md` | 2,682 | `161578caeb5bc6699383c981148201887c7b6eef7cee4f1f44177748bfd54a99` |
+| `review-packs/followup/FOLLOWUP-DECISION.md` | 468 | `f0a508b6ffa27a8afcf34544b3d7a526a9dd95ba0cebc9d2e818a7c60200114a` |
+| `review-packs/followup/IDENTIFICATION-LIMIT.md` | 3,851 | `bcf9078c8fec1e7cfca9b34158bdc0a42b1bfeec4e67e3a45fae7871ff977009` |
+| `review-packs/followup/LATER-REVIEWER-NOTE.md` | 874 | `434eed2446e8f1569d10a658cefa1bdd4ccc945ad5f5e68bc981d990f35882ae` |
+| `review-packs/followup/NEW-REVIEWERS-20.md` | 7,239 | `728817bc0f8b85fc70892a8e52abdcf8ffd8026935f3c570727e2648939a528a` |
+| `review-packs/followup/OPEN-CHAIN-DATA.md` | 1,720 | `4b0cc08b788745e24b328795bc31cc6bce1f442afd5e767b7f9bf022ec56983c` |
+| `review-packs/followup/OUTSIDE-REVIEW-CHECKLIST.md` | 2,870 | `a295865e869d4c496d96f492dd8b4657439b5fed33dfddf1a8414df6228731f7` |
+| `review-packs/followup/OUTSIDE-REVIEW-INVITATION.md` | 1,532 | `b86b5da039f34ef513daa68518448d78352001faf9dfdd7bb0c28c67ac16a4de` |
+| `review-packs/followup/PREPRINT.md` | 1,149 | `1409160895394161310abd7f9b24fd2768a259b26ca1d0b11f528ef90cfd87c2` |
+| `review-packs/followup/README.md` | 2,495 | `0fbe7a3e342e07358329c64d78e39d204b7c15b64e828a2ee197a136fdccdec7` |
+| `review-packs/followup/RELAX-ASSUMPTIONS.md` | 3,141 | `e7a1872c4986bbdd63ace6d40331279de45a9a83ba3f25c8fbed5d7e8df033c0` |
+| `review-packs/followup/REPLICATION-QWEN.md` | 2,336 | `5cd5e186e910840567f835d563cdf43baa8b1d0f2bb0ac34f95b06a1ac4e5c13` |
+| `review-packs/followup/REVIEWER-REPLIES.md` | 1,099 | `da7219c65cbe388c5cdee57603760f0893414aa8f91351d50e957b100229148b` |
+| `review-packs/followup/THEORY-BRIEF.md` | 1,507 | `191023606d0661fb3b4f28bc1143720104923c7a0c063534c8ef1da2cc7592ff` |
+| `review-packs/followup/THEORY-PAPER-REVISION.md` | 827 | `961c3339231b36b4f80d45dda58781734a007af61e016434017f2024666267fb` |
+| `review-packs/followup/UNUSED-PAIRED-DATA.md` | 2,279 | `ea3dfaf4a18f79d7adc5e64ae9025aedc7dc24888426d06c4b0ba5eeb9269adb` |
+| `review-packs/followup/build_emails.py` | 5,877 | `9668455d1b66827200052daea7719ba584cfec6ee0aa584ad1b29f8b60a34e92` |
+| `review-packs/followup/core/FOLLOWUP-REPORT.md` | 9,296 | `9f1d4e2f5027776a71cdce5662785ace46dadd92b391dff2fcbce0b8be1c39a4` |
+| `review-packs/followup/core/followup.report.metadata.json` | 4,644 | `1ff283ff0e3020e471ca5a1fd40190739997e103a4e63eed0ae5fd3e9c3e82e0` |
+| `review-packs/followup/core/pairs.followup.report.json` | 26,723 | `97e9f6cbca4fad4d8c29a819438643de90bda82bbcfec291e56c7983e7b01c32` |
+| `scripts/check-author.py` | 2,122 | `40c1654d4443db8d2b20dfdad377d874b9a25b93f3586aa04ca1982699da8a8f` |
 | `simulation.py` | 13,765 | `c6f688594e1abedfd1c3f1d75b560c75c709ed0ca502403bd038759e366b8986` |
 | `tests/mutation_check.py` | 28,622 | `91922d13e7da2ed6df7efa60aad90c94ab0974e324e2cc5195fb98bc39d143d9` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **2,092,949** | |
+| **Total** | **3,383,906** | |
 
 Reproduce the count and the total:
 
 ```sh
-git ls-tree -r --long v1.3.0 | awk '{n++; s+=$4} END {print n, s}'
+git ls-tree -r --long v1.3.1 | awk '{n++; s+=$4} END {print n, s}'
 ```
 
 Each row's SHA-256 is the digest of that file as served in the archive, so the table is a
-manifest of the deposit and not only a byte count. `check_thresholds.py` hashes every file at tag `v1.3.0` and compares it with its row, which needs no network; `python
+manifest of the deposit and not only a byte count. `check_thresholds.py` hashes every file at tag `v1.3.1` and compares it with its row, which needs no network; `python
 check_thresholds.py --archive` adds the served file itself, checking its MD5 against the
-record's and comparing all 28 members with these same rows. A clone that does not hold the
+record's and comparing all 90 members with these same rows. A clone that does not hold the
 tag fails the check instead of passing without a comparison — shallow checkouts are the case
 that matters — and `--no-archive` is the explicit way to say the comparison is not being
 made, which the output then reports.
@@ -66,14 +128,14 @@ a commit and a measurement per pass — until the row and the tag agree.
 The table above was pre-filled from the working tree: every other row was read from the
 files, and this file's own row was solved to its fixed point locally, so the row and the
 tree agree as written. The tag remains. Once the tree is committed and tagged,
-`--inventory v1.2.12` prints the same block, `--verify` holds a pasted copy to the tag
-before anything moves, and the plain checker prints `archive: 28 members match v1.3.0`.
+`--inventory v1.3.1` prints the same block, `--verify` holds a pasted copy to the tag
+before anything moves, and the plain checker prints `archive: 90 members match v1.3.1`.
 
 For a new deposit the inventory is not written by hand. `python release.py prep --version X`
 builds the tree, turns the staged index into a tree object with `git write-tree`, and emits the
 block above from that object — no provisional tag, no amend, no tag move. Its own row is solved
 to a fixed point, and `release.py tag` then commits, tags and runs this checker at the tag.
-`--inventory v1.2.12 --verify` still answers the same question by hand, by pasting the block into
+`--inventory v1.3.1 --verify` still answers the same question by hand, by pasting the block into
 a copy of this file in memory and holding the copy to the tag, so a failing paste is seen without
 committing or moving anything.
 
@@ -102,8 +164,8 @@ The exclusion was checked against the Git index, not against the ignore rules. A
 added, so it cannot certify absence; these commands can:
 
 ```sh
-git ls-tree -r --name-only v1.2.12 | grep -icE 'study\.(md|pdf|docx)|registration fields|registration-pack/'
-git ls-tree -r --name-only v1.2.12 | grep -icE '\.(aux|log|out|toc|synctex\.gz|pyc)$|__pycache__|\.tmp_'
+git ls-tree -r --name-only v1.3.1 | grep -icE 'study\.(md|pdf|docx)|registration fields|registration-pack/'
+git ls-tree -r --name-only v1.3.1 | grep -icE '\.(aux|log|out|toc|synctex\.gz|pyc)$|__pycache__|\.tmp_'
 git ls-files --others --exclude-standard
 ```
 
@@ -167,7 +229,7 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.3.0`; the deposit it comes from is `v1.3.0`, record 25247102, whose members are byte-identical to the files at the `v1.3.0` tag. The paper's rewritten abstract, its §2–§7 revisions and new §5.10; S1's §2, §6 and §8, which state the parsed-denominator policy, the 60% parsed floor, the probe audit trail and the run-level refusal monitor; three probe-policy decisions and the 10,000-word limit in `DECISIONS.md`; `release.py`'s check for a deposit newer than the cited one, with its row in `RELEASING.md`; and the records that quote these — `README.md`, `RELEASE_NOTES.md`, `CHANGELOG.md` and this file — are all carried by the `v1.3.0` deposit. The counts stand: the paper at 8,000 words and S1 at 10,634, both rebuilt at `v1.3.0`. Earlier deposits, including `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
+This tree is `v1.3.1`; the deposit it comes from is `v1.3.0`, record 25247102, whose members are byte-identical to the files at the `v1.3.0` tag. The working tree syncs the paper with the published v1.3.1 preprint (record 25386527), moves the paper and S1 version lines to `1.3.1`, rebuilds the four binaries, adds the frozen qwen replication folder, and updates the quoted paper count to 8,963 words. Earlier deposits, including `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
 
 | | |
 | :---- | :---- |
@@ -193,16 +255,16 @@ version. A published version is not edited: `v1.2.10` keeps its DOI and its byte
 
 ## The built artifacts, as built for this version
 
-The four binaries below are the `v1.3.0` builds, made from the Markdown at that tag;
+The four binaries below are the `v1.3.1` builds, made from the Markdown at that tag;
 `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of
 the tag.
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
-| `Restorage Drift.pdf` | 646,077 | `cca32db1d44164a085f2d61439da4d679f103229baeb7fd14921670c8289a38f` |
-| `Restorage Drift.docx` | 327,207 | `1d72b18da2cc3f4b67f0b854224b023ef98438f01bf2fd25c9cc6fd46716c9e0` |
-| `Iterative-Summarization Protocol.pdf` | 272,752 | `37c52c2e92262d6d14050c7fb2be22979d0d33cf83b523c61883ba497300bbd8` |
-| `Iterative-Summarization Protocol.docx` | 40,025 | `afc4da0a2bd7832b549601dc67cf316b0906d434214cb7a8fcc5133162c7ea77` |
+| `Restorage Drift.pdf` | 647,518 | `c10e918959736e90351b491edcb669f43b6de1c3e2debb0dcd06a826986f8f24` |
+| `Restorage Drift.docx` | 327,716 | `8101138b59562f9da2ed27b1b02c08c66f5664b42f4d6aaff543edbcd0b8ed90` |
+| `Iterative-Summarization Protocol.pdf` | 272,934 | `c537450266f11503b2719391a035792c9c3834cb49c032c6f2aad5bfccc57733` |
+| `Iterative-Summarization Protocol.docx` | 40,025 | `7df8d12e6ae8443d841183cbdb555ddcdf89f776a7a928c90edc66621ff3fbf8` |
 
 `check_thresholds.py` holds each of the four files to its size and digest on every plain run,
 which is the check to make at the tag. A build's own passes use `--build` and skip that
@@ -213,8 +275,8 @@ its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to th
 
 ## What this record does not establish
 
-- The whole tree is machine-checked against the tag, not against a deposit. All 28 files are
-  held to the digests above against tag `v1.3.0` on every run, and the four binaries are
+- The whole tree is machine-checked against the tag, not against a deposit. All 90 files are
+  held to the digests above against tag `v1.3.1` on every run, and the four binaries are
   additionally held from the working tree. A checkout without the tag fails the check rather
   than skipping it: `git fetch --tags` is the fix, and `--no-archive` the deliberate opt-out
   for a tree that carries no tags. `--archive` reads the `v1.3.0` deposit and holds it to the

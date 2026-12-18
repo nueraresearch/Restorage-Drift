@@ -1111,7 +1111,8 @@ The paper is 8,693 words / 19 pp; S1 is 10,683 words / 16 pp.
 ## [1.3.1] — 2026-12-18
 
 Preprint revision posted after outside review comments. The paper's version line
-moves to `1.3.1`, and its PDF and DOCX are rebuilt from the revised Markdown. No
-claim, threshold, or S1 text moves.
+moves to `1.3.1`, and its PDF and DOCX are rebuilt from the revised Markdown. Release
+labels, the S1 version line and artifact labels move to `1.3.1`, and the frozen qwen
+replication folder is added to the tree. No claim or threshold moves.
 
 The paper is 8,963 words / 19 pp; S1 is 10,683 words / 16 pp.
