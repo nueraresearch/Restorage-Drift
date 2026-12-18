@@ -1759,6 +1759,21 @@ def check_closed_form_conditions(draws: int = 240, seed: int = 20261204) -> list
         out.append("5.6: the lead-change draw now agrees with the form, so the guard proves "
                    "nothing and this fixture needs replacing")
 
+    # The globally highest-prior rival (index 2) is below the initial floor and leaves at
+    # cycle 0; index 3, the strongest rival above the floor, leads and removes the target.
+    # Selecting m across the whole universe would return None here and miss the valid case.
+    floor_prior = [0.10, 0.15, 0.40, 0.30]
+    floor_record = [0.34, 0.16, 0.05, 0.30]
+    if not sim.closed_form_applies(floor_prior, floor_record, 0.5, 0.5, 1.0):
+        out.append("5.6: the closed form rejects a draw whose strongest rival above the "
+                   "floor leads and removes the target")
+    else:
+        floor_form = sim.closed_form_T_A(floor_prior, floor_record, 0.5, 0.5, 1.0)
+        floor_rule = sim.run(floor_prior, floor_record, 0.5, 1.0, 0.5, cycles=60)["T_A"]
+        if floor_form != floor_rule:
+            out.append(f"5.6: a draw whose top-prior rival is below the floor has T_A "
+                       f"{floor_rule}, the form says {floor_form}")
+
     rng = random.Random(seed)
     inside = rejected = 0
     for _ in range(draws):

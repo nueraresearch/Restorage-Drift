@@ -4,6 +4,46 @@ What was checked before this release was deposited, how, and what a reviewer can
 re-run. Every figure names the tree it belongs to, so it can be checked against Git
 rather than against a page that may have been cached.
 
+## Research artifacts in this record
+
+Version `v1.3.1` carries the theoretical paper, S1, and materials from the related
+empirical research programme. The programmes are separate: the empirical studies test a
+one-step paired-recovery contrast and do not validate the complete multi-cycle theory.
+`RESEARCH-HISTORY.md` is the authoritative trace of datasets, protocols, analyses,
+corrections and limits.
+
+Included in the tree at tag `v1.3.1`:
+
+- `Restorage Drift.md`, `.pdf` and `.docx` — the v1.3.1 theoretical preprint, and
+  `Iterative-Summarization Protocol.*` — S1, the proposed direct-validation protocol.
+- `review-packs/first-paper-erratum/` — outside-review pack for original paired record
+  25252400 and erratum record 25254730, with core reports and all reference source files.
+- `review-packs/followup/` — outside-review pack for completed follow-up report
+  25349321, including `core/FOLLOWUP-REPORT.md`, `core/pairs.followup.report.json`,
+  report metadata, reviewer notes and the theory brief.
+- `registration-pack/pairs-v3-replication/` — the nine frozen qwen replication files:
+  code, inputs, freeze, draws, analysis, report and run log.
+
+The working tree also adds `RESEARCH-HISTORY.md`; it is prepared after the `v1.3.1` tag
+and is not in the inventory table below until the next release.
+
+Held in separate Zenodo deposits rather than copied wholesale into this tree:
+
+| Record | Artifact |
+| :--- | :--- |
+| [25101790](https://zenodo.org/records/25101790) | Screening phase: real-stratum pack and confirmatory re-screen (15 files). |
+| [25252400](https://zenodo.org/records/25252400) | Original paired screen `pairs-v3` (10 files); affected numbers withdrawn by 25254730. |
+| [25254730](https://zenodo.org/records/25254730) | Erratum (16 files): corrected rescore, label corrections, correction note and manifests. |
+| [25257889](https://zenodo.org/records/25257889) | Frozen corrected follow-up design (11 files), deposited before new kept draws. |
+| [25349321](https://zenodo.org/records/25349321) | Completed follow-up report (11 files): full raw/work data, report, freeze and code. |
+| [25386527](https://zenodo.org/records/25386527) | Revised v1.3.1 preprint (4 files): Markdown, PDF, DOCX and theory brief. |
+| [25247102](https://zenodo.org/records/25247102) | Last repository deposit (`v1.3.0`, one archive file). |
+
+The full `openai/gpt-oss-120b` follow-up raw/work data and frozen design, the
+item-construction working packs, the future S1 v1.4.0 Stage 1 package, and the exploratory
+analysis inputs remain outside the `v1.3.1` tag under `registration-pack/` and are
+available in the records or working files named in `RESEARCH-HISTORY.md`.
+
 ## The source archive
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
@@ -151,27 +191,32 @@ include the page that reports them. Line endings are fixed by `.gitattributes`, 
 bytes an archive holds are the bytes a checkout holds; a working copy converted to CRLF
 would print more and is not what Zenodo receives.
 
-## What is not in it, and how that was shown
+## What is included and what stays out
 
-Four groups must stay out of the public record: the human-study design (`Human Restorage
-Study.md`, `.pdf`, `.docx`), the preregistration draft (`Registration Fields Draft.md`), the
-item pack (`registration-pack/`, both construction sets and their manifests), and
-build intermediates (`*.aux`, `*.log`, `*.out`, `*.toc`, `*.synctex.gz`, `*.pyc`,
-`__pycache__/`, `.tmp_*`).
+The `v1.3.1` tag includes the research artifacts listed above. The remaining
+`registration-pack/` working material stays outside the tag even though `.gitignore` also
+lists `registration-pack/`: the qwen replication folder was force-added, so ignore rules do
+not decide what is tracked. Outside the tag are the full gpt-oss paired and follow-up
+raw/work data and frozen designs (held in Zenodo records 25101790, 25252400, 25254730,
+25257889 and 25349321), the item-construction and future-protocol working packs, the
+human-study design (`Human Restorage Study.md`, `.pdf`, `.docx`), the preregistration draft
+(`Registration Fields Draft.md`), and build intermediates (`*.aux`, `*.log`, `*.out`,
+`*.toc`, `*.synctex.gz`, `*.pyc`, `__pycache__/`, `.tmp_*`).
 
-The exclusion was checked against the Git index, not against the ignore rules. A
-`.gitignore` entry says nothing about whether a file was committed before the rule was
-added, so it cannot certify absence; these commands can:
+Check the exclusion against the Git index, not only against ignore rules. A `.gitignore`
+entry says nothing about whether a file was committed before the rule was added, so it
+cannot certify absence:
 
 ```sh
-git ls-tree -r --name-only v1.3.1 | grep -icE 'study\.(md|pdf|docx)|registration fields|registration-pack/'
+git ls-tree -r --name-only v1.3.1 | grep -E '^registration-pack/'
+git ls-tree -r --name-only v1.3.1 | grep -icE 'study\.(md|pdf|docx)|registration fields'
 git ls-tree -r --name-only v1.3.1 | grep -icE '\.(aux|log|out|toc|synctex\.gz|pyc)$|__pycache__|\.tmp_'
-git ls-files --others --exclude-standard
 ```
 
-At the time of the check the first two printed `0` and the third printed nothing: no file
-from those groups was tracked, and no untracked file existed that a later commit could have
-carried in.
+The first command lists only the nine files under `registration-pack/pairs-v3-replication/`;
+the next two return `0`. Ignored working material is absent from the index. The
+`RESEARCH-HISTORY.md` file is a later working-tree addition and is not yet in the tag
+inventory below.
 
 ## The registration, and what ties it to this deposit
 
@@ -229,7 +274,7 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.3.1`; the deposit it comes from is `v1.3.0`, record 25247102, whose members are byte-identical to the files at the `v1.3.0` tag. The working tree syncs the paper with the published v1.3.1 preprint (record 25386527), moves the paper and S1 version lines to `1.3.1`, rebuilds the four binaries, adds the frozen qwen replication folder, and updates the quoted paper count to 8,963 words. Earlier deposits, including `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
+This tree is `v1.3.1`; the deposit it comes from is `v1.3.0`, record 25247102, whose members are byte-identical to the files at the `v1.3.0` tag. The tagged `v1.3.1` tree syncs the paper with the published v1.3.1 preprint (record 25386527), moves the paper and S1 version lines to `1.3.1`, rebuilds the four binaries, adds the frozen qwen replication folder, and updates the quoted paper count to 8,963 words. The working tree now also carries the empirical-status and theoretical-scope corrections described above and in `CHANGELOG.md`; its rebuilt paper is 9,919 words / 22 pp and S1 is 10,814 words / 17 pp. Earlier deposits, including `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
 
 | | |
 | :---- | :---- |
@@ -259,6 +304,14 @@ The four binaries below are the `v1.3.1` builds, made from the Markdown at that 
 `python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of
 the tag.
 
+The working tree carries later empirical-status corrections and rebuilds all four files:
+`Restorage Drift.pdf` (660,872 bytes), `Restorage Drift.docx` (331,139 bytes),
+`Iterative-Summarization Protocol.pdf` (275,502 bytes) and
+`Iterative-Summarization Protocol.docx` (40,481 bytes). Those working-tree digests are not yet
+in the `v1.3.1` tag inventory or the table below; a future release records them. Until then a
+plain `check_thresholds.py` reports those four binary differences, while
+`python3 check_thresholds.py --build` checks the rebuilt documents and quoted counts.
+
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `Restorage Drift.pdf` | 647,518 | `c10e918959736e90351b491edcb669f43b6de1c3e2debb0dcd06a826986f8f24` |
@@ -275,6 +328,10 @@ its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to th
 
 ## What this record does not establish
 
+- The empirical status is narrower than the full theory: related paired-recovery studies
+  exist and a corrected follow-up is confirmatory for its frozen one-step contrast, but no
+  chain under S1 has been run and the complete multi-cycle mechanism is not established.
+  See `RESEARCH-HISTORY.md`.
 - The whole tree is machine-checked against the tag, not against a deposit. All 90 files are
   held to the digests above against tag `v1.3.1` on every run, and the four binaries are
   additionally held from the working tree. A checkout without the tag fails the check rather

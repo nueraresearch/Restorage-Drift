@@ -4,12 +4,12 @@
 
 ### A Theory of Information State Evolution Under Repeated Compression and Reconstruction
 
-**A conditional theory of what repeated compression, reconstruction and re-storage do to an information state — and a pre-registration-ready protocol for testing it.**
+**A conditional theory of what repeated compression, reconstruction and re-storage do to an information state — with a proposed direct-validation protocol and an archived, documented empirical programme.**
 
 [![Version: 1.3.1](https://img.shields.io/badge/version-1.3.1-blue.svg?style=flat-square)](CHANGELOG.md)
 [![License: CC BY 4.0](https://img.shields.io/badge/license-CC--BY--4.0-green.svg?style=flat-square)](LICENSE)
-[![Status: Conceptual Theory](https://img.shields.io/badge/status-conceptual_theory-orange.svg?style=flat-square)](#-what-is-established-vs-not-established)
-[![Data: None](https://img.shields.io/badge/empirical_data-none-lightgrey.svg?style=flat-square)](#notice)
+[![Status: Theoretical contribution](https://img.shields.io/badge/status-theoretical_contribution-orange.svg?style=flat-square)](#-what-is-established-vs-not-established)
+[![Empirical research: Archived](https://img.shields.io/badge/empirical_research-archived-yellow.svg?style=flat-square)](#-empirical-research-status)
 [![Manuscript: PDF | DOCX](https://img.shields.io/badge/manuscript-PDF%20%7C%20DOCX%20verified-brightgreen.svg?style=flat-square)](DEPOSIT.md)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24655062.svg)](https://doi.org/10.5281/zenodo.24655062)
 
@@ -29,7 +29,20 @@ Version 1.3.1 — 18 December 2026. Preprint; not peer reviewed.
 
 </div>
 
-> **Notice — 18 December 2026:** This repository holds a Version `1.3.1` theory paper and a proposed validation protocol. It states mechanisms and conditional results, and specifies the experiment that would test them. **No empirical data are reported, and no study has been run.** Cross-system application — to human memory, organizations, cultural transmission, or artificial systems — is a hypothesis throughout. Nothing here is evidence for the framework.
+> **Notice — 18 December 2026:** This repository holds a Version `1.3.1` theoretical paper and a proposed direct-validation protocol. The theory states mechanisms and conditional results. Related empirical studies have been completed and archived, but none independently tests the complete multi-cycle Restorage Drift mechanism. The direct iterative-summarization protocol (S1) has not been run. Cross-system application — to human memory, organizations, cultural transmission, or artificial systems — remains a hypothesis throughout.
+
+---
+
+## 📊 Empirical research status
+
+- Related paired-recovery experiments have been conducted. They test a one-step kept-versus-cut recovery contrast on short text passages, not the multi-cycle recursion of the framework.
+- The initial paired experiment contained a target-label construction error. The error affected 40 of 80 items (all B2-outside items).
+- The affected results were corrected and withdrawn. Erratum record [25254730](https://doi.org/10.5281/zenodo.25254730) withdraws the affected published counts; original record [25252400](https://doi.org/10.5281/zenodo.25252400) remains unchanged. The corrected rescore of saved draws is descriptive, not confirmatory.
+- A follow-up was frozen before new draws ([25257889](https://doi.org/10.5281/zenodo.25257889)) and completed ([25349321](https://doi.org/10.5281/zenodo.25349321)). It reused saved cut draws and 9 items' saved kept draws, and added 620 new kept draws under the frozen rule. Its primary test covered 20 frozen pairs.
+- A small second-model replication was conducted (`qwen/qwen3.8-27b`, four pairs, eight items). It is archived in `registration-pack/pairs-v3-replication/`, is not pooled with the primary result, and is too small to establish a threshold verdict.
+- None of these studies independently establishes the complete multi-cycle Restorage Drift mechanism. No chain under protocol S1 has been run, and no data test the framework in human memory, organizations, or cultural transmission.
+
+[`RESEARCH-HISTORY.md`](RESEARCH-HISTORY.md) traces each empirical claim to its dataset, protocol, analysis and archival record, and records the corrections and limits. The [v1.3.1 preprint record 25386527](https://doi.org/10.5281/zenodo.25386527) is a theory preprint, not a validation study.
 
 ---
 
@@ -102,7 +115,8 @@ Both figures are drawn by `figures/make_figures.py` at the parameters stated in 
 | **Formal structure** | Separation of removal, evidence decay and reconstruction into three operations on one state | That any observed system behaves this way |
 | **Derived results** | Three conditional results for a finite candidate universe — nested active support, finite support stabilization, convergence to a restricted power-weighted prior — and, from Proposition 4, a terminal support that is a prior-mass cutoff independent of the initial leader when removal follows a relative-mass floor, with the removal cycle in closed form while one candidate leads throughout | That the conditions hold in any real compression pipeline, or that the latent evidence state can be identified without an independent measure |
 | **Distinguishability** | Three outcomes — gradual probability drift, direct representational loss, delayed evidence-mediated loss — that a terminal measurement need not separate | That the three are separable in practice, at achievable sample sizes |
-| **Testability** | S1 specifies a run with controls the framework cannot survive without, and a pre-specified analysis | Any chain having been run |
+| **Empirical evidence** | Related one-step paired-recovery studies have been run with frozen designs; the follow-up's 20-pair result is confirmatory for that narrow contrast, and a small qwen replication shows the same direction | That the full multi-cycle protocol has been run, or that the paired recovery study establishes the complete Restorage Drift mechanism |
+| **Testability** | S1 specifies a direct run with controls the framework cannot survive without, and a pre-specified analysis | Any chain under protocol S1 having been run |
 
 ---
 
@@ -124,7 +138,10 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 
 ```text
 ├── Restorage Drift.md / .pdf / .docx     # The theory paper
-├── Iterative-Summarization Protocol.*    # Supplementary Material S1: the test protocol
+├── Iterative-Summarization Protocol.*    # Supplementary Material S1: proposed direct-validation protocol
+├── RESEARCH-HISTORY.md                   # Empirical record, archive checks and chronological history
+├── review-packs/                         # Outside-review packs for the erratum and follow-up report
+├── registration-pack/pairs-v3-replication/ # Frozen qwen replication code, data and report
 ├── figures/
 │   ├── fig1-cycle.png                    # The operational cycle, re-storage highlighted
 │   ├── fig2-drift.png                    # Prior-weighted reweighting, two settings
@@ -144,16 +161,19 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 
 | File | What it is |
 |---|---|
-| `Restorage Drift.md` | The theory paper, source text, 8,963 words |
-| `Restorage Drift.pdf` `.docx` | The paper as built at `v1.3.1`: 19 pp |
+| `Restorage Drift.md` | The theory paper, source text, 9,919 words |
+| `Restorage Drift.pdf` `.docx` | The paper as built at `v1.3.1`: 22 pp |
 | `Iterative-Summarization Protocol.md` | Supplementary Material S1, the proposed validation protocol, source text |
-| `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.3.1`: 16 pp |
+| `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.3.1`: 17 pp |
+| `RESEARCH-HISTORY.md` | Chronological empirical record, checksums, evidence classification and traceability |
 | `DEPOSIT.md` | The archived tree, file by file, with byte sizes and reproduce commands |
 
-> **Build state.** Both pairs are the `v1.3.1` builds: 19 pp for the paper and 16 pp for S1, made
-> from the Markdown in this tree and carrying the 1.3.1 version line. `python build.py` and
-> `python make_docx.py` reproduce them byte for byte, and `check_thresholds.py` holds them to the
-> sizes and digests `DEPOSIT.md` records. The frozen `v1.0.0` record keeps the earlier builds.
+> **Build state.** The working tree carries post-preprint empirical-status and theory-manuscript corrections. These
+> rebuild the pair as 22 pp for the paper and 17 pp for S1 from the Markdown in this tree; they
+> are not the 19 pp / 16 pp files in the frozen v1.3.1 preprint record (25386527). `python build.py`
+> and `python make_docx.py` reproduce the working-tree files byte for byte; the next release must
+> update `DEPOSIT.md`'s inventory and artifact digests. The frozen `v1.0.0` record keeps the
+> earlier builds.
 
 ---
 
@@ -189,7 +209,7 @@ with the same rows; the record it reads is the `v1.3.0` deposit, and it first ho
 manifests then reports a member whose row moved as newer than the deposit, and a member whose
 bytes moved without its row as a contradiction.
 
-Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 8,963 words, within the 10,000-word limit this preprint series sets. That limit is the author's own, stated at 1.2.7 and recorded in `CHANGELOG.md`, and may be raised only by a later decision recorded in [`DECISIONS.md`](DECISIONS.md). The decision — what the limit covers and what would count as a change — is recorded there.
+Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 9,919 words, within the 10,000-word limit this preprint series sets. That limit is the author's own, stated at 1.2.7 and recorded in `CHANGELOG.md`, and may be raised only by a later decision recorded in [`DECISIONS.md`](DECISIONS.md). The decision — what the limit covers and what would count as a change — is recorded there.
 
 A single file by hand:
 

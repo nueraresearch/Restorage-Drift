@@ -1116,3 +1116,41 @@ labels, the S1 version line and artifact labels move to `1.3.1`, and the frozen 
 replication folder is added to the tree. No claim or threshold moves.
 
 The paper is 8,963 words / 19 pp; S1 is 10,683 words / 16 pp.
+
+## [Unreleased] — empirical-status correction
+
+- Corrected the public research narrative: `README.md`, `Restorage Drift.md`,
+  `Iterative-Summarization Protocol.md`, `DEPOSIT.md`, `RELEASE_NOTES.md` and
+  `.zenodo.json` no longer say that no empirical data exist or that no study has
+  been run. They now distinguish completed paired-recovery studies from direct
+  validation of the complete multi-cycle theory.
+- Added `RESEARCH-HISTORY.md`: the authoritative empirical record, with Zenodo
+  timestamps and relations, file checksum comparisons, a chronological history,
+  evidence classification (preregistered/frozen, reused, new, confirmatory,
+  exploratory, corrections), traceability, and known gaps.
+- `README.md` gains an **Empirical research status** section covering the initial
+  target-label error, erratum and withdrawn numbers, the frozen corrected
+  follow-up, the small qwen replication, and the limit that none establishes the
+  complete mechanism.
+- `Restorage Drift.md` clarifies the relation between its conditional theoretical
+  propositions and the separate empirical programme. S1 now identifies itself as a
+  proposed direct-validation protocol and points to the related studies. Both PDFs
+  and both DOCX companions are rebuilt.
+- `DEPOSIT.md` explains which empirical artifacts are in the tree and which are in
+  the archival records. `RELEASE_NOTES.md` and `.zenodo.json` are aligned.
+- Strengthened the theoretical manuscript: each proposition and corollary is marked
+  as a theoretical claim; central constructs are defined consistently; Section 5
+  states seven scope limits and a narrow relation to established iterated-learning
+  results; each proposition and corollary now has local assumptions, a plain-language
+  reading and a limits statement; Section 7 adds a direct-validation standard;
+  empirical references name their records and analyses; the data-availability
+  statement is corrected; and the model-collapse comparison no longer overstates it
+  as a direct instance or test. No new empirical claims.
+- Restricted the closed-form removal-cycle corollary to the narrower conditions under
+  which it is valid. The leading rival is the strongest rival among candidates above
+  the initial floor, not across the whole universe. `closed_form_T_A()` now selects
+  that rival, requires the target to lead at cycle 0, and returns None when the form
+  does not apply. `check_thresholds.py` adds a fixture where the globally highest-prior
+  rival is below the floor and leaves at cycle 0 while another above-floor rival leads.
+
+The paper is 9,919 words / 22 pp; S1 is 10,814 words / 17 pp.

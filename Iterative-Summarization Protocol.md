@@ -2,7 +2,7 @@
 
 *Supplementary Material S1 accompanying “Restorage Drift: A Theory of Information State Evolution Under Repeated Compression and Reconstruction.”*
 
-**Version 1.3.1 — 18 December 2026.** Pre-registration draft; no data collected.
+**Version 1.3.1 — 18 December 2026.** Proposed direct-validation protocol; no data collected under this protocol.
 
 ## **1\. What this protocol is for**
 
@@ -11,6 +11,8 @@ Restorage Drift makes claims that are specific enough to fail. This document spe
 Each of the theory's four state variables has an operational counterpart here. $K_n$ is manipulated directly, by what the stored text does and does not contain. $E_n$ is scored from that text by blinded coders. $A_n$ is estimated by recovery under a fixed probe procedure. $S_n$ is estimated by the distribution of probe responses. The first two are what the earlier draft of this protocol omitted, and without them the design tests reweighting while assuming the two mechanisms the theory was revised to separate.
 
 The protocol is a companion, not an appendix. It is written to be pre-registered and run as an independent study, and it tests one instantiation of the framework rather than the framework as a whole. The phenomenon under test is restorage drift, in the theory's sense: drift that compounds because reconstructed output is written back as the state the next cycle operates on, instead of the record being preserved alongside it. Where the theory asserts that *some* $C$ and *some* $R$ operate under a resource constraint, this protocol fixes both and asks whether the resulting trajectory behaves as Section 5 predicts.
+
+**Relation to completed empirical work.** This protocol is the proposed direct validation of the multi-cycle mechanism. Related empirical studies have been completed and archived separately: a screening phase (record 25101790), an initial paired screen (record 25252400), its erratum (record 25254730), a frozen corrected follow-up and its completed report (records 25257889 and 25349321), and a small qwen replication in `registration-pack/pairs-v3-replication/`. Those studies test a one-step kept-versus-cut recovery contrast. They do not run the repeated self-summarization loop specified here, and they do not validate the theory. See `RESEARCH-HISTORY.md`.
 
 ## **2\. The measurement problem**
 
@@ -229,4 +231,4 @@ The count-based thresholds carry their own power, tabulated in Section 7.1; the 
 
 No data were collected for this protocol, and none are reported here. The item set exists only in pilot form: the pack holds two unmeasured construction sets, `items.real.jsonl` and `items.pilot.jsonl`, and the forty-item confirmatory set is built and screened before any chain is run and registered under the manifest that identifies it (Section 3.1). Neither is in the repository that carries the theory and this protocol, because item text published beside them enters the training data of any model that later reads the repository — which is the contamination the screen of Section 3 exists to detect, so publishing the set there would defeat the screen that justifies using it. The confirmatory set is released when the first chain is analysed.
 
-Nothing else exists yet. The chains, probe responses and scores described in Sections 6 to 8 are produced by the run; they are deposited, in the classes and at the points the registration fixes, together with the analysis code, when it executes.
+Nothing else exists yet for this protocol. The chains, probe responses and scores described in Sections 6 to 8 are produced by the run; they are deposited, in the classes and at the points the registration fixes, together with the analysis code, when it executes. Related paired-recovery studies exist outside this protocol and are archived in the Zenodo records and repository files listed in `RESEARCH-HISTORY.md`; they do not remove the requirement to build, freeze and register the confirmatory set before running this protocol.

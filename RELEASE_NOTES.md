@@ -1,13 +1,15 @@
 # Restorage Drift v1.3.1
 
-Theory paper and its companion test protocol. No empirical data.
+Theory paper and its companion proposed direct-validation protocol, with a documented empirical research programme archived separately. The direct protocol has not been run.
 
 ## Contents
 
-- `Restorage Drift.md` — the theory paper, source text, 8,963 words.
-- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.3.1`, 19 pp.
+- `Restorage Drift.md` — the theory paper, source text, 9,919 words.
+- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.3.1`, 22 pp (working tree; 19 pp in frozen record 25386527).
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
-- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.3.1`, 16 pp.
+- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.3.1`, 17 pp (working tree; 16 pp in frozen record 25386527).
+- `RESEARCH-HISTORY.md` — archive checks, chronology, evidence classification and traceability (working-tree addition).
+- `review-packs/` — erratum and follow-up outside-review packs.
 - `registration-pack/pairs-v3-replication/` — frozen qwen replication code, inputs, draws and report.
 - Both figures, and the scripts that produce all of it.
 
@@ -18,6 +20,14 @@ The paper's `.pdf` and `.docx` are the `v1.3.1` builds, made from the Markdown a
 - Working tree synced with the published v1.3.1 preprint (record 25386527): paper header, PDF and DOCX rebuilt.
 - Version lines and release labels move to `1.3.1`; the quoted paper count is 8,963 words.
 - The frozen qwen replication folder is added to the tree.
+
+## Working-tree corrections: empirical status and theoretical scope
+
+- The earlier statement that no empirical data exist and no study has been run was incorrect. Related paired-recovery studies have been conducted and archived; see `RESEARCH-HISTORY.md`.
+- The initial paired record 25252400 had a target-label error in 40 of 80 items. Erratum record 25254730 withdraws the affected numbers. A corrected follow-up was frozen in record 25257889 and completed in record 25349321; a small qwen replication is in the repository.
+- None of these studies independently establishes the complete multi-cycle Restorage Drift mechanism. The direct protocol in S1 has not been run.
+- The theory paper now marks each proposition and corollary as a theoretical claim; defines every central construct; states seven scope limits; gives local assumptions, plain-language readings and limits for each result; adds a direct-validation standard; traces its empirical summary to records, datasets and analyses; and corrects its Data availability statement. Its empirical citations remain reported literature, not new analyses.
+- The closed-form removal-cycle corollary and `closed_form_T_A()` now explicitly restrict the leading rival to the strongest rival above the initial floor. A higher-prior rival below the floor leaves at cycle 0 and cannot set the floor. `check_thresholds.py` exercises this case.
 
 ## What changed in 1.3.0
 
@@ -228,7 +238,7 @@ Section 5 separates three things that a single measure conflates: which candidat
 
 ## What is not claimed
 
-No empirical data, in this or any domain. No validation of the framework in human memory, organizations, cultural transmission, or AI systems — cross-system application is stated as a hypothesis throughout. No study has been run, and no registration exists; the protocol is described as prepared for pre-registration, which is what it is.
+No validation of the full multi-cycle framework, and no validation in human memory, organizations, cultural transmission, or AI systems — cross-system application is stated as a hypothesis throughout. The related paired-recovery studies test a one-step kept-versus-cut contrast in language models and do not establish the complete mechanism. No independent registry preregistration exists; the protocol is a proposed direct-validation document that has not been run.
 
 ## Not part of this release
 

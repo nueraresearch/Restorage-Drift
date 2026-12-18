@@ -67,23 +67,27 @@ def run(prior, state, alpha, beta, theta, cycles=40, x=0):
 
 
 def closed_form_T_A(prior, record, theta, alpha, beta):
-    """The target's removal cycle from the ratio contraction, or None if never removed.
+    """The target's removal cycle from the ratio contraction, or None if the form does not apply.
 
-    Two conditions are required, and both are easy to drop: the record is the leader at cycle
-    0, and m - the rival with the largest prior - is still the leader at every cycle up to the
-    one that removes the target. Only then does the log-ratio to m contract to
-    rho = (beta/(1-alpha)) log(P_x/P_m) while the floor is set by m; if another candidate
-    takes the lead, the floor moves with it and this form runs a cycle late. Ask
-    closed_form_applies() before quoting a number from here. If the rival is below the floor
-    at cycle 0 the target is never the one removed, and the criterion does not apply either
-    (theta = 1/3 in the sweep).
+    The form is restricted to the case where the target leads at cycle 0 and m is the rival
+    with the largest prior among the rivals that clear the initial floor theta * record[0].
+    Choosing m across the whole universe is wrong: a higher-prior rival below the floor is
+    removed at cycle 0 and never sets the floor. The record must lead at cycle 0, and m must
+    still lead at every cycle up to the one that removes the target; only then does the
+    log-ratio to m contract to rho = (beta/(1-alpha)) log(P_x/P_m) while the floor is set by
+    m. Ask closed_form_applies() before quoting a number from here. None can mean that the
+    conditions fail, that the target is already below the floor, or that it is never removed.
     """
-    rivals = range(1, len(prior))
-    m = max(rivals, key=lambda i: (prior[i], -i))
-    if record[0] <= 0 or record[m] <= 0:
+    if record[0] <= 0 or any(v < 0 for v in record):
         return None
-    if record[m] < theta * record[0]:
+    if record[0] < max(record):
         return None
+    floor = theta * record[0]
+    survivors = [i for i in range(1, len(prior))
+                 if record[i] > 0 and record[i] >= floor]
+    if not survivors:
+        return None
+    m = max(survivors, key=lambda i: (prior[i], -i))
     r0 = record[0] / record[m]
     rstar = (prior[0] / prior[m]) ** (beta / (1 - alpha))
     if r0 <= theta:
@@ -118,13 +122,13 @@ def _replay(prior, record, theta, alpha, beta, cycles):
 
 
 def closed_form_applies(prior, record, theta, alpha, beta, cycles=60):
-    """Whether both conditions closed_form_T_A needs actually hold for this draw.
+    """Whether the conditions closed_form_T_A needs actually hold for this draw.
 
-    The form tracks the log-ratio to m, the rival with the largest prior, while the removal
-    rule compares every candidate with the leader at that cycle. The two agree only if the
-    record leads at cycle 0 and m still leads at every cycle through the one that removes the
-    target; otherwise the floor is set by a candidate the form is not tracking, and quoting
-    the form gives a cycle that is not the one the rule produces.
+    The form tracks the log-ratio to m, the strongest-prior rival above the initial floor,
+    while the removal rule compares every candidate with the leader at that cycle. The two
+    agree only if the record leads at cycle 0 and m still leads at every cycle through the
+    one that removes the target; otherwise the floor is set by a candidate the form is not
+    tracking, and quoting the form gives a cycle that is not the one the rule produces.
     """
     n = len(prior)
     if record[0] <= 0 or any(v < 0 for v in record):
@@ -135,7 +139,8 @@ def closed_form_applies(prior, record, theta, alpha, beta, cycles=60):
     target = closed_form_T_A(prior, record, theta, alpha, beta)
     if target is None:
         return False
-    rivals = [i for i in range(1, n) if record[i] >= theta * record[0] and record[i] > 0]
+    floor = theta * record[0]
+    rivals = [i for i in range(1, n) if record[i] >= floor and record[i] > 0]
     if not rivals:
         return False
     m = max(rivals, key=lambda i: (prior[i], -i))
