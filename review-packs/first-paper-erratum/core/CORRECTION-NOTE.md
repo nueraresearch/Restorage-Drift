@@ -1,6 +1,8 @@
 # Correction note: record 25252400 (pairs-v3)
 
-Date: 2026-12-15. Status: **draft erratum, not published**.
+Date: 2026-12-15. Status: **published erratum** (record 25254730, DOI `10.5281/zenodo.25254730`, version `pairs-v3-erratum`, published 2026-12-15T21:03:49Z).
+
+This is the repository review copy. It updates only the publication status and publication-path wording of the archived note. The byte-exact archived copy, which retains the pre-publication words "draft erratum, not published", is `reference/erratum-25254730/CORRECTION-NOTE.md`.
 
 This note belongs to an erratum pack for published record 25252400 (DOI
 `10.5281/zenodo.25252400`, version `pairs-v3`, concept DOI
@@ -123,14 +125,13 @@ The fixed builder has a new SHA-256. The old published
 `3f45b593da88d5538700cface5eb97e52da779b6b90c56c8ae1a3546dabc231d`. The old
 freeze, manifest, plan, report, work file, and item set were not overwritten.
 
-## Publishing path
+## Publication status
 
-This pack is prepared for a new version of record 25252400. Zenodo's new-version
-action creates the version link to record 25252400. The metadata copy does not
-add a manual `isNewVersionOf` relation, so it cannot duplicate the automatic
-version link. Record 25252400 and record 25101790 remain unchanged.
-
-If a separate linked correction record is used instead, add an explicit
-supported relation to `10.5281/zenodo.25252400`, then rebuild the metadata and
-manifest hashes before any publish. No network call was made. Nothing was
-published.
+This erratum is published as record 25254730, version `pairs-v3-erratum`
+(DOI `10.5281/zenodo.25254730`), on 2026-12-15T21:03:49Z. Record 25252400 and
+record 25101790 remain unchanged. The archived correction note in the record
+retains the pre-publication line "draft erratum, not published" because it was
+uploaded before publication; that wording is historical and does not describe
+the record's status. The repository review copy in `core/CORRECTION-NOTE.md`
+corrects the status wording, and the byte-exact archived copy is preserved at
+`reference/erratum-25254730/CORRECTION-NOTE.md`.

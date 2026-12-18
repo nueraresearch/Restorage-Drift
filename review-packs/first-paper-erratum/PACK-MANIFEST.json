@@ -75,7 +75,7 @@
   "local_folder": "erratum-25254730",
   "files": {
    "CORRECTION-NOTE.md": {
-    "path": "core/CORRECTION-NOTE.md",
+    "path": "reference/erratum-25254730/CORRECTION-NOTE.md",
     "bytes": 6271,
     "md5": "22f81b86c6b9a42b09ffc15cba800129",
     "sha256": "ab5d66f33e4a19fb27b196769692657c3c6b9fc5c970b3aa52ee098cd12e0223"
@@ -182,7 +182,7 @@
    "core/pairs.v3.report.json"
   ],
   "reference_folder": "reference/",
-  "reference_file_count": 23,
-  "note": "Reviewers need only the six core files. Start with REVIEW-BRIEF.md. The reference folder holds the other 23 source files for hash checks."
+  "reference_file_count": 24,
+  "note": "Reviewers need only the six files in core/. Start with REVIEW-BRIEF.md. The reference folder holds 24 exact source files for hash checks. The core CORRECTION-NOTE.md is a repository review copy with its publication status corrected to published erratum; the byte-exact archived correction note from record 25254730 is reference/erratum-25254730/CORRECTION-NOTE.md."
  }
 }

@@ -21,25 +21,33 @@ Reviewers need only the 6 files in `core/`. Start with the one-page brief. Do no
 
 ## Reference files
 
-The `reference/` folder holds the other 23 source files for hash checks. Use
+The `reference/` folder holds 24 exact source files for hash checks. Use
 [PACK-MANIFEST.json](PACK-MANIFEST.json) to check file paths, sizes, MD5, and
-SHA-256 values.
+SHA-256 values. The exact archived erratum correction note is
+`reference/erratum-25254730/CORRECTION-NOTE.md`; its status line retains the
+pre-publication words "draft erratum, not published". The review copy in
+`core/CORRECTION-NOTE.md` updates only that status wording and points to the
+record 25254730, which is a published erratum.
 
 - `reference/original-record-25252400/` holds the remaining 9 files from
   original record 25252400: `items.pairs.v3.jsonl`,
   `items.pairs.v3.manifest.json`, `pairs.v3.freeze.json`, `pairs.v3.raw.jsonl`,
   `pairs.v3.work.json`, `make_pairs_set.py`, `run_pairs.py`,
   `analyse_pairs.py`, and `register_pairs.py`.
-- `reference/erratum-25254730/` holds the remaining 14 files from erratum
-  record 25254730: `MANIFEST.json`, `MANIFEST.sha256`, `pairs.v3.work.json`,
+- `reference/erratum-25254730/` holds the remaining 15 files from erratum
+  record 25254730: `CORRECTION-NOTE.md` (the byte-exact archived copy),
+  `MANIFEST.json`, `MANIFEST.sha256`, `pairs.v3.work.json`,
   `pairs.v3.raw.jsonl`, `pairs.v3.label-corrections.json`,
   `make_pairs_set.py`, `rescore_pairs_v3.py`, `analyse_pairs.py`,
   `register_pairs.py`, `items.pairs.v3.jsonl`, `run_pairs.py`,
   `pairs.v3.report.json`, `items.pairs.v3.manifest.json`, and
   `pairs.v3.freeze.json`.
 
-All 10 original record files and all 16 erratum files are in this pack. Three
-source files are in `core/` and the rest are in `reference/`.
+All 10 original record files and all 16 erratum files are in this pack. Two
+exact source files (the corrected and original reports) are in `core/` and the
+other 24 exact source files are in `reference/`. `core/CORRECTION-NOTE.md` is a
+repository review copy with the status corrected to published; the exact
+archived note is in `reference/erratum-25254730/`.
 
 The original builder `reference/original-record-25252400/make_pairs_set.py` has
 8,562 bytes, MD5 `c458d39ac7af64a15d9cbb4c985aa406`, and SHA-256

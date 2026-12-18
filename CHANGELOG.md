@@ -1153,4 +1153,4 @@ The paper is 8,963 words / 19 pp; S1 is 10,683 words / 16 pp.
   does not apply. `check_thresholds.py` adds a fixture where the globally highest-prior
   rival is below the floor and leaves at cycle 0 while another above-floor rival leads.
 
-The paper is 9,919 words / 22 pp; S1 is 10,814 words / 17 pp.
+The paper is 9,945 words / 22 pp; S1 is 11,216 words / 17 pp.

@@ -4,7 +4,7 @@ Theory paper and its companion proposed direct-validation protocol, with a docum
 
 ## Contents
 
-- `Restorage Drift.md` — the theory paper, source text, 9,919 words.
+- `Restorage Drift.md` — the theory paper, source text, 9,945 words.
 - `Restorage Drift.pdf` `.docx` — the paper as built at `v1.3.1`, 22 pp (working tree; 19 pp in frozen record 25386527).
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
 - `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.3.1`, 17 pp (working tree; 16 pp in frozen record 25386527).
@@ -24,7 +24,7 @@ The paper's `.pdf` and `.docx` are the `v1.3.1` builds, made from the Markdown a
 ## Working-tree corrections: empirical status and theoretical scope
 
 - The earlier statement that no empirical data exist and no study has been run was incorrect. Related paired-recovery studies have been conducted and archived; see `RESEARCH-HISTORY.md`.
-- The initial paired record 25252400 had a target-label error in 40 of 80 items. Erratum record 25254730 withdraws the affected numbers. A corrected follow-up was frozen in record 25257889 and completed in record 25349321; a small qwen replication is in the repository.
+- The initial paired record 25252400 had a target-label error in 40 of 80 items. Published erratum record 25254730 withdraws the affected numbers. A corrected follow-up was frozen in record 25257889 and completed in record 25349321; a small qwen replication is in the repository.
 - None of these studies independently establishes the complete multi-cycle Restorage Drift mechanism. The direct protocol in S1 has not been run.
 - The theory paper now marks each proposition and corollary as a theoretical claim; defines every central construct; states seven scope limits; gives local assumptions, plain-language readings and limits for each result; adds a direct-validation standard; traces its empirical summary to records, datasets and analyses; and corrects its Data availability statement. Its empirical citations remain reported literature, not new analyses.
 - The closed-form removal-cycle corollary and `closed_form_T_A()` now explicitly restrict the leading rival to the strongest rival above the initial floor. A higher-prior rival below the floor leaves at cycle 0 and cannot set the floor. `check_thresholds.py` exercises this case.

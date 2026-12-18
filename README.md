@@ -37,7 +37,7 @@ Version 1.3.1 — 18 December 2026. Preprint; not peer reviewed.
 
 - Related paired-recovery experiments have been conducted. They test a one-step kept-versus-cut recovery contrast on short text passages, not the multi-cycle recursion of the framework.
 - The initial paired experiment contained a target-label construction error. The error affected 40 of 80 items (all B2-outside items).
-- The affected results were corrected and withdrawn. Erratum record [25254730](https://doi.org/10.5281/zenodo.25254730) withdraws the affected published counts; original record [25252400](https://doi.org/10.5281/zenodo.25252400) remains unchanged. The corrected rescore of saved draws is descriptive, not confirmatory.
+- The affected results were corrected and withdrawn. Published erratum record [25254730](https://doi.org/10.5281/zenodo.25254730) withdraws the affected published counts; original record [25252400](https://doi.org/10.5281/zenodo.25252400) remains unchanged. The corrected rescore of saved draws is descriptive, not confirmatory.
 - A follow-up was frozen before new draws ([25257889](https://doi.org/10.5281/zenodo.25257889)) and completed ([25349321](https://doi.org/10.5281/zenodo.25349321)). It reused saved cut draws and 9 items' saved kept draws, and added 620 new kept draws under the frozen rule. Its primary test covered 20 frozen pairs.
 - A small second-model replication was conducted (`qwen/qwen3.8-27b`, four pairs, eight items). It is archived in `registration-pack/pairs-v3-replication/`, is not pooled with the primary result, and is too small to establish a threshold verdict.
 - None of these studies independently establishes the complete multi-cycle Restorage Drift mechanism. No chain under protocol S1 has been run, and no data test the framework in human memory, organizations, or cultural transmission.
@@ -161,7 +161,7 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 
 | File | What it is |
 |---|---|
-| `Restorage Drift.md` | The theory paper, source text, 9,919 words |
+| `Restorage Drift.md` | The theory paper, source text, 9,945 words |
 | `Restorage Drift.pdf` `.docx` | The paper as built at `v1.3.1`: 22 pp |
 | `Iterative-Summarization Protocol.md` | Supplementary Material S1, the proposed validation protocol, source text |
 | `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.3.1`: 17 pp |
@@ -209,7 +209,7 @@ with the same rows; the record it reads is the `v1.3.0` deposit, and it first ho
 manifests then reports a member whose row moved as newer than the deposit, and a member whose
 bytes moved without its row as a contradiction.
 
-Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 9,919 words, within the 10,000-word limit this preprint series sets. That limit is the author's own, stated at 1.2.7 and recorded in `CHANGELOG.md`, and may be raised only by a later decision recorded in [`DECISIONS.md`](DECISIONS.md). The decision — what the limit covers and what would count as a change — is recorded there.
+Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 9,945 words, within the 10,000-word limit this preprint series sets. That limit is the author's own, stated at 1.2.7 and recorded in `CHANGELOG.md`, and may be raised only by a later decision recorded in [`DECISIONS.md`](DECISIONS.md). The decision — what the limit covers and what would count as a change — is recorded there.
 
 A single file by hand:
 

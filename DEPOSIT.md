@@ -274,7 +274,7 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.3.1`; the deposit it comes from is `v1.3.0`, record 25247102, whose members are byte-identical to the files at the `v1.3.0` tag. The tagged `v1.3.1` tree syncs the paper with the published v1.3.1 preprint (record 25386527), moves the paper and S1 version lines to `1.3.1`, rebuilds the four binaries, adds the frozen qwen replication folder, and updates the quoted paper count to 8,963 words. The working tree now also carries the empirical-status and theoretical-scope corrections described above and in `CHANGELOG.md`; its rebuilt paper is 9,919 words / 22 pp and S1 is 10,814 words / 17 pp. Earlier deposits, including `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
+This tree is `v1.3.1`; the deposit it comes from is `v1.3.0`, record 25247102, whose members are byte-identical to the files at the `v1.3.0` tag. The tagged `v1.3.1` tree syncs the paper with the published v1.3.1 preprint (record 25386527), moves the paper and S1 version lines to `1.3.1`, rebuilds the four binaries, adds the frozen qwen replication folder, and updates the quoted paper count to 8,963 words. The working tree now also carries the empirical-status and theoretical-scope corrections described above and in `CHANGELOG.md`; its rebuilt paper is 9,945 words / 22 pp and S1 is 11,216 words / 17 pp. Earlier deposits, including `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
 
 | | |
 | :---- | :---- |
