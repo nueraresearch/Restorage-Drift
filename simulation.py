@@ -90,7 +90,7 @@ def closed_form_T_A(prior, record, theta, alpha, beta):
     m = max(survivors, key=lambda i: (prior[i], -i))
     r0 = record[0] / record[m]
     rstar = (prior[0] / prior[m]) ** (beta / (1 - alpha))
-    if r0 <= theta:
+    if r0 < theta:
         return 1
     if rstar >= theta:
         return None
