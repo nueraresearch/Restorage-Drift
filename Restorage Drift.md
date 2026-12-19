@@ -482,8 +482,6 @@ Smith, K., Kirby, S., & Brighton, H. (2003). Iterated learning: A framework for 
 
 Sperber, D. (1996). *Explaining Culture: A Naturalistic Approach*. Blackwell.
 
-Suchow, J. W., Bourgin, D. D., & Griffiths, T. L. (2017). Evolution in mind: Evolutionary dynamics, cognitive processes, and Bayesian inference. *Trends in Cognitive Sciences*, 21(7), 522–530.
-
 Tishby, N., Pereira, F. C., & Bialek, W. (2000). The information bottleneck method. *Proceedings of the 37th Annual Allerton Conference on Communication, Control, and Computing* (1999) / arXiv:physics/0004057.
 
 ```{=latex}

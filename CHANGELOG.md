@@ -1188,4 +1188,4 @@ The paper is 9,945 words / 22 pp; S1 is 11,251 words / 17 pp.
   confirmatory execution.
 - `RESEARCH-HISTORY.md` records the published v1.4.0 tag, GitHub release and Zenodo
   record 25395765 with archive verification.
-- Version labels move to `1.4.1`; both PDFs and DOCX companions are rebuilt. The paper is 9,949 words / 22 pp; S1 is 13,022 words / 21 pp. No new empirical data; no old record is edited.
+- Version labels move to `1.4.1`; both PDFs and DOCX companions are rebuilt. The uncited Suchow et al. (2017) reference is removed, and `DEPOSIT.md`'s inventory and artifact rows are regenerated for the tree. The paper is 9,922 words / 22 pp; S1 is 13,022 words / 21 pp. No new empirical data; no old record is edited.

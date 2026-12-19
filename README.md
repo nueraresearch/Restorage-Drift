@@ -161,7 +161,7 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 
 | File | What it is |
 |---|---|
-| `Restorage Drift.md` | The theory paper, source text, 9,949 words |
+| `Restorage Drift.md` | The theory paper, source text, 9,922 words |
 | `Restorage Drift.pdf` `.docx` | The paper as built at `v1.4.1`: 22 pp |
 | `Iterative-Summarization Protocol.md` | Supplementary Material S1, the proposed validation protocol, source text |
 | `Item-Construction Standard.md` | Construction rules for item sets; included from the 19 December 2026 audit revision |
@@ -172,9 +172,9 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 > **Build state.** The working tree carries post-preprint empirical-status, theory-manuscript and audit corrections. These
 > rebuild the pair as 22 pp for the paper and 21 pp for S1 from the Markdown in this tree; they
 > are not the 19 pp / 16 pp files in the frozen v1.3.1 preprint record (25386527). `python build.py`
-> and `python make_docx.py` reproduce the working-tree files byte for byte; the next release must
-> update `DEPOSIT.md`'s inventory and artifact digests. The frozen `v1.0.0` record keeps the
-> earlier builds.
+> and `python make_docx.py` reproduce the working-tree files byte for byte; `DEPOSIT.md`'s
+> inventory and artifact digests are regenerated for this tree. The frozen `v1.0.0` record keeps
+> the earlier builds.
 
 ---
 
@@ -210,7 +210,7 @@ with the same rows; the record it reads is the `v1.3.0` deposit, and it first ho
 manifests then reports a member whose row moved as newer than the deposit, and a member whose
 bytes moved without its row as a contradiction.
 
-Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 9,949 words, within the 10,000-word limit this preprint series sets. That limit is the author's own, stated at 1.2.7 and recorded in `CHANGELOG.md`, and may be raised only by a later decision recorded in [`DECISIONS.md`](DECISIONS.md). The decision — what the limit covers and what would count as a change — is recorded there.
+Word count, with the LaTeX layout blocks stripped and the result split on Unicode whitespace. The definition is locale-independent on purpose: GNU `wc -w` gives 5,142 for S1 under `LC_ALL=C` and 5,167 under `C.UTF-8`, so the pipeline this file used to recommend undercounted both documents by however the shell was configured. Current count: 9,922 words, within the 10,000-word limit this preprint series sets. That limit is the author's own, stated at 1.2.7 and recorded in `CHANGELOG.md`, and may be raised only by a later decision recorded in [`DECISIONS.md`](DECISIONS.md). The decision — what the limit covers and what would count as a change — is recorded there.
 
 A single file by hand:
 
