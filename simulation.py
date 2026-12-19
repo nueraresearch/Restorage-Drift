@@ -76,7 +76,7 @@ def closed_form_T_A(prior, record, theta, alpha, beta):
     still lead at every cycle up to the one that removes the target; only then does the
     log-ratio to m contract to rho = (beta/(1-alpha)) log(P_x/P_m) while the floor is set by
     m. Ask closed_form_applies() before quoting a number from here. None can mean that the
-    conditions fail, that the target is already below the floor, or that it is never removed.
+    conditions fail, that the target does not lead at cycle 0, or that it is never removed.
     """
     if record[0] <= 0 or any(v < 0 for v in record):
         return None
@@ -90,8 +90,6 @@ def closed_form_T_A(prior, record, theta, alpha, beta):
     m = max(survivors, key=lambda i: (prior[i], -i))
     r0 = record[0] / record[m]
     rstar = (prior[0] / prior[m]) ** (beta / (1 - alpha))
-    if r0 < theta:
-        return 1
     if rstar >= theta:
         return None
     n = math.log((math.log(theta) - math.log(rstar)) /
@@ -148,7 +146,13 @@ def closed_form_applies(prior, record, theta, alpha, beta, cycles=60):
 
 
 def _leaders_hold(trace, m, target) -> bool:
-    """The record leads at cycle 0 and m leads every cycle after it, up to removal."""
+    """The record leads at cycle 0 and m leads every cycle after it, up to removal.
+
+    The trace must cover every cycle up to the proposed removal cycle; a horizon shorter
+    than target cannot confirm the condition and returns False.
+    """
+    if len(trace) < target:
+        return False
     for cycle, (active, leader) in enumerate(trace[:target]):
         if 0 not in active:
             return False

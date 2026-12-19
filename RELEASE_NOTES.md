@@ -4,7 +4,7 @@ Theory paper and its companion proposed direct-validation protocol, with a docum
 
 ## Contents
 
-- `Restorage Drift.md` — the theory paper, source text, 9,945 words.
+- `Restorage Drift.md` — the theory paper, source text, 9,949 words.
 - `Restorage Drift.pdf` `.docx` — the paper as built at `v1.4.1`, 22 pp (19 pp in the v1.3.1 preprint record 25386527).
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
 - `Item-Construction Standard.md` — auditable construction rules for item sets, included from the audit revision.
@@ -28,7 +28,7 @@ The paper's `.pdf` and `.docx` are the `v1.4.1` builds, made from the Markdown i
 - Adds **provisional paired-design calibrations** for Predictions 1, 5a, 5b, 7 and 9 in S1 Section 7.2 and `PREDICTION-AUDIT.md`, reproduced by `scripts/null_calibration.py`. **None is frozen or established.** Prediction 1 uses the exact discordant-item sign/McNemar null; 5a a strict no-drift matched-start simulation (`p0 = .016` working bound); 5b the conservative dependence-free pair bound `1/4`; 7 the paired shared-paraphrase null `p0 = 2/3` (the current 28/40 line has alpha `.397`; candidate 34/28 has alpha `.0079` but low power at `p1 = .80`); 9 a within-item permutation null with no fixed `p0`. Corrects the crossed 5a/5b labels and planning rates. Section 7.1 rates remain planning arithmetic, and the execution gate stays closed until the new calibration is frozen.
 - States explicitly that the forty-item confirmatory set does not exist yet, has not been measured, screened, paired or registered, and that S1 is not ready for confirmatory execution. Corrects the same wording in the submission package and evidence map.
 - Records the published v1.4.0 record (25395765), tag, release and archive verification in `RESEARCH-HISTORY.md`.
-- Rebuilds both PDFs and DOCX files; S1 is 13,022 words / 21 pp, the paper remains 9,945 words / 22 pp.
+- Rebuilds both PDFs and DOCX files; S1 is 13,022 words / 21 pp, the paper remains 9,949 words / 22 pp.
 
 ## What changed in 1.4.0
 
