@@ -291,7 +291,7 @@ A defensible v1.5.0 can be a rigorous theoretical preprint if it:
 - distinguishes mathematical validity from construct validity and empirical adequacy;
 - includes a completed formal-baseline comparison or transparently states that non-equivalence remains unresolved.
 
-**Current verdict:** the manuscript has a potentially useful formalization and a conditionally sound Proposition 4, but its broad novelty claim is not yet established. The next decisive task is the formal baseline comparison in §3, followed by a claim-by-claim revision of the manuscript. A more polished narrative cannot substitute for either.
+**Updated verdict (after the v1.5.0 audit work):** the manuscript has a potentially useful formalization and a conditionally sound Proposition 4, but its broad novelty claim is not established. The formal baseline comparison is now documented; deterministic matched ablations verify that the implementation can separately express evidence-threshold unavailability and relative-mass removal under constructed settings. The 2025 adaptive-compression literature further narrows the defensible scope. The semantic-compression model of Nagy et al. (2020) has been recovered at the architectural level but not reproduced, and a repeated encode–decode comparator has not been implemented. The manuscript has been revised on the audit branch to state these limits. Remaining release gates include independent mathematical review, faithful reproduction or an explicit unresolved status for the semantic-compression baseline, full source/reference audit, and reproducible build and deposit-integrity checks. A more polished narrative cannot substitute for these gates.
 
 
 ## 9. Literature update: adaptive compression and online structure learning (2025)
