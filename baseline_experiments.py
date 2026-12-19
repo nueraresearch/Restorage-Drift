@@ -55,7 +55,7 @@ def simulate(*, theta: float, retention: tuple[float, ...],
     first_evidence: dict[str, int] = {}
     trajectory: list[dict[str, Any]] = []
 
-    for n in range(horizon + 1):
+    for n in range(horizon):
         active = [i for i in range(len(NAMES)) if i in k and evidence[i] > EPSILON]
         if not active:
             break
