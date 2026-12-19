@@ -292,3 +292,28 @@ A defensible v1.5.0 can be a rigorous theoretical preprint if it:
 - includes a completed formal-baseline comparison or transparently states that non-equivalence remains unresolved.
 
 **Current verdict:** the manuscript has a potentially useful formalization and a conditionally sound Proposition 4, but its broad novelty claim is not yet established. The next decisive task is the formal baseline comparison in §3, followed by a claim-by-claim revision of the manuscript. A more polished narrative cannot substitute for either.
+
+
+## 9. Literature update: adaptive compression and online structure learning (2025)
+
+A directly relevant post-2020 publication must be added to the comparison:
+
+**Nagy, D. G., Orbán, G., & Wu, C. M. (2025).** Adaptive compression as a unifying framework for episodic and semantic memory. *Nature Reviews Psychology, 4*, 484–498. https://doi.org/10.1038/s44159-025-00458-6
+
+This is a Perspective, not a new single computational experiment. Its central proposal is that memory should be understood as online structure learning: the generative model of environmental regularities is itself continually learned, while semantic memory and episodic memory play complementary roles. Semantic memory supports efficient compression using the current model; episodic memory preserves selected, relatively raw or surprising experiences that may later reveal that the current structural hypothesis is inadequate. The paper discusses path dependence, curriculum effects, prioritized replay, and variable-rate encoding.
+
+### Implications for Restorage Drift
+
+This work is closer to the broad narrative of iterative compression and evolving memory than the 2020 semantic-compression paper alone. It makes any claim that Restorage Drift is the first or general theory of resource-constrained iterative memory transformation especially untenable. It also sharpens the distinction between two modelling targets:
+
+- **Adaptive compression / online structure learning:** the generative model or structural hypothesis changes as experience accumulates; episodic traces can preserve information that the current model would otherwise discard.
+- **Current Restorage Drift instantiation:** the prior is fixed; there is no generative-model learning, structural-hypothesis revision, or episodic reserve; a finite candidate support is subject to irreversible removal and a separately specified evidence-threshold process; the reconstruction update has a conditional terminal-support theorem.
+
+The latter may be a useful formal subsystem or stylized limiting case, but it is not a replacement for the broader adaptive-compression account. The 2025 Perspective does not, on the material inspected, derive the exact relative-mass removal rule or the same terminal-support cutoff. This difference is a candidate formal distinction, not evidence of priority or empirical superiority.
+
+### Consequence for v1.5.0
+
+The manuscript's related-work section now includes this 2025 account and explicitly narrows the claim. Future novelty language should be restricted to the specified candidate-level recursion and its conditional support result. The paper should not claim novelty for iterative compression, adaptive memory, online updating, path dependence, resource-constrained memory, or cross-system recurrence in general.
+
+**Source inspected:** Nature Reviews Psychology article landing-page metadata and abstract, plus the author-hosted PDF's accessible text. This is not a full systematic review. Full bibliographic metadata verified from the publisher listing: published 5 June 2025, volume 4, pages 484–498, DOI 10.1038/s44159-025-00458-6.
+
