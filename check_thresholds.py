@@ -99,35 +99,45 @@ LATEX_BLOCK = re.compile(r"^```\{=latex\}.*?^```", re.S | re.M)
 NUMBER_WORDS = {w: n for n, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
     "fifteen sixteen seventeen eighteen nineteen twenty".split())}
+NUMBER_WORDS["twenty-one"] = 21
 
 ROWS = [
-    # Prediction 1's null is one half because the prediction names the two answers it contrasts -
-    # the record's assertion and the prior's preference - so a system with no re-storage effect is
-    # exchangeable between them. .25 is Prediction 5a's null, where the contest is against all four
-    # candidates and the foils are genuine possibilities. At .5 the old 26-of-40 line sat at .040.
+    # Prediction 1's one-half rate is a planning value only. The audit shows that absence of
+    # re-storage does not make the record's assertion and the prior-favoured answer exchangeable:
+    # the prior-favoured answer was selected for the model's expected preference. The check below
+    # requires the protocol to say so and to require Arm C calibration. At .5 the old 26-of-40
+    # line sat at .040 and the 28-of-40 line at .0083, both conditional arithmetic only.
     {"key": "1", "label": "1 Directionality", "n": ITEMS, "p0": 0.50, "p1": 0.75,
      "support": 28, "failure": 23,
      "text": ["at least 28 of 40 items", "at most 23 of 40"]},
-    {"key": "5a", "label": "5a Attractor mode", "n": PAIRS, "p0": 0.25, "p1": 0.75,
+    # Clause numbering in S1: 5a is the distance-ordering (closeness) clause and
+    # 5b is the terminal-mode clause. The v1.4.1 draft had these two labels and their
+    # planning rates crossed; the planning rates are restored here to the right clauses.
+    # Section 7.2 carries the provisional paired-design calibration (unfrozen).
+    {"key": "5a", "label": "5a Pair ordering", "n": PAIRS, "p0": 1 / 3, "p1": 0.75,
      "support": 14, "failure": 9,
      "text": ["at least 14 of the 20 pairs", "At most 9 of 20"]},
-    {"key": "5b", "label": "5b Pair ordering", "n": PAIRS, "p0": 1 / 3, "p1": 0.75,
+    {"key": "5b", "label": "5b Attractor mode", "n": PAIRS, "p0": 0.25, "p1": 0.75,
      "support": 14, "failure": 9,
      "text": ["at least 14 of the 20 pairs", "At most 9 of 20"]},
     # 5c is Proposition 4's cutoff clause, scored on the blinded text coding and not on
     # recovery: the probe answers from the prior, so a recovered set would be prior-shaped
     # whatever the summary held. Given the size k of the carried set, a null set is uniform
     # among C(4,k) subsets and exactly one is the prior's top k, so a chain lands on an upper
-    # set with probability at most 1/4 and a pair on the same top k with at most 1/16.
-    {"key": "5c", "label": "5c Support cutoff", "n": PAIRS, "p0": 1 / 16, "p1": 0.75,
+    # set with probability at most 1/4. The two chains share item, prior, arm and budget, so
+    # their carried sets are not assumed independent. The pair event is a subset of the first
+    # chain's event, so 1/4 is a conservative pair-level bound under arbitrary dependence.
+    {"key": "5c", "label": "5c Support cutoff", "n": PAIRS, "p0": 0.25, "p1": 0.75,
      "support": 14, "failure": 9,
-     "text": ["an upper set of $\\hat P$", "one in sixteen for the cutoff",
+     "text": ["an upper set of $\\hat P$", "one in four for the cutoff",
+     "does not assume the two chains are independent",
      "The 5c power assumes all twenty pairs exercise the cutoff"]},
     {"key": "7", "label": "7 Mode sensitivity", "n": ITEMS, "p0": 0.50, "p1": 0.80,
      "support": 28, "failure": 23,
      "text": ["at least 28 of 40 items", "Sign agreement in 23 or fewer"]},
-    # Prediction 9's null: two independent uniform landmark times over cycles 0..10, lag 0..2,
-    # counts (11 + 10 + 9) / 11^2 = 30/121; the table displays it to two decimals as .25.
+    # Prediction 9's planning reference: two independent uniform landmark times over cycles 0..10,
+    # lag 0..2, counts (11 + 10 + 9) / 11^2 = 30/121; the table displays it as .25. The protocol
+    # states this is not an established null and requires the permutation calibration of 7.2.
     {"key": "9", "label": "9 Evidence lag", "n": CODED_CHAINS, "p0": 30 / 121, "p1": 0.80,
      "support": 90, "failure": 84,
      "text": ["at least 90 of the 120 coded chains", "84 or fewer is failure"]},
@@ -685,7 +695,7 @@ def check_quotes(include_pages: bool) -> list[str]:
                        f"but this tree's build is v{built}")
         if pages["paper"]:
             figure(".zenodo.json", "paper", m.group(3), pages["paper"], "pp")
-    m = re.search(r"(?:a|an) ([a-z]+)-page test protocol", description)
+    m = re.search(r"(?:a|an) ([a-z]+(?:-[a-z]+)?)-page test protocol", description)
     if not m:
         out.append(".zenodo.json: the S1 page phrase was not found")
     elif pages["S1"]:
@@ -1218,6 +1228,52 @@ ARTIFACTS = ("Restorage Drift.pdf", "Restorage Drift.docx",
 # byte count and required to keep the placeholder, so the impossibility is a rule rather than
 # something each release rediscovers.
 CARRYING_FILE = "DEPOSIT.md"
+
+
+def check_null_calibration(text: str) -> list[str]:
+    """Section 7.2 and the construction standard must remain visible and honest.
+
+    The audit found that correct binomial arithmetic was being read as established error
+    control. This check holds the protocol to the distinction: provisional and unfrozen rows
+    are planning values only, 5c keeps the dependence-free 1/4 bound, the confirmation set is marked not
+    built, and the construction standard is present in the tree and named by S1.
+    """
+    out: list[str] = []
+    flat = " ".join(text.split())
+    for anchor, why in (
+            ("### **7.2 Null-model justification and calibration**", "the null-calibration section"),
+            ("Provisional paired-design calibration results", "the paired-calibration results"),
+            ("None of those five calibrations is frozen or established", "the unfrozen caveat"),
+            ("scripts/null_calibration.py", "the paired-calibration script"),
+            ("candidate 34/28", "the Prediction 7 paired candidate line"),
+            ("no single pre-run $p_0$", "the Prediction 9 conditional-null statement"),
+            ("does not assume the two chains are independent", "the 5c dependence caveat"),
+            ("permutation null", "the Prediction 9 permutation calibration"),
+            ("not ready for confirmatory execution", "the execution gate"),
+            ("does not yet exist", "the confirmatory-set status"),
+            ("No registration has been filed", "the registration status")):
+        if anchor not in flat:
+            out.append(f"null calibration: expected {why} ({anchor!r})")
+    audit_path = ROOT / "PREDICTION-AUDIT.md"
+    if audit_path.exists():
+        audit = " ".join(audit_path.read_text(encoding="utf-8").split())
+        for anchor, why in (
+                ("## 6. Provisional paired-design calibration (19 December 2026, unfrozen)",
+                 "the audit's provisional calibration section"),
+                ("None is established until a later protocol version and registration freeze",
+                 "the audit's unfrozen caveat"),
+                ("scripts/null_calibration.py", "the audit's calibration script")):
+            if anchor not in audit:
+                out.append(f"audit calibration: expected {why} ({anchor!r})")
+    standard = ROOT / "Item-Construction Standard.md"
+    if not standard.exists():
+        out.append("Item-Construction Standard.md: missing from the tree")
+    if "Item-Construction Standard.md" not in text:
+        out.append("S1: does not name Item-Construction Standard.md")
+    if "Legacy pilot sets" not in (standard.read_text(encoding="utf-8") if standard.exists() else ""):
+        out.append("Item-Construction Standard.md: the legacy-pilot caveat is missing")
+    print("    audit    null status flagged; Item-Construction Standard.md present")
+    return out
 
 
 def check_item_record(text: str) -> list[str]:
@@ -2136,13 +2192,16 @@ def main() -> int:
     # 6. Prediction 1's no-effect rate and the alpha it states against it. The four-way floor is
     #    not restated in P1: it is 5a's null, and a second inline value is a second thing to keep
     #    in step for no decision it changes.
-    p1_line = next((ln for ln in text.splitlines() if ln.startswith("1. **Directionality.**")), "")
-    if "The no-effect rate is one half" not in p1_line:
-        problems.append("prediction 1: the no-effect rate is not stated as one half")
-    if "two named answers" not in p1_line:
-        problems.append("prediction 1: the null no longer names the two answers it contrasts")
-    if "Prediction 5a" not in p1_line:
-        problems.append("prediction 1: the null no longer says which prediction owns one quarter")
+    p1_line = next((ln for ln in text.splitlines()
+                    if ln.startswith("1. **Directionality (provisional null).**")), "")
+    for anchor, why in (
+            ("planning values only", "the one-half rate is labelled provisional"),
+            ("not valid", "the v1.4.0 exchangeability argument is rejected"),
+            ("one-step response from prior knowledge", "the failure direction is stated"),
+            ("Arm C", "the no-re-storage control is named"),
+            ("Prediction 5b", "one quarter is assigned to the four-candidate mode contest")):
+        if anchor not in p1_line:
+            problems.append(f"prediction 1: {why} ({anchor!r} missing)")
     inline = re.findall(r"\\alpha = ([0-9.]+) \\times 10\^\{(-?\d+)\}", p1_line)
     if len(inline) != 1:
         problems.append(f"prediction 1: expected one inline alpha, found {len(inline)}")
@@ -2155,22 +2214,22 @@ def main() -> int:
     #     stray control bytes passed every test, and it quotes two alphas at the same null:
     #     the old 26-of-40 line, which did not hold, and the 28-of-40 line that replaced it.
     para = next((ln for ln in text.splitlines()
-                 if ln.startswith("**Prediction 1's no-effect rate was the wrong one.**")), "")
+                 if ln.startswith("**Prediction 1's one-half rate is not established.**")), "")
     if not para:
-        problems.append("7.1: the Prediction 1 correction paragraph is missing")
+        problems.append("7.1: the Prediction 1 null-status paragraph is missing")
     else:
         if "one half" not in para:
-            problems.append("7.1: the correction paragraph no longer names the no-effect rate")
+            problems.append("7.1: the null-status paragraph no longer names the one-half rate")
         for claim in ("26 of 40", "28 of 40"):
             if claim not in para:
-                problems.append(f"7.1: the correction paragraph no longer quotes {claim}")
+                problems.append(f"7.1: the null-status paragraph no longer quotes {claim}")
         quoted = []
         for m in re.finditer(r"\\alpha = ", para):
             token = TOKEN.match(para, m.end())
             if token:
                 quoted.append(numbers(token.group(0))[0][1])
         if len(quoted) != 2:
-            problems.append(f"7.1: expected two inline alphas in the correction paragraph, "
+            problems.append(f"7.1: expected two inline alphas in the null-status paragraph, "
                             f"found {len(quoted)}")
         else:
             for got, k in zip(quoted, (26, 28)):
@@ -2178,21 +2237,19 @@ def main() -> int:
                 if got <= 0 or abs(math.log10(want / got)) > ALPHA_QUOTE_TOLERANCE:
                     problems.append(f"7.1: the alpha for {k} of 40 reads {got:.3g}, "
                                     f"computes {want:.3g}")
-        # The rate is an argument, not an assertion: the paragraph must still say why the two
-        # named answers are exchangeable and why one quarter is 5a's null rather than this one.
-        for anchor in ("equal footing", "Prediction 5a"):
+        for anchor in ("argument fails", "Arm C", "Prediction 5b"):
             if anchor not in para:
-                problems.append(f"7.1: the correction paragraph no longer gives {anchor!r}")
+                problems.append(f"7.1: the null-status paragraph no longer gives {anchor!r}")
 
-    # 6c. the paragraph that rules out the strict null, which is the other candidate rate.
+    # 6c. the paragraph that explains why a planning half is kept but not treated as a bound.
     strict = next((ln for ln in text.splitlines()
-                   if ln.startswith("**Why one half, and not zero.**")), "")
+                   if ln.startswith("**Why one half is a planning reference, not an established null.**")), "")
     if not strict:
-        problems.append("7.1: the paragraph rejecting a zero no-effect rate is missing")
+        problems.append("7.1: the Planning-reference paragraph is missing")
     else:
-        for anchor in ("least favourable", "Arm B1", "proxy"):
+        for anchor in ("proxy", "Arm C", "Arm B1"):
             if anchor not in strict:
-                problems.append(f"7.1: the zero-rate paragraph no longer gives {anchor!r}")
+                problems.append(f"7.1: the planning-reference paragraph no longer gives {anchor!r}")
 
     # 7. the design facts the unit counts rest on
     for anchor in ("three replicates per item and arm-cell",
@@ -2213,6 +2270,7 @@ def main() -> int:
     problems.extend(check_registration_draft())
     problems.extend(check_item_set_names())
     problems.extend(check_item_record(text))
+    problems.extend(check_null_calibration(text))
     # A build runs while the tree is being prepared for a release: the binaries are about to be
     # replaced, and the tag DEPOSIT.md names may not exist yet. --build therefore checks what a
     # build can check - the documents against their arithmetic and quoted counts - and leaves the

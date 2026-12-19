@@ -1165,3 +1165,27 @@ The paper is 8,963 words / 19 pp; S1 is 10,683 words / 16 pp.
 - Version labels move to `1.4.0`; binaries rebuilt; deposit inventory regenerated.
 
 The paper is 9,945 words / 22 pp; S1 is 11,251 words / 17 pp.
+
+## [1.4.1] — 2026-12-19
+
+- Independent audit corrections to S1: Prediction 5c's pair-level null changes from
+  `1/16` to a conservative `1/4` bound that assumes no independence between paired
+  chains (`alpha = 3.0e-5`).
+- S1 adds Section 7.2 with **provisional paired-design calibrations** for
+  Predictions 1, 5a, 5b, 7 and 9, reproduced by `scripts/null_calibration.py`:
+  exact discordant-item sign/McNemar for 1; strict no-drift matched-start
+  simulation for 5a (`p0 = .016` working bound); conservative dependence-free
+  pair bound `1/4` for 5b; paired shared-paraphrase null `p0 = 2/3` for 7
+  (current 28/40 line alpha `.397`; candidate 34/28 alpha `.0079`, power .286 at
+  `p1 = .80`); within-item permutation null for 9 (no fixed `p0`). Corrects the
+  crossed 5a/5b labels and planning rates. **None is frozen or established**;
+  Section 7.1 rates remain planning arithmetic and no confirmatory verdict is
+  issued until the new calibration is frozen in a protocol version.
+- `Item-Construction Standard.md` is added to the tree. The legacy eight-item pilot
+  sets are labelled construction fixtures that fail the current arm-share bound.
+- S1, the submission package, evidence map and research history state explicitly
+  that the forty-item confirmatory set does not exist yet and S1 is not ready for
+  confirmatory execution.
+- `RESEARCH-HISTORY.md` records the published v1.4.0 tag, GitHub release and Zenodo
+  record 25395765 with archive verification.
+- Version labels move to `1.4.1`; both PDFs and DOCX companions are rebuilt. The paper is 9,945 words / 22 pp; S1 is 13,022 words / 21 pp. No new empirical data; no old record is edited.

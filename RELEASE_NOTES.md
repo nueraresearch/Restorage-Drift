@@ -1,13 +1,15 @@
-# Restorage Drift v1.4.0
+# Restorage Drift v1.4.1
 
-Theory paper and its companion proposed direct-validation protocol, with a documented empirical research programme archived separately. The direct protocol has not been run.
+Theory paper and its companion proposed direct-validation protocol, with a documented empirical research programme archived separately. The direct protocol has not been run. This patch revision answers an independent audit of v1.4.0's S1 statistical calibration and construction record, including provisional paired-design null calibrations; no new empirical data were collected.
 
 ## Contents
 
 - `Restorage Drift.md` — the theory paper, source text, 9,945 words.
-- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.4.0`, 22 pp (19 pp in the v1.3.1 preprint record 25386527).
+- `Restorage Drift.pdf` `.docx` — the paper as built at `v1.4.1`, 22 pp (19 pp in the v1.3.1 preprint record 25386527).
 - `Iterative-Summarization Protocol.md` — Supplementary Material S1, source text.
-- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.4.0`, 17 pp (16 pp in the v1.3.1 preprint record 25386527).
+- `Item-Construction Standard.md` — auditable construction rules for item sets, included from the audit revision.
+- `Iterative-Summarization Protocol.pdf` `.docx` — S1 as built at `v1.4.1`, 21 pp (16 pp in the v1.3.1 preprint record 25386527).
+- `scripts/null_calibration.py` — reproducible provisional paired-design null calibrations for Predictions 1, 5a, 5b, 7 and 9.
 - `RESEARCH-HISTORY.md` — archive checks, chronology, evidence classification and traceability.
 - `EVIDENCE-MAP.md` — claim-to-evidence map and correction history.
 - `PREDICTION-AUDIT.md` and `scripts/prediction_audit.py` — prediction audit, validation levels and reproducible power calculations.
@@ -17,7 +19,16 @@ Theory paper and its companion proposed direct-validation protocol, with a docum
 - `registration-pack/pairs-v3-replication/` — frozen qwen replication code, inputs, draws and report.
 - Both figures, and the scripts that produce all of it.
 
-The paper's `.pdf` and `.docx` are the `v1.4.0` builds, made from the Markdown at the tag: they carry the 1.4.0 version line and include the theoretical-scope strengthening, the direct-validation standard and the corrected empirical-status statement. S1's pair is the `v1.4.0` build with the prediction-audit clarifications. `python build.py` and `python make_docx.py` reproduce both pairs byte for byte from a clean clone of the tag.
+The paper's `.pdf` and `.docx` are the `v1.4.1` builds, made from the Markdown in this tree: they carry the 1.4.1 version line and keep the theoretical-scope strengthening, the direct-validation standard and the corrected empirical-status statement. S1's pair is the `v1.4.1` build with the audit corrections. `python build.py` and `python make_docx.py` reproduce both pairs byte for byte from the source.
+
+## What changed in 1.4.1
+
+- Adds `Item-Construction Standard.md` to the tree and records the construction rules for target selection, rival shares, B2 strata, pairing and record validity. The two legacy eight-item pilot sets fail the current `[1/2, 5/8)` bound and are labelled construction fixtures only.
+- Changes Prediction 5c's pair-level null from `1/16` to the conservative `1/4` bound. The pair event is a subset of the first chain's upper-set event, so no independence between paired chains is assumed; alpha is `3.0e-5`.
+- Adds **provisional paired-design calibrations** for Predictions 1, 5a, 5b, 7 and 9 in S1 Section 7.2 and `PREDICTION-AUDIT.md`, reproduced by `scripts/null_calibration.py`. **None is frozen or established.** Prediction 1 uses the exact discordant-item sign/McNemar null; 5a a strict no-drift matched-start simulation (`p0 = .016` working bound); 5b the conservative dependence-free pair bound `1/4`; 7 the paired shared-paraphrase null `p0 = 2/3` (the current 28/40 line has alpha `.397`; candidate 34/28 has alpha `.0079` but low power at `p1 = .80`); 9 a within-item permutation null with no fixed `p0`. Corrects the crossed 5a/5b labels and planning rates. Section 7.1 rates remain planning arithmetic, and the execution gate stays closed until the new calibration is frozen.
+- States explicitly that the forty-item confirmatory set does not exist yet, has not been measured, screened, paired or registered, and that S1 is not ready for confirmatory execution. Corrects the same wording in the submission package and evidence map.
+- Records the published v1.4.0 record (25395765), tag, release and archive verification in `RESEARCH-HISTORY.md`.
+- Rebuilds both PDFs and DOCX files; S1 is 13,022 words / 21 pp, the paper remains 9,945 words / 22 pp.
 
 ## What changed in 1.4.0
 

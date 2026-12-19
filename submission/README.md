@@ -21,8 +21,9 @@ been submitted to a portal.
   direct-validation protocol and has not been run. It is a supplement, not a
   completed empirical study.
 - The current published preprint is Version 1.3.1, record
-  [25386527](https://doi.org/10.5281/zenodo.25386527). Do not claim a v1.4.0 DOI
-  exists until a release has actually been deposited.
+  [25386527](https://doi.org/10.5281/zenodo.25386527). The last repository archive
+  is Version 1.4.0, record [25395765](https://doi.org/10.5281/zenodo.25395765).
+  Do not claim a v1.4.1 DOI exists until its release has actually been deposited.
 - The related empirical programme is one-step kept-versus-cut recovery work,
   archived separately. It does not test the complete multi-cycle mechanism.
   Original record [25252400](https://doi.org/10.5281/zenodo.25252400) had a
@@ -34,7 +35,9 @@ been submitted to a portal.
   one-step contrast is confirmatory. A small four-pair qwen replication is in
   `registration-pack/pairs-v3-replication/`.
 - Current counts measured from the source tree: paper 9,945 words, 22 pp in
-  the PDF, within this series' 10,000-word limit; S1 is 11,251 words, 17 pp.
+  the PDF, within this series' 10,000-word limit; S1 is 13,022 words, 21 pp;
+  S1 has provisional paired-design calibrations in Section 7.2, but they are
+  unfrozen and S1 is not ready for confirmatory execution.
   Recheck the chosen venue's own limits.
 - See [`../EVIDENCE-MAP.md`](../EVIDENCE-MAP.md),
   [`../RESEARCH-HISTORY.md`](../RESEARCH-HISTORY.md),

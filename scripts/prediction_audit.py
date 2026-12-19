@@ -17,11 +17,19 @@ from math import comb, exp, lgamma
 # Section 7.1 rows: label, n, p0, p1, support line, failure line.
 ROWS = (
     ("1 Directionality", 40, 0.50, 0.75, 28, 23),
-    ("5a Attractor mode", 20, 0.25, 0.75, 14, 9),
-    ("5b Pair ordering", 20, 1 / 3, 0.75, 14, 9),
-    ("5c Support cutoff", 20, 1 / 16, 0.75, 14, 9),
+    # S1 clause numbering: 5a is distance ordering and 5b is the terminal mode.
+    # These are the Section 7.1 planning rates; Section 7.2 carries the provisional
+    # paired-design calibrations and says none is frozen.
+    ("5a Pair ordering", 20, 1 / 3, 0.75, 14, 9),
+    ("5b Attractor mode", 20, 0.25, 0.75, 14, 9),
+    # 5c is a conservative pair-level bound of 1/4 under arbitrary dependence between the
+    # paired chains, conditional on the uniform-subset single-chain null. It does not assume
+    # independence and replaces the v1.4.0 1/16 value.
+    ("5c Support cutoff", 20, 0.25, 0.75, 14, 9),
     ("7 Mode sensitivity", 40, 0.50, 0.80, 28, 23),
-    # Two independent uniform landmark times over cycles 0..10: (11 + 10 + 9) / 121 = 30/121.
+    # Planning reference only: two independent uniform landmark times over cycles 0..10 give
+    # (11 + 10 + 9) / 121 = 30/121. S1 Section 7.2 says this null is unestablished and requires
+    # a within-item permutation calibration; the alpha here is conditional arithmetic.
     ("9 Evidence lag", 120, 30 / 121, 0.80, 90, 84),
 )
 

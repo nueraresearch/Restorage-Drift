@@ -83,13 +83,19 @@ A clone without the deposit tag can pass `--no-archive` to skip only the tag/arc
 python3 scripts/prediction_audit.py
 ```
 
-This read-only script recomputes the Section 7.1 binomial lines, Prediction 1 null sensitivity, and the exact joint power of Prediction 5 under the beta-binomial dependence model. It exits 0 and prints:
+This read-only script recomputes the Section 7.1 planning lines, Prediction 1 null sensitivity, and the exact joint power of Prediction 5 under the beta-binomial dependence model. It exits 0 and prints conditional arithmetic: the Prediction 1 sensitivity, the 5a/5b/5c/7/9 rates and the Prediction 9 reference alpha are not established experimental error rates (S1 Section 7.2). Prediction 5c now uses the conservative dependence-free `p0 = .25`, giving alpha `2.95e-5`. It prints:
 
 - per-row alpha, beta and power matching the S1 table;
 - Prediction 1 support probability `.0082945` at `p0=.50`, `.0012307` at `.45`, `.0001193` at `.40`, `.00000021` at `.30`;
 - Prediction 5 per-clause power `.785782`, independent joint power `.485184`, and joint power `.539329`, `.595539`, `.662043`, `.785782` at intraclass correlation `.25`, `.50`, `.75`, `1.00`.
 
-The full prediction audit table and the three validation levels are in `PREDICTION-AUDIT.md`.
+The paired-design calibrations are separate:
+
+```sh
+python3 scripts/null_calibration.py
+```
+
+This read-only script prints provisional paired-design null results for Predictions 1, 5a, 5b, 7 and 9. None is frozen or established: the calibration becomes binding only when a later protocol version and registration fix the null generators, tie rules, candidate thresholds and script digest. It prints the exact discordant-item sign/McNemar null for Prediction 1; strict no-drift matched-start simulations for 5a (`p0 = .016` working bound) and 5b (conservative pair bound `1/4`); the shared-paraphrase `p0 = 2/3` null for Prediction 7 with the current and candidate lines; and the within-item permutation checking results for Prediction 9. The full prediction audit table, the provisional results and the three validation levels are in `PREDICTION-AUDIT.md`.
 
 ## 4. Archived empirical analyses
 
@@ -216,7 +222,7 @@ The current pack gives `26 files checked; 0 mismatches`. For a completed release
 
 ## 6. Contamination and item handling
 
-Do not publish the confirmatory item text or assemble it into a public repository or prompt file. S1's contamination screen assumes the target model has not seen the confirmatory items. Publishing item text places it in future training data and defeats the screen that justifies item retention. The two unmeasured pilot sets under `registration-pack/` exercise construction; the forty-item confirmatory set is built, screened and held in the registration until the first chain is analysed, as S1 states. This guide does not print item text.
+Do not publish the confirmatory item text or assemble it into a public repository or prompt file. S1's contamination screen assumes the target model has not seen the confirmatory items. Publishing item text places it in future training data and defeats the screen that justifies item retention. The two unmeasured pilot sets under `registration-pack/` exercise construction and predate the current arm-share rules; they are not confirmatory items. The forty-item confirmatory set does not yet exist. It must be built under the included `Item-Construction Standard.md`, measured at q = 20, screened, paired and frozen under a manifest before any chain runs, and only after the S1 Section 7.2 null calibration. This guide does not print item text.
 
 ## 7. What this guide does not claim
 

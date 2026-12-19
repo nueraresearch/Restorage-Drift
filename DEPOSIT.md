@@ -6,16 +6,20 @@ rather than against a page that may have been cached.
 
 ## Research artifacts in this record
 
-Version `v1.4.0` carries the theoretical paper, S1, and materials from the related
+Version `v1.4.1` carries the theoretical paper, S1, and materials from the related
 empirical research programme. The programmes are separate: the empirical studies test a
 one-step paired-recovery contrast and do not validate the complete multi-cycle theory.
 `RESEARCH-HISTORY.md` is the authoritative trace of datasets, protocols, analyses,
 corrections and limits.
 
-Included in the tree at tag `v1.4.0`:
+Included in the tree at tag `v1.4.1`:
 
-- `Restorage Drift.md`, `.pdf` and `.docx` — the v1.4.0 theoretical manuscript, and
+- `Restorage Drift.md`, `.pdf` and `.docx` — the v1.4.1 theoretical manuscript, and
   `Iterative-Summarization Protocol.*` — S1, the proposed direct-validation protocol.
+- `Item-Construction Standard.md` — auditable item-construction rules, added in the
+  v1.4.1 audit revision.
+- `scripts/null_calibration.py` — reproducible provisional paired-design null
+  calibrations for Predictions 1, 5a, 5b, 7 and 9; none is frozen or established.
 - `review-packs/first-paper-erratum/` — outside-review pack for original paired record
   25252400 and erratum record 25254730, with core reports and all reference source files.
 - `review-packs/followup/` — outside-review pack for completed follow-up report
@@ -37,48 +41,50 @@ Held in separate Zenodo deposits rather than copied wholesale into this tree:
 | [25257889](https://zenodo.org/records/25257889) | Frozen corrected follow-up design (11 files), deposited before new kept draws. |
 | [25349321](https://zenodo.org/records/25349321) | Completed follow-up report (11 files): full raw/work data, report, freeze and code. |
 | [25386527](https://zenodo.org/records/25386527) | Revised v1.3.1 preprint (4 files): Markdown, PDF, DOCX and theory brief. |
-| [25247102](https://zenodo.org/records/25247102) | Last repository deposit (`v1.3.0`, one archive file). |
+| [25395765](https://zenodo.org/records/25395765) | Repository release archive (`v1.4.0`, one archive file). |
+| [25247102](https://zenodo.org/records/25247102) | Earlier repository deposit (`v1.3.0`, one archive file). |
 
 Tag-only tag (not deposited): `v1.3.1` — aligned the paper with preprint record 25386527;
 it has no GitHub release and no Zenodo repository archive. The previous repository deposit
-is `v1.3.0`.
+is `v1.4.0`, record 25395765.
 
 The full `openai/gpt-oss-120b` follow-up raw/work data and frozen design, the
 item-construction working packs, the S1 Stage 1 package, and the exploratory
-analysis inputs remain outside the `v1.4.0` tag under `registration-pack/` and are
+analysis inputs remain outside the `v1.4.1` tag under `registration-pack/` and are
 available in the records or working files named in `RESEARCH-HISTORY.md`.
 
 ## The source archive
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
-without anything untracked or ignored. This release's tree is **100 files,
-3,567,887 bytes**:
+without anything untracked or ignored. This release's tree is **102 files,
+3,647,650 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `.gitattributes` | 114 | `95c07fd72d298e7f3cc311f360dda0095f4ebda1832749c2db46fe7cd53b84a6` |
 | `.gitignore` | 474 | `9d11f25fe027ba4e443c67e01b2262a25fd09767a2afbfff73622521b84e0c83` |
-| `.zenodo.json` | 4,158 | `e9870af4a617ccfb7ecf327ae6bc052d594d3b184704bd23fb1c1981aa5397f4` |
+| `.zenodo.json` | 4,468 | `bbac33cdcf261d817b48ceb4a5c557c91e23713430fe66d84a7c6256f517aeeb` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 78,503 | `baf9b928326727515d758c0d9d8bd43efa5a506e1ab54720f1bc984fe03c0ec8` |
+| `CHANGELOG.md` | 80,161 | `2f30701cc7c29d04278b9890e0831527e9f77668091ec5d8159834062e74104e` |
 | `DECISIONS.md` | 9,313 | `afcc7dc6547565813a2c6c95d1011415973ce77d49f0dffa9e35e44ca56c26c6` |
-| `DEPOSIT.md` | 29,073 | — |
-| `EVIDENCE-MAP.md` | 16,692 | `4e4d8eb54d8aac118aab0d877bea9ff3a6af29c61ee3b7a71e4c067732554e11` |
-| `Iterative-Summarization Protocol.docx` | 41,455 | `10661be93b1ff3c02f608cf12ee158308f28d759a6eee30859a686d4ea3b5dd0` |
-| `Iterative-Summarization Protocol.md` | 65,133 | `bddde524906521c3a95e7af71daa6d51471c6b9696cb20c05c605ae1f39fccb8` |
-| `Iterative-Summarization Protocol.pdf` | 278,213 | `d3789eb1302a30a66471563051a5317954441a3dea281387322a2ed47b7a0924` |
+| `DEPOSIT.md` | 29,913 | — |
+| `EVIDENCE-MAP.md` | 17,217 | `973bf3d297063fab6a810403e6443cc4b9e44c8213913dd43037aac37376d984` |
+| `Item-Construction Standard.md` | 11,887 | `8409eab1813e05d289e4e87845ca010b09e3588b519faee148bc4dbcc324f3db` |
+| `Iterative-Summarization Protocol.docx` | 46,812 | `830c17308b774111bf2a659bc422459f0179d202bde4f5978b213b3f7be84f38` |
+| `Iterative-Summarization Protocol.md` | 76,919 | `c09bfbd3908110cb8a2044f05a7e8116f1c2b0d275a17c68efddbaac0efd452e` |
+| `Iterative-Summarization Protocol.pdf` | 293,363 | `ea7198e053c03e7f29378ff32fdfe1874064b59519b4ba127f1f6bb92e9c866e` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
-| `PREDICTION-AUDIT.md` | 27,773 | `da50226c62f6a509b45025bf25645bf70afa7f23f51e13268d39db61aeae5330` |
-| `README.md` | 23,036 | `45e4bacc13d3dff436af500169c3b77b974d168d6f1b9e6c2ddc2373ae47d2c1` |
-| `RELEASE_NOTES.md` | 22,523 | `c21195f88b45ebe7d21a756a7ff1b2015a6474b88b4812df60aca0fc86ae7a1f` |
+| `PREDICTION-AUDIT.md` | 36,677 | `aa59d3ca8423caa2ae4efbb500c822ec8ed698a3b25d2dc05a14d3cef0550926` |
+| `README.md` | 24,072 | `84f72900f8d5d5c79adeb5d695b6588f12ff280e585fbb46258033d9cc615a19` |
+| `RELEASE_NOTES.md` | 24,730 | `cad69bbd7b8a2da2d95a127a5899165ce325f38b04d43c63287c8667d334a307` |
 | `RELEASING.md` | 6,953 | `13f9e1df4e12c16fbca5cab1ccc2b951d89935ec4c804eb224646c8b93ef3010` |
-| `REPRODUCING.md` | 14,114 | `4d8247b25878fb479f1a1db377a596d20d0a2d80d85554ed56a9c192923f5862` |
-| `RESEARCH-HISTORY.md` | 39,861 | `65e644a90e137dafa90d50033f39bc0bf185ea216cf6c8a51d06cb2acf276b3a` |
-| `Restorage Drift.docx` | 331,204 | `6f6cf1ebbb6abdb8ed3e7852117e34437aee7e39acac0f7f1d2d9544a83abe63` |
-| `Restorage Drift.md` | 70,402 | `156c2372baa741b6b3cf89af653426ab433842d7b9b3d7e273faf11d6f0e30b3` |
-| `Restorage Drift.pdf` | 660,845 | `820cba81187f7195340b874f29b187cd62b72bdafcab59c629af85b5f35641c3` |
+| `REPRODUCING.md` | 15,360 | `2add87888f59f4e992cbd473d4700026f6d3df5909cfd9711b541e604a6035ac` |
+| `RESEARCH-HISTORY.md` | 43,849 | `f2a1a6b094dac94ad6eb5f44b44c96a6264f7b4d05fd326d84afd48ba2b08781` |
+| `Restorage Drift.docx` | 331,204 | `c4e20183d2931ab6c145bb0ba9d433bff6f476e84f4db53d33ecf4aa633c4803` |
+| `Restorage Drift.md` | 70,402 | `f48d1e5b3c601b0b8ca9f3985a9ba4a15367d368d85954c67e6817fde084060b` |
+| `Restorage Drift.pdf` | 660,845 | `b83f7ed8bb455426006a4f9d6027610acea3b9ecf1db51c42ad30ed450b5d53a` |
 | `build.py` | 11,591 | `919c456164e61b44683bbfe8e48f5e252c788a14be61b2d77954f1c091523f10` |
-| `check_thresholds.py` | 113,295 | `ba14756cf0ce54977ccb7a795b7b2da4139fcd681404f7f62815340e6aba816c` |
+| `check_thresholds.py` | 117,028 | `b03b88d24afbed111cf7d5317a93b1c5e10e774875bdca75d58a1a9ac4759c5a` |
 | `fig-header.tex` | 200 | `ae7a1117341dda5f45d2bc8c81b400afc9f0f9716598d2c08d5924fbeb97420f` |
 | `figures/fig1-cycle.png` | 116,678 | `bf577138d0a255c194eee2fbed22071d0e45016688389dc8b66ecceeef247397` |
 | `figures/fig2-drift.png` | 190,526 | `0e081be4b901d6768395b52d2b21e83604f21c6401f2a3967f766bedc0b562c1` |
@@ -148,26 +154,27 @@ without anything untracked or ignored. This release's tree is **100 files,
 | `review-packs/followup/core/followup.report.metadata.json` | 4,644 | `1ff283ff0e3020e471ca5a1fd40190739997e103a4e63eed0ae5fd3e9c3e82e0` |
 | `review-packs/followup/core/pairs.followup.report.json` | 26,723 | `97e9f6cbca4fad4d8c29a819438643de90bda82bbcfec291e56c7983e7b01c32` |
 | `scripts/check-author.py` | 2,122 | `40c1654d4443db8d2b20dfdad377d874b9a25b93f3586aa04ca1982699da8a8f` |
-| `scripts/prediction_audit.py` | 5,229 | `d711b01eec56a8eedf4d33b89a46b566632ccb2852850b2c7254b2288e2bb590` |
+| `scripts/null_calibration.py` | 9,652 | `5586aada85ae65581f11aab7ce91df72ff1d53cd333c05936b5adc10f6339336` |
+| `scripts/prediction_audit.py` | 5,869 | `d8b5f3ebfd75dd165352d8a7f783879bbf6233db9eaf29c0c676b4290e51bdd6` |
 | `simulation.py` | 14,041 | `217a96e5c724b83df543d45a9dc3398e22805395f99ffb28d01e6190ae5394e7` |
-| `submission/ABSTRACT-KEYWORDS-DECLARATIONS.md` | 8,576 | `9d1cad5da947a54a7c92a319fae74841206d9def81a9ee54a9db39c1369892fa` |
+| `submission/ABSTRACT-KEYWORDS-DECLARATIONS.md` | 9,174 | `089a2f2d776894fc4e1b47ef4847ee9e0168815ca457793497d0e42f08485902` |
 | `submission/COVER-LETTER.md` | 3,197 | `739baaa7e32c9744b880e570a60642ccdb8e80fbbe18ed52ea74a9482bd2b1a8` |
-| `submission/README.md` | 3,042 | `53675fc43c79c71c4ca9707f06cba6bc5a1ae90e462b3839955fb5013a3ff2e3` |
+| `submission/README.md` | 3,288 | `fc9ed301b7bb89ecc8fd6b5e19d16d89ac37fa6a5ae9a14aaec2420cc323c4fb` |
 | `submission/SUBMISSION-CHECKLIST.md` | 5,967 | `c903cd3bcb8a16bde17cb651e0c6bef0c5492241dbea4882dafb7600082a4d50` |
 | `tests/mutation_check.py` | 28,622 | `91922d13e7da2ed6df7efa60aad90c94ab0974e324e2cc5195fb98bc39d143d9` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **3,567,887** | |
+| **Total** | **3,647,650** | |
 
 Reproduce the count and the total:
 
 ```sh
-git ls-tree -r --long v1.4.0 | awk '{n++; s+=$4} END {print n, s}'
+git ls-tree -r --long v1.4.1 | awk '{n++; s+=$4} END {print n, s}'
 ```
 
 Each row's SHA-256 is the digest of that file as served in the archive, so the table is a
-manifest of the deposit and not only a byte count. `check_thresholds.py` hashes every file at tag `v1.4.0` and compares it with its row, which needs no network; `python
+manifest of the deposit and not only a byte count. `check_thresholds.py` hashes every file at tag `v1.4.1` and compares it with its row, which needs no network; `python
 check_thresholds.py --archive` adds the served file itself, checking its MD5 against the
-record's and comparing all 100 members with these same rows. A clone that does not hold the
+record's and comparing all 102 members with these same rows. A clone that does not hold the
 tag fails the check instead of passing without a comparison — shallow checkouts are the case
 that matters — and `--no-archive` is the explicit way to say the comparison is not being
 made, which the output then reports.
@@ -182,14 +189,14 @@ a commit and a measurement per pass — until the row and the tag agree.
 The table above was pre-filled from the working tree: every other row was read from the
 files, and this file's own row was solved to its fixed point locally, so the row and the
 tree agree as written. The tag remains. Once the tree is committed and tagged,
-`--inventory v1.4.0` prints the same block, `--verify` holds a pasted copy to the tag
-before anything moves, and the plain checker prints `archive: 100 members match v1.4.0`.
+`--inventory v1.4.1` prints the same block, `--verify` holds a pasted copy to the tag
+before anything moves, and the plain checker prints `archive: 102 members match v1.4.1`.
 
 For a new deposit the inventory is not written by hand. `python release.py prep --version X`
 builds the tree, turns the staged index into a tree object with `git write-tree`, and emits the
 block above from that object — no provisional tag, no amend, no tag move. Its own row is solved
 to a fixed point, and `release.py tag` then commits, tags and runs this checker at the tag.
-`--inventory v1.4.0 --verify` still answers the same question by hand, by pasting the block into
+`--inventory v1.4.1 --verify` still answers the same question by hand, by pasting the block into
 a copy of this file in memory and holding the copy to the tag, so a failing paste is seen without
 committing or moving anything.
 
@@ -207,7 +214,7 @@ would print more and is not what Zenodo receives.
 
 ## What is included and what stays out
 
-The `v1.4.0` tag includes the research artifacts listed above. The remaining
+The `v1.4.1` tag includes the research artifacts listed above. The remaining
 `registration-pack/` working material stays outside the tag even though `.gitignore` also
 lists `registration-pack/`: the qwen replication folder was force-added, so ignore rules do
 not decide what is tracked. Outside the tag are the full gpt-oss paired and follow-up
@@ -222,9 +229,9 @@ entry says nothing about whether a file was committed before the rule was added,
 cannot certify absence:
 
 ```sh
-git ls-tree -r --name-only v1.4.0 | grep -E '^registration-pack/'
-git ls-tree -r --name-only v1.4.0 | grep -icE 'study\.(md|pdf|docx)|registration fields'
-git ls-tree -r --name-only v1.4.0 | grep -icE '\.(aux|log|out|toc|synctex\.gz|pyc)$|__pycache__|\.tmp_'
+git ls-tree -r --name-only v1.4.1 | grep -E '^registration-pack/'
+git ls-tree -r --name-only v1.4.1 | grep -icE 'study\.(md|pdf|docx)|registration fields'
+git ls-tree -r --name-only v1.4.1 | grep -icE '\.(aux|log|out|toc|synctex\.gz|pyc)$|__pycache__|\.tmp_'
 ```
 
 The first command lists only the nine files under `registration-pack/pairs-v3-replication/`;
@@ -287,25 +294,25 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.4.0`; the deposit it comes from is `v1.3.0`, record 25247102, whose members are byte-identical to the files at the `v1.3.0` tag. The `v1.3.1` tag aligned the paper with preprint record 25386527 but has no GitHub release and no Zenodo repository archive. This release (`v1.4.0`) includes the empirical-status and theoretical-scope corrections, the prediction audit, evidence map, reproduction guide and submission package described in `CHANGELOG.md`; its rebuilt paper is 9,945 words / 22 pp and S1 is 11,251 words / 17 pp. Earlier deposits, including `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
+This tree is `v1.4.1`; the deposit it comes from is `v1.4.0`, record 25395765, whose members are byte-identical to the files at the `v1.4.0` tag. The `v1.3.1` tag aligned the paper with preprint record 25386527 but has no GitHub release and no Zenodo repository archive. The `v1.4.1` audit revision includes `Item-Construction Standard.md`, changes Prediction 5c to a dependence-free `1/4` pair-level bound, adds provisional paired-design null calibrations for Predictions 1, 5a, 5b, 7 and 9 in S1 Section 7.2 and `scripts/null_calibration.py` (none frozen or established), corrects the crossed 5a/5b labels and planning rates, and states that the 40-item confirmatory set does not exist; its rebuilt paper is 9,945 words / 22 pp and S1 is 13,022 words / 21 pp. Earlier deposits, including `v1.4.0`, `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
 
 | | |
 | :---- | :---- |
-| Zenodo record | https://zenodo.org/records/25247102 |
-| Version DOI (v1.3.0) | `10.5281/zenodo.25247102` |
+| Zenodo record | https://zenodo.org/records/25395765 |
+| Version DOI (v1.4.0) | `10.5281/zenodo.25395765` |
 | Concept DOI (all versions) | `10.5281/zenodo.24655062` |
-| Registered | 2026-12-15T16:42:06Z |
+| Registered | 2026-12-18T19:10:58Z |
 | State | published, findable, open access |
-| File | `nueraresearch/Restorage-Drift-v1.3.0.zip`, 1,718,761 bytes |
-| File MD5 | `6e445d164bbddd1977c9b78754d85bad` |
+| File | `nueraresearch/Restorage-Drift-v1.4.0.zip`, 1,955,291 bytes |
+| File MD5 | `5483164b5e7f9e8d8fd0ba9d97aea98e` |
 
 `--archive` reads the record URL, the served file's name and its MD5 from this file, so it
-downloads the `v1.3.0` archive, checks that MD5 against the record, and then holds the archive
+downloads the `v1.4.0` archive, checks that MD5 against the record, and then holds the archive
 to the `DEPOSIT.md` it carries: every member against the row beside it, its self row against
 its own size, and its `Total` against the sum of those rows. Only then are that manifest and
-this one compared. Because the archive is the `v1.3.0` deposit, the two manifests are expected
-to agree member for member: a member whose row differs is reported as newer than the deposit,
-the rest must match byte for byte, and a member whose bytes differ while its row does not is a
+this one compared. Because the archive is the `v1.4.0` deposit and this tree is the later
+`v1.4.1` revision, a member whose row differs is reported as newer than the deposit, the rest
+must match byte for byte, and a member whose bytes differ while its row does not is a
 contradiction and fails, because nothing declares it. No separate
 list is kept, so a post-deposit edit costs its row and nothing else. The version DOI names a
 release and is the one to cite; the concept DOI names the project and resolves to the newest
@@ -313,16 +320,15 @@ version. A published version is not edited: `v1.2.10` keeps its DOI and its byte
 
 ## The built artifacts, as built for this version
 
-The four binaries below are the `v1.4.0` builds, made from the Markdown at that tag;
-`python build.py` and `python make_docx.py` reproduce them byte for byte from a clean clone of
-the tag.
+The four binaries below are the `v1.4.1` builds, made from the Markdown in this tree;
+`python build.py` and `python make_docx.py` reproduce them byte for byte from this source tree.
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
-| `Restorage Drift.pdf` | 660,845 | `820cba81187f7195340b874f29b187cd62b72bdafcab59c629af85b5f35641c3` |
-| `Restorage Drift.docx` | 331,204 | `6f6cf1ebbb6abdb8ed3e7852117e34437aee7e39acac0f7f1d2d9544a83abe63` |
-| `Iterative-Summarization Protocol.pdf` | 278,213 | `d3789eb1302a30a66471563051a5317954441a3dea281387322a2ed47b7a0924` |
-| `Iterative-Summarization Protocol.docx` | 41,455 | `10661be93b1ff3c02f608cf12ee158308f28d759a6eee30859a686d4ea3b5dd0` |
+| `Restorage Drift.pdf` | 660,845 | `b83f7ed8bb455426006a4f9d6027610acea3b9ecf1db51c42ad30ed450b5d53a` |
+| `Restorage Drift.docx` | 331,204 | `c4e20183d2931ab6c145bb0ba9d433bff6f476e84f4db53d33ecf4aa633c4803` |
+| `Iterative-Summarization Protocol.pdf` | 293,363 | `ea7198e053c03e7f29378ff32fdfe1874064b59519b4ba127f1f6bb92e9c866e` |
+| `Iterative-Summarization Protocol.docx` | 46,812 | `830c17308b774111bf2a659bc422459f0179d202bde4f5978b213b3f7be84f38` |
 
 `check_thresholds.py` holds each of the four files to its size and digest on every plain run,
 which is the check to make at the tag. A build's own passes use `--build` and skip that
@@ -337,15 +343,15 @@ its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to th
   exist and a corrected follow-up is confirmatory for its frozen one-step contrast, but no
   chain under S1 has been run and the complete multi-cycle mechanism is not established.
   See `RESEARCH-HISTORY.md`.
-- The whole tree is machine-checked against the tag, not against a deposit. All 100 files are
-  held to the digests above against tag `v1.4.0` on every run, and the four binaries are
+- The whole tree is machine-checked against the tag, not against a deposit. All 102 files are
+  held to the digests above against tag `v1.4.1` on every run, and the four binaries are
   additionally held from the working tree. A checkout without the tag fails the check rather
   than skipping it: `git fetch --tags` is the fix, and `--no-archive` the deliberate opt-out
-  for a tree that carries no tags. `--archive` reads the `v1.3.0` deposit and holds it to the
+  for a tree that carries no tags. `--archive` reads the `v1.4.0` deposit and holds it to the
   manifest it carries before comparing that manifest with this tree's, so a member whose row
   moved is reported as newer and a member whose bytes moved without its row is a contradiction
   and fails.
-- The metadata check is static, and the record above is its receipt for `v1.3.0` only. It
+- The metadata check is static, and the record above is its receipt for `v1.4.0` only. It
   shows the file carried the required fields before the deposit was made; it does not cover
   a later edit to `.zenodo.json` until that edit is itself deposited.
 - An archive hash quoted from a dry-run transcript is not the hash GitHub serves, since it
