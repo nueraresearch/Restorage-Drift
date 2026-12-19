@@ -2,7 +2,7 @@
 
 **Audit branch:** `audit/v1.5.0-integrity-gate`  
 **Target:** the §5 recursion in the v1.4.1 manuscript and its implementation in `simulation.py`.  
-**Status:** first formal comparison; algebraic equivalences and ablation logic are assessed, while a faithful reproduction of Nagy et al.'s semantic-compression operator remains unavailable. This is not a systematic review or a proof of priority.
+**Status:** formal comparison plus deterministic matched ablations; the Nagy et al. semantic-compression architecture has been recovered from the article, but its trained models/results have not been reproduced and no repeated-compression comparator has been run. This is not a systematic review or a proof of priority.
 
 ## Executive result
 
@@ -132,9 +132,9 @@ To test the evidence variable's distinct role, construct matched trajectories wi
 - an ablation in which evidence is held above threshold;
 - a direct-removal-only model with the same initial support.
 
-Pre-register the evidence-crossing candidates and cycle, and report the first cycle of evidence unavailability separately from the first direct-removal cycle. Otherwise the two loss mechanisms cannot be attributed.
+Pre-register the evidence-crossing candidates and cycle, and report the first cycle of evidence unavailability separately from the first direct-removal cycle. Otherwise the two loss mechanisms cannot be attributed. A deterministic matched demonstration has now been added in `baseline_experiments.py`: with the same initial state and parameters, candidate B crosses the evidence threshold at cycle 8 when its retention is 0.80, while it remains active when retention is held at 1.00. No direct removal occurs in that contrast.
 
-**Finding:** the evidence variable is a distinct formal state variable, but the current sweep does not demonstrate a distinct behavioural contribution from it. A matched evidence-crossing test is required.
+**Finding:** the evidence pathway is computationally separable from direct removal under the constructed settings. This does not establish empirical identifiability, realistic parameter values, or substantive relevance in any application.
 
 ---
 
@@ -142,7 +142,7 @@ Pre-register the evidence-crossing candidates and cycle, and report the first cy
 
 Disable direct removal while retaining the reconstruction update. If evidence support is held fixed, all candidates remain available and the distribution converges to the power-weighted prior on that fixed support. There is no prior-induced terminal subset selection because no candidate can be deleted by relative mass.
 
-This comparison isolates the floor's function:
+This comparison isolates the floor's function. A deterministic matched demonstration has now been added: with evidence held constant, the floor removes candidate D at cycle 0 when θ=0.20, whereas the no-floor ablation retains all four candidates. This verifies the implementation's direct support-truncation behaviour under the selected example; it is not an empirical finding.
 
 | Component | With component | Ablated |
 |---|---|---|
@@ -156,9 +156,9 @@ The model's terminal-support cutoff is therefore a consequence of **combining** 
 
 ## 6. Baseline E: repeated semantic compression
 
-This baseline is **not yet implemented**.
+This baseline is **not yet implemented**. The source method has been recovered from the 2020 article at the architectural level. Nagy et al. use a learned generative model of environmental statistics, approximate posterior inference over latent variables, and decoder-based reconstruction. Their implementations include a chess β-VAE, a text β-VAE, and a context-conditioned Sketch-RNN VAE. The text implementation uses a bag-of-words input, 100-dimensional latent space, sampled latent representations, and a distinct-word constraint in generated word lists. The article's rate–distortion interpretation links β to compression strength.
 
-A faithful implementation requires identifying the exact semantic-compression operator in Nagy, Török, and Orbán (2020), including its generative model, objective, and reconstruction procedure. The Restorage Drift update must not be substituted and relabelled “semantic compression”; doing so would make the comparison circular.
+The Restorage Drift update must not be substituted and relabelled “semantic compression”; doing so would make the comparison circular. The article does not test repeated re-encoding of each reconstruction. Iterating a fixed encoder–decoder would be a new extension, requiring explicit decisions about latent sampling, decoder sampling/MAP, fixed versus updated weights, and cycle-wise distortion metrics. The present repository has not obtained or validated the authors' trained weights, complete preprocessing pipeline, or reference implementation, and has not reproduced a published result. The baseline therefore remains empirically unimplemented.
 
 Required procedure:
 
