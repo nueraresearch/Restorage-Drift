@@ -154,8 +154,8 @@ def simulate(*, theta: float, retention: tuple[float, ...],
             "cycle": n + 1,
             "active": [NAMES[i] for i in next_active],
             "directly_removed_this_transition": [NAMES[i] for i in removed],
-            "state": [round(v, 12) for v in state],
-            "evidence": [round(v, 12) for v in evidence],
+            "state": state[:],
+            "evidence": evidence[:],
         })
 
     terminal = [
@@ -188,9 +188,9 @@ def simulate(*, theta: float, retention: tuple[float, ...],
         "first_direct_removal_cycle": first_direct,
         "first_evidence_unavailability_cycle": first_evidence,
         "terminal_active_set": terminal,
-        "terminal_state": [round(v, 12) for v in state],
-        "analytic_limit": [round(v, 12) for v in analytic_limit],
-        "terminal_evidence": [round(v, 12) for v in evidence],
+        "terminal_state": state[:],
+        "analytic_limit": analytic_limit,
+        "terminal_evidence": evidence[:],
         "trajectory": trajectory,
     }
 
@@ -207,9 +207,22 @@ def summary(result: dict[str, Any]) -> dict[str, Any]:
         "horizon": result["horizon"],
         "terminal_state": terminal,
         "analytic_limit": limit,
-        "terminal_vs_limit_tv": round(0.5 * sum(abs(a - b) for a, b in zip(terminal, limit)), 12),
-        "terminal_vs_limit_max_abs": round(max(abs(a - b) for a, b in zip(terminal, limit)), 12),
+        "terminal_vs_limit_tv": 0.5 * sum(abs(a - b) for a, b in zip(terminal, limit)),
+        "terminal_vs_limit_max_abs": max(abs(a - b) for a, b in zip(terminal, limit)),
     }
+
+
+def rounded(value: Any, digits: int = 12) -> Any:
+    """Round floats only for JSON display; keep internal calculations unrounded."""
+    if isinstance(value, float):
+        if value != 0.0 and abs(value) < 10 ** (-digits):
+            return float(f"{value:.6e}")
+        return round(value, digits)
+    if isinstance(value, dict):
+        return {key: rounded(item, digits) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [rounded(item, digits) for item in value]
+    return value
 
 
 def analytic_terminal_support(support_B: list[str] | None,
@@ -463,7 +476,8 @@ def check(results: dict[str, Any]) -> list[str]:
         errors.append("varied starting record should change removal timing")
     if full_summary["B_post_initial_removal_support"] != varied_summary["B_post_initial_removal_support"]:
         errors.append("varied starting record should share the post-initial-removal support")
-    if full_summary["terminal_state"] != varied_summary["terminal_state"]:
+    if max(abs(a - b) for a, b in zip(full_summary["terminal_state"],
+                                      varied_summary["terminal_state"])) > 1e-9:
         errors.append("varied starting record should converge to the same terminal state")
     for label, config_summary in (("1_full_model", full_summary),
                                   ("5_full_varied_record", varied_summary)):
@@ -514,7 +528,8 @@ def check(results: dict[str, Any]) -> list[str]:
             errors.append(f"{tag}: varied record should share post-initial-removal support")
         if set(varied_s["direct_removal_cycles"]) != {"D"} or varied_s["direct_removal_cycles"]["D"] <= 0:
             errors.append(f"{tag}: varied record should remove D after cycle 0")
-        if varied_s["terminal_state"] != full_s["terminal_state"]:
+        if max(abs(a - b) for a, b in zip(varied_s["terminal_state"],
+                                          full_s["terminal_state"])) > 1e-9:
             errors.append(f"{tag}: varied record should reach the same terminal state")
         if full_s["terminal_support"] != fixed_s["terminal_support"]:
             errors.append(f"{tag}: full and fixed-k should share terminal support")
@@ -540,7 +555,7 @@ def main() -> int:
         print("PASS: terminal distributions normalize and match Proposition 3 analytic limits")
         print("PASS: observed terminal supports match the Proposition 4 analytic cutoff")
         return 0
-    print(json.dumps(result, indent=2))
+    print(json.dumps(rounded(result), indent=2))
     return 0
 
 
