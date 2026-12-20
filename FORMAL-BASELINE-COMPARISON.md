@@ -2,7 +2,7 @@
 
 **Audit branch:** `audit/v1.5.0-integrity-gate`  
 **Target:** the §5 recursion in the v1.4.1 manuscript and its implementation in `simulation.py`.  
-**Status:** formal comparison plus deterministic matched ablations; the Nagy et al. semantic-compression architecture has been recovered from the article, but its trained models/results have not been reproduced and no repeated-compression comparator has been run. This is not a systematic review or a proof of priority.
+**Status:** formal comparison plus deterministic matched ablations, and a finite-state repeated-semantic-compression surrogate (`SEMANTIC-COMPRESSION-COMPARATOR.md`); the Nagy et al. semantic-compression architecture has been recovered from the article, but its trained models/results have not been reproduced and no faithful neural repeated-compression comparator has been run. This is not a systematic review or a proof of priority.
 
 ## Executive result
 
@@ -156,9 +156,9 @@ The model's terminal-support cutoff is therefore a consequence of **combining** 
 
 ## 6. Baseline E: repeated semantic compression
 
-This baseline is **not yet implemented**. The source method has been recovered from the 2020 article at the architectural level. Nagy et al. use a learned generative model of environmental statistics, approximate posterior inference over latent variables, and decoder-based reconstruction. Their implementations include a chess β-VAE, a text β-VAE, and a context-conditioned Sketch-RNN VAE. The text implementation uses a bag-of-words input, 100-dimensional latent space, sampled latent representations, and a distinct-word constraint in generated word lists. The article's rate–distortion interpretation links β to compression strength.
+The faithful 2020 neural baseline is **not yet implemented**; an abstract finite-state surrogate is implemented separately in `semantic_compression_comparator.py` (see `SEMANTIC-COMPRESSION-COMPARATOR.md`). The source method has been recovered from the 2020 article at the architectural level. Nagy et al. use a learned generative model of environmental statistics, approximate posterior inference over latent variables, and decoder-based reconstruction. Their implementations include a chess β-VAE, a text β-VAE, and a context-conditioned Sketch-RNN VAE. The text implementation uses a bag-of-words input, 100-dimensional latent space, sampled latent representations, and a distinct-word constraint in generated word lists. The article's rate–distortion interpretation links β to compression strength.
 
-The Restorage Drift update must not be substituted and relabelled “semantic compression”; doing so would make the comparison circular. The article does not test repeated re-encoding of each reconstruction. Iterating a fixed encoder–decoder would be a new extension, requiring explicit decisions about latent sampling, decoder sampling/MAP, fixed versus updated weights, and cycle-wise distortion metrics. The present repository has not obtained or validated the authors' trained weights, complete preprocessing pipeline, or reference implementation, and has not reproduced a published result. The baseline therefore remains empirically unimplemented.
+The Restorage Drift update must not be substituted and relabelled “semantic compression”; doing so would make the comparison circular. The article does not test repeated re-encoding of each reconstruction. Iterating a fixed encoder–decoder would be a new extension, requiring explicit decisions about latent sampling, decoder sampling/MAP, fixed versus updated weights, and cycle-wise distortion metrics. The present repository has not obtained or validated the authors' trained weights, complete preprocessing pipeline, or reference implementation, and has not reproduced a published result. The faithful neural baseline therefore remains empirically unimplemented.
 
 Required procedure:
 
@@ -168,7 +168,7 @@ Required procedure:
 4. Compare the repeated baseline against Restorage Drift under matched candidate representations, initial state, and resource/iteration budget.
 5. Report whether repeated application alone produces irreversible support loss, a prior-cutoff terminal set, or the same transient landmarks.
 
-Until steps 1–4 are completed, claims that Restorage Drift differs from repeated semantic compression remain **unresolved**.
+Until steps 1–4 are completed, claims that Restorage Drift differs from Nagy et al.'s repeated semantic compression remain **unresolved**; the finite-state surrogate in `SEMANTIC-COMPRESSION-COMPARATOR.md` is not a reproduction of that operator.
 
 ---
 
@@ -182,7 +182,7 @@ Until steps 1–4 are completed, claims that Restorage Drift differs from repeat
 | Does prior-driven convergence distinguish the model? | No. | Established neighbouring result and also follows directly from the recursion. |
 | Does the relative-mass floor produce a distinct conditional support result? | Yes, within the specified update rule. | Proposition 4; does not establish a new general theory. |
 | Does the evidence variable contribute to the current sweep? | No. | Evidence decay is inactive in `simulation.py`. |
-| Is the semantic-compression baseline defeated? | Not tested. | Requires faithful recovery and implementation of the source operator. |
+| Is the semantic-compression baseline defeated? | No. A finite-state surrogate is policy-dependent; the faithful 2020 operator is not reproduced. | Stochastic surrogate keeps full support; MAP–MAP collapses without the prior-mass cutoff. Neural comparator and 2025 executable reconstruction remain outstanding. |
 
 ## 8. Implications for v1.5.0
 
@@ -190,14 +190,15 @@ The manuscript should not claim that the comparisons establish a novel general t
 
 > Restorage Drift is a proposed formal model that separates probability reconstruction from two routes to candidate unavailability: relative-mass removal and evidence-threshold crossing. Under stable evidence support and a specified relative-mass removal rule, the model yields a conditional terminal-support cutoff. The reconstruction step is expressible as a generalized Bayesian update; the proposed contribution is the explicit combination and analysis of this update with irreversible support truncation, not prior-driven convergence itself.
 
-Even this formulation should be treated as a **model-specific contribution**, not a priority claim. The semantic-compression comparison and broader priority search remain open.
+Even this formulation should be treated as a **model-specific contribution**, not a priority claim. The faithful semantic-compression comparison and broader priority search remain unresolved.
 
 ### Next tests: status
 
 - Done: a matched evidence-crossing experiment in `baseline_experiments.py` reports evidence unavailability separately from direct removal.
 - Done: an explicit no-floor ablation with the same initial state and parameters is included there and in the matched five-configuration ablation.
 - Done: exact trajectories, terminal supports and removal cycles are reported in `BASELINE-ABLATION-RESULTS.md`, including the parameter grid and analytic-cutoff checks.
-- Outstanding: recover and implement Nagy et al.'s actual semantic-compression operator before making a direct claim about it.
+- Done: a finite-state fixed encoder–decoder surrogate is implemented in `semantic_compression_comparator.py` and documented in `SEMANTIC-COMPRESSION-COMPARATOR.md`; its stochastic policy retains all candidates and its MAP–MAP policy collapses support without deriving Proposition 4's cutoff.
+- Outstanding: recover and implement Nagy et al.'s actual neural semantic-compression operator and compare its repeated trajectories before making a direct claim about it. Reconstruct or explicitly label any executable form of the 2025 adaptive-compression framework.
 - Outstanding: broaden the priority search. Keep the Markov and generalized-Bayes representations in the paper's limitations/related-work discussion, not as evidence that the model is wholly reducible or wholly novel.
 
 ## 9. Sources and scope
@@ -206,4 +207,4 @@ Even this formulation should be treated as a **model-specific contribution**, no
 - Nagy, D. G., Török, B., & Orbán, G. (2020). “Optimal Forgetting: Semantic Compression of Episodic Memories.” *PLOS Computational Biology*, 16(10), e1008367. DOI: 10.1371/journal.pcbi.1008367.
 - The v1.4.1 manuscript, §5; `simulation.py`; and `PROPOSITION-4-MATHEMATICAL-AUDIT.md`.
 
-This document does not claim to have reproduced either cited paper's full model. The Bayesian form above is an algebraic representation of the Restorage Drift reconstruction step. The semantic-compression baseline remains pending.
+This document does not claim to have reproduced either cited paper's full model. The Bayesian form above is an algebraic representation of the Restorage Drift reconstruction step. The faithful semantic-compression baseline remains pending; the finite-state surrogate is not a reproduction of it.

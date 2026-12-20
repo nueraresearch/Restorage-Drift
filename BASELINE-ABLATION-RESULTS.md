@@ -182,7 +182,7 @@ A faithful reproduction still requires the domain-specific model, data preproces
 4. Compare repeated semantic compression with Restorage Drift under matched inputs and an explicitly justified common outcome representation.
 5. Report reconstruction distortion, support/feature availability, diversity, and cycle-wise transition metrics. Do not force a candidate-support interpretation onto a VAE output unless the mapping is defined independently.
 
-Until this work is complete, the semantic-compression comparison remains open.
+Until this faithful neural work is complete, the comparison with Nagy et al.'s semantic-compression model remains unresolved; the finite-state surrogate in §5 does not close it.
 
 
 ## 5. Repeated semantic-compression operator surrogate

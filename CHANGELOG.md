@@ -1200,6 +1200,17 @@ The paper is 9,945 words / 22 pp; S1 is 11,251 words / 17 pp.
   motivating hypothesis; audit documents mark completed ablations, implementation
   cleanup and calibration-plan status. Previous and new wording is recorded in
   the claim-status reconciliation record at the end of `CLAIM-REGISTER.md`.
+- Adds a finite-state repeated semantic-compression surrogate
+  (`semantic_compression_comparator.py`, `SEMANTIC-COMPRESSION-COMPARATOR.md`, and
+  `tests/test_semantic_compression_comparator.py`): a full-support stochastic
+  encoder–decoder keeps all four candidates reachable, while deterministic
+  MAP–MAP collapses support without deriving Proposition 4's cutoff; neither
+  reproduces the 2020 neural model. Records Nagy, Orbán and Wu (2025)
+  adaptive-compression comparison and published text-VAE reconstruction details.
+  C13 remains Not established. Aligns `FORMAL-BASELINE-COMPARISON.md`,
+  `THEORETICAL-DIFFERENTIATION-AUDIT.md` and `BASELINE-ABLATION-RESULTS.md` with
+  the surrogate's status, records the change in `CLAIM-REGISTER.md`, and
+  regenerates the deposit inventory.
 - `Item-Construction Standard.md` is added to the tree. The legacy eight-item pilot
   sets are labelled construction fixtures that fail the current arm-share bound.
 - S1, the submission package, evidence map and research history state explicitly

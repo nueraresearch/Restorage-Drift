@@ -56,22 +56,22 @@ available in the records or working files named in `RESEARCH-HISTORY.md`.
 ## The source archive
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
-without anything untracked or ignored. This release's tree is **110 files,
-3,831,231 bytes**:
+without anything untracked or ignored. This release's tree is **113 files,
+3,857,999 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `.gitattributes` | 114 | `95c07fd72d298e7f3cc311f360dda0095f4ebda1832749c2db46fe7cd53b84a6` |
 | `.gitignore` | 474 | `9d11f25fe027ba4e443c67e01b2262a25fd09767a2afbfff73622521b84e0c83` |
 | `.zenodo.json` | 4,470 | `8ee49706bcd1d94470b5c1e78d0e692d2d254aa77d03657353708b8b08ede01a` |
-| `BASELINE-ABLATION-RESULTS.md` | 17,638 | `ae8154bfef59e38701ef1a407662309d4ff8a8ed14c7567ac3d9ea1cfaeb4a58` |
+| `BASELINE-ABLATION-RESULTS.md` | 18,822 | `1cde618c40b5895b3a8bd9e89eba284ab8f4fb4e2a150e93efb1e998d0f6c7c7` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 81,956 | `8e259feeb28a33b0d3cf86b69c424abc52c85ab050e000ae3c70c4f083c04651` |
-| `CLAIM-REGISTER.md` | 11,822 | `0cdbea62e7b2d46c68369affc970a966dc23a2881e667a3ad430a28bdd0c790d` |
+| `CHANGELOG.md` | 82,749 | `99e4561096f24fae2c45ac253e1c8257525249e5355a3805f3f9c111e00e6650` |
+| `CLAIM-REGISTER.md` | 13,941 | `d09db52c1c8011f4d14dc549f9d5764498b8b0b1a63982aa9bcd4f4139e2ae36` |
 | `DECISIONS.md` | 9,313 | `afcc7dc6547565813a2c6c95d1011415973ce77d49f0dffa9e35e44ca56c26c6` |
-| `DEPOSIT.md` | 30,820 | — |
+| `DEPOSIT.md` | 31,186 | — |
 | `EVIDENCE-MAP.md` | 17,217 | `973bf3d297063fab6a810403e6443cc4b9e44c8213913dd43037aac37376d984` |
-| `FORMAL-BASELINE-COMPARISON.md` | 17,053 | `d6493ce21d55239795839348ec4526f2b980d96065c861eb71d1f27bb35a1586` |
+| `FORMAL-BASELINE-COMPARISON.md` | 18,167 | `4c7da1e48884fbd98678fdedacc1e535f8ddb846047bce35d1d5e351feb92669` |
 | `Item-Construction Standard.md` | 12,607 | `e9cef2c776cd5fccac1ef165fcaca0f9601d87d837837171e85383b4660a4288` |
 | `Iterative-Summarization Protocol.docx` | 50,149 | `45bdee410246751d4043f971599b7479fbcccec621d1f8f63e3c6fcfba54ecb5` |
 | `Iterative-Summarization Protocol.md` | 85,717 | `61f81236e041397575dc5cc7febf4e39685f19916273afd5eb0681f9010d0299` |
@@ -87,7 +87,8 @@ without anything untracked or ignored. This release's tree is **110 files,
 | `Restorage Drift.docx` | 331,409 | `6079d78386f989d414b0793cb955574f242356d2c268016c3f188abd81294ed2` |
 | `Restorage Drift.md` | 71,336 | `b4a9c2a9bb6386a4467ced5d705b69423a5d05758fdf49461aebf51c350189a7` |
 | `Restorage Drift.pdf` | 662,981 | `0728fef78a435b7135ea204ae4792c560c68928f3d59a1a1c67dc61d3e9dd62a` |
-| `THEORETICAL-DIFFERENTIATION-AUDIT.md` | 35,581 | `8f3499b30987e664447eef91e1ac07108da190176987cef17bfd307e8f74ccdc` |
+| `SEMANTIC-COMPRESSION-COMPARATOR.md` | 13,638 | `b638d2541a1015c997c379a481f4546e554c3202799c4118e62829569be32c12` |
+| `THEORETICAL-DIFFERENTIATION-AUDIT.md` | 37,504 | `49a65e69156cfbd889f270d9c1551e5d6552da977c3e58205e761b40e7ca8e25` |
 | `V1.4.1-ADVERSARIAL-AUDIT.md` | 25,932 | `f5543e24c6ed0a026c122dab6b7b1a9b2b2fc282072b76e0bedf5e24c93e1ba2` |
 | `baseline_experiments.py` | 26,189 | `3ff57cf005001abe409393ddf43900ec5db4fc821472c22ce750f60291b67484` |
 | `build.py` | 11,591 | `919c456164e61b44683bbfe8e48f5e252c788a14be61b2d77954f1c091523f10` |
@@ -163,6 +164,7 @@ without anything untracked or ignored. This release's tree is **110 files,
 | `scripts/check-author.py` | 2,122 | `40c1654d4443db8d2b20dfdad377d874b9a25b93f3586aa04ca1982699da8a8f` |
 | `scripts/null_calibration.py` | 9,652 | `5586aada85ae65581f11aab7ce91df72ff1d53cd333c05936b5adc10f6339336` |
 | `scripts/prediction_audit.py` | 5,869 | `d8b5f3ebfd75dd165352d8a7f783879bbf6233db9eaf29c0c676b4290e51bdd6` |
+| `semantic_compression_comparator.py` | 4,324 | `c88a6ccc1e830119eded13555b466b1869739e070466002d2c494c0a95dd71eb` |
 | `simulation.py` | 14,210 | `1c9873ec19192c0af2c4257ce85e7b95e3f71e40e435fa806a7d9054b1944d73` |
 | `submission/ABSTRACT-KEYWORDS-DECLARATIONS.md` | 9,174 | `f769916051735d4482978634c2edf68d0b304fa990781a29b4232abc883d41c6` |
 | `submission/COVER-LETTER.md` | 3,197 | `739baaa7e32c9744b880e570a60642ccdb8e80fbbe18ed52ea74a9482bd2b1a8` |
@@ -171,7 +173,8 @@ without anything untracked or ignored. This release's tree is **110 files,
 | `tests/mutation_check.py` | 28,622 | `91922d13e7da2ed6df7efa60aad90c94ab0974e324e2cc5195fb98bc39d143d9` |
 | `tests/proposition4_regression.py` | 10,258 | `d152049ab51d81884b215a68807bf1a609292c07f379926cd591053e4a7f6948` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **3,831,231** | |
+| `tests/test_semantic_compression_comparator.py` | 1,307 | `6a2c66c75fa9a55a0d49733feb6c6671c851bb3617e8a7100a9d00fe924108cd` |
+| **Total** | **3,857,999** | |
 
 Reproduce the count and the total:
 
@@ -351,7 +354,7 @@ its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to th
   exist and a corrected follow-up is confirmatory for its frozen one-step contrast, but no
   chain under S1 has been run and the complete multi-cycle mechanism is not established.
   See `RESEARCH-HISTORY.md`.
-- The whole tree is machine-checked against the tag, not against a deposit. All 110 files are
+- The whole tree is machine-checked against the tag, not against a deposit. All 113 files are
   held to the digests above against tag `v1.4.1` on every run, and the four binaries are
   additionally held from the working tree. A checkout without the tag fails the check rather
   than skipping it: `git fetch --tags` is the fix, and `--no-archive` the deliberate opt-out
