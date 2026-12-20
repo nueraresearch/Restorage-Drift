@@ -183,3 +183,10 @@ A faithful reproduction still requires the domain-specific model, data preproces
 5. Report reconstruction distortion, support/feature availability, diversity, and cycle-wise transition metrics. Do not force a candidate-support interpretation onto a VAE output unless the mapping is defined independently.
 
 Until this work is complete, the semantic-compression comparison remains open.
+
+
+## 5. Repeated semantic-compression operator surrogate
+
+A finite-state fixed encoder–decoder surrogate is now implemented in `semantic_compression_comparator.py`, with executable assertions under `--check` and unit tests in `tests/test_semantic_compression_comparator.py`. The induced stochastic Markov kernel has full positive support and therefore regenerates all four candidate states at every cycle. A deterministic MAP–MAP policy maps A,B to A and C,D to D, producing a two-state image by many-to-one quantization. Neither variant derives the Proposition 4 prior-mass cutoff.
+
+The operator and results are documented in `SEMANTIC-COMPRESSION-COMPARATOR.md`. This is an abstract finite-state surrogate, not a trained-VAE reproduction. In addition, Nagy, Orbán, and Wu (2025) provide a conceptual adaptive-compression comparator involving online semantic-model refinement and path-dependent memory; no executable implementation of that Perspective is claimed. The trained 2020 neural comparator and a separately specified 2025 algorithmic reconstruction remain outstanding.
