@@ -1234,3 +1234,11 @@ The paper is 9,945 words / 22 pp; S1 is 11,251 words / 17 pp.
 - `RESEARCH-HISTORY.md` records the published v1.4.0 tag, GitHub release and Zenodo
   record 25395765 with archive verification.
 - Version labels move to `1.4.1`; both PDFs and DOCX companions are rebuilt. The uncited Suchow et al. (2017) reference is removed, Section 3's historical narratives are replaced by explicitly hypothetical model demonstrations, Section 7 and Item Construction Standard §5.1 qualify matched-chain terminal independence by the same post-initial-removal support, and `DEPOSIT.md`'s inventory and artifact rows are regenerated for the tree. The paper is 9,999 words / 22 pp; S1 is 14,377 words / 23 pp. No new empirical data; no old record is edited.
+
+
+## Audit-candidate clarification — 20 December 2026
+
+- Clarifies that the 113-file inventory is the audit-branch candidate tree at `HEAD`, not “this release's tree”; the four binaries are candidate artifacts carrying v1.4.1 labels, not a published v1.4.1 release.
+- Records the latest reported mutation run (41 caught, 2 skipped, 2 missed). The misses are the P1 wording guard (`P1 loses its contrast`) and the closed-form conditions fixture (`closed form conditions`). They remain unresolved coverage defects; they are not counted as passing checks.
+- Records the release-risk decision: these misses may remain while the branch is an unreleased audit candidate, but they block a claim of fully verified release readiness unless repaired and rerun with no misses/skips, or explicitly waived with independent compensating tests.
+- Reaffirms that independent mathematical review of Proposition 4 and the full source-by-source reference audit remain open. C13 remains Not established and C14 remains a motivating hypothesis.
