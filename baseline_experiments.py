@@ -72,8 +72,10 @@ def simulate(*, theta: float, retention: tuple[float, ...],
         raise ValueError("retention factors must lie in (0, 1]")
     if not (0.0 < theta < 1.0):
         raise ValueError("theta must lie in (0, 1)")
-    if base_alpha <= 0 or base_beta <= 0:
-        raise ValueError("alpha and beta must be positive")
+    if not (0.0 < base_alpha < 1.0):
+        raise ValueError("alpha must lie in (0, 1)")
+    if base_beta <= 0:
+        raise ValueError("beta must be positive")
     if horizon < 1:
         raise ValueError("horizon must be positive")
     if fixed_k is not None:
@@ -160,6 +162,17 @@ def simulate(*, theta: float, retention: tuple[float, ...],
         NAMES[i] for i in range(len(NAMES))
         if i in k and evidence[i] > EPSILON
     ]
+    exponent = base_beta / (1.0 - base_alpha)
+    limit_weights = {
+        i: base_prior[i] ** exponent
+        for i in range(len(NAMES))
+        if i in k and evidence[i] > EPSILON
+    }
+    limit_sum = sum(limit_weights.values())
+    analytic_limit = [
+        limit_weights[i] / limit_sum if i in limit_weights else 0.0
+        for i in range(len(NAMES))
+    ]
     return {
         "theta": theta,
         "floor_enabled": floor_enabled,
@@ -176,6 +189,7 @@ def simulate(*, theta: float, retention: tuple[float, ...],
         "first_evidence_unavailability_cycle": first_evidence,
         "terminal_active_set": terminal,
         "terminal_state": [round(v, 12) for v in state],
+        "analytic_limit": [round(v, 12) for v in analytic_limit],
         "terminal_evidence": [round(v, 12) for v in evidence],
         "trajectory": trajectory,
     }
@@ -183,13 +197,33 @@ def simulate(*, theta: float, retention: tuple[float, ...],
 
 def summary(result: dict[str, Any]) -> dict[str, Any]:
     """Report terminal support separately from the cycles that removed candidates."""
+    terminal = result["terminal_state"]
+    limit = result["analytic_limit"]
     return {
         "B_post_initial_removal_support": result["B_post_initial_removal_support"],
         "terminal_support": result["terminal_active_set"],
         "direct_removal_cycles": result["first_direct_removal_cycle"],
         "evidence_unavailability_cycles": result["first_evidence_unavailability_cycle"],
-        "terminal_state": result["terminal_state"],
+        "horizon": result["horizon"],
+        "terminal_state": terminal,
+        "analytic_limit": limit,
+        "terminal_vs_limit_tv": round(0.5 * sum(abs(a - b) for a, b in zip(terminal, limit)), 12),
+        "terminal_vs_limit_max_abs": round(max(abs(a - b) for a, b in zip(terminal, limit)), 12),
     }
+
+
+def analytic_terminal_support(support_B: list[str] | None,
+                              prior: tuple[float, ...],
+                              theta: float, alpha: float, beta: float) -> list[str]:
+    """Compute the Proposition 4 terminal support from B, prior and parameters."""
+    if not support_B:
+        return []
+    p_star = max(prior[NAMES.index(name)] for name in support_B)
+    cutoff = theta ** ((1.0 - alpha) / beta) * p_star
+    return [
+        name for name in NAMES
+        if name in support_B and prior[NAMES.index(name)] >= cutoff
+    ]
 
 
 def five_configuration_summaries(theta: float, alpha: float, beta: float,
@@ -276,7 +310,7 @@ def experiments() -> dict[str, Any]:
             "summary": summary(power_no_floor), "result": power_no_floor,
         },
         "3_fixed_k_removal": {
-            "description": "One top-k selection at cycle 0 followed by the power update; evidence held constant.",
+            "description": "Outcome-matched illustrative comparator: one top-k selection at cycle 0 followed by the power update; evidence held constant.",
             "summary": summary(fixed_k), "result": fixed_k,
         },
         "4_evidence_without_floor": {
@@ -346,6 +380,23 @@ def experiments() -> dict[str, Any]:
     }
 
 
+def check_terminal_distribution(tag: str, s: dict[str, Any], errors: list[str]) -> None:
+    """Check normalization and agreement with the analytic Proposition 3 limit."""
+    terminal = s["terminal_state"]
+    limit = s["analytic_limit"]
+    if len(terminal) != len(NAMES) or len(limit) != len(NAMES):
+        errors.append(f"{tag}: terminal vector length mismatch")
+        return
+    if any(v < 0 for v in terminal) or any(v < 0 for v in limit):
+        errors.append(f"{tag}: negative terminal mass")
+    if abs(sum(terminal) - 1.0) > 1e-9:
+        errors.append(f"{tag}: terminal state is not normalized")
+    if abs(sum(limit) - 1.0) > 1e-9:
+        errors.append(f"{tag}: analytic limit is not normalized")
+    if max(abs(a - b) for a, b in zip(terminal, limit)) > 1e-9:
+        errors.append(f"{tag}: terminal state differs from analytic limit")
+
+
 def check(results: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     ev = results["evidence_pathway_contrast"]
@@ -398,6 +449,7 @@ def check(results: dict[str, Any]) -> list[str]:
             errors.append(f"{name}: evidence unavailability cycles mismatch")
         if got["B_post_initial_removal_support"] != b_support:
             errors.append(f"{name}: post-initial-removal support mismatch")
+        check_terminal_distribution(f"ablation {name}", got, errors)
     full_summary = ab["1_full_model"]["summary"]
     fixed_summary = ab["3_fixed_k_removal"]["summary"]
     varied_summary = ab["5_full_varied_record"]["summary"]
@@ -413,6 +465,13 @@ def check(results: dict[str, Any]) -> list[str]:
         errors.append("varied starting record should share the post-initial-removal support")
     if full_summary["terminal_state"] != varied_summary["terminal_state"]:
         errors.append("varied starting record should converge to the same terminal state")
+    for label, config_summary in (("1_full_model", full_summary),
+                                  ("5_full_varied_record", varied_summary)):
+        predicted = analytic_terminal_support(
+            config_summary["B_post_initial_removal_support"],
+            PRIOR, ABLATION_THETA, ALPHA, BETA)
+        if config_summary["terminal_support"] != predicted:
+            errors.append(f"ablation {label}: terminal support differs from analytic cutoff")
 
     grid = results["matched_five_configuration_grid"]
     expected_points = len(GRID_THETAS) * len(GRID_ALPHAS) * len(GRID_BETAS)
@@ -421,6 +480,15 @@ def check(results: dict[str, Any]) -> list[str]:
     for point in grid["points"]:
         tag = f"grid theta={point['theta']}, alpha={point['alpha']}, beta={point['beta']}"
         cfg = point["configurations"]
+        for name, config_summary in cfg.items():
+            check_terminal_distribution(f"{tag} {name}", config_summary, errors)
+        for name in ("1_full_model", "5_full_varied_record"):
+            config_summary = cfg[name]
+            predicted = analytic_terminal_support(
+                config_summary["B_post_initial_removal_support"],
+                GRID_PRIOR, point["theta"], point["alpha"], point["beta"])
+            if config_summary["terminal_support"] != predicted:
+                errors.append(f"{tag} {name}: terminal support differs from analytic cutoff")
         full_s = cfg["1_full_model"]
         no_floor_s = cfg["2_power_without_floor"]
         fixed_s = cfg["3_fixed_k_removal"]
@@ -469,6 +537,8 @@ def main() -> int:
         print("PASS: evidence threshold crossing and direct removal are separately attributed")
         print("PASS: five-configuration matched ablation preserves terminal-support and removal-cycle separation")
         print(f"PASS: five-configuration parameter grid ({len(result['matched_five_configuration_grid']['points'])} settings) preserves terminal-support and removal-cycle separation")
+        print("PASS: terminal distributions normalize and match Proposition 3 analytic limits")
+        print("PASS: observed terminal supports match the Proposition 4 analytic cutoff")
         return 0
     print(json.dumps(result, indent=2))
     return 0

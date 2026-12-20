@@ -64,20 +64,20 @@ Direct removal cycle is the cycle (n) whose removal step removes the candidate. 
 |---|---|---|---|---|---|
 | 1 Full model | Relative-mass floor + power update | A, B, C, D | A, B, C | D at cycle 2 | None |
 | 2 Power update without floor | No removal rule | n/a | A, B, C, D | None | None |
-| 3 Fixed-(k) removal, (k=3) | Top-3 selection at cycle 0, then power update | n/a | A, B, C | D at cycle 0 | None |
+| 3 Outcome-matched fixed-(k) comparator, (k=3) | Top-3 selection at cycle 0, then power update | n/a | A, B, C | D at cycle 0 | None |
 | 4 Evidence threshold without floor | Floor disabled, (\rho_B=0.80) | n/a | A, C, D | None | B at cycle 8 |
 | 5 Full model, varied record | Same rule as 1, uniform starting record | A, B, C, D | A, B, C | D at cycle 4 | None |
 
-Terminal distributions match the surviving supports: configurations 1, 3 and 5 end at (0.320965, 0.358069, 0.320965, 0); configuration 2 ends at (0.250608, 0.279579, 0.250608, 0.219205); configuration 4 ends at (0.347864, 0, 0.347864, 0.304273).
+At the 40-cycle horizon, the stored distributions are: configurations 1, 3 and 5 end at (S_{40}=(0.320965, 0.358069, 0.320965, 0)); configuration 2 ends at (S_{40}=(0.250608, 0.279579, 0.250608, 0.219205)); configuration 4 ends at (S_{40}=(0.347864, 0, 0.347864, 0.304273)). These are horizon-end values, not definitions of the limit. The Proposition 3 analytic limits on the same surviving supports are identical at the reported precision for all five configurations. The script computes each analytic limit and checks normalization and agreement with the horizon value; total-variation and maximum absolute differences are 0.0 at 12 decimal places here.
 
 What each comparison shows:
 
 - **Floor versus no floor (1 vs 2):** Without the floor, all four candidates survive. The terminal cutoff requires a removal rule (Proposition 4 assumes the relative floor).
-- **Floor versus fixed-(k) (1 vs 3):** Both end with support A, B, C, but D is removed at cycle 0 by fixed-(k) and at cycle 2 by the relative floor. Terminal support alone does not separate the two rules; the removal cycle does.
+- **Floor versus fixed-(k) (1 vs 3):** Both end with support A, B, C, but D is removed at cycle 0 by fixed-(k) and at cycle 2 by the relative floor. Terminal support alone does not separate the two rules; the removal cycle does. This fixed-(k) configuration is an outcome-matched illustrative comparator: (k=3) was chosen so that terminal support matches the full model in this setting. The comparison does not show that the full model is superior to fixed-(k), or that fixed-(k) is inadequate generally.
 - **Evidence only (4):** With the floor disabled, candidate B becomes unavailable at cycle 8 through evidence decay alone. This shows the evidence pathway can change terminal support without direct removal.
 - **Varied starting record, same (B) (5 vs 1):** Both records keep all four candidates in (B) and end with the same terminal support and terminal distribution. D is removed at cycle 4 from the uniform record and at cycle 2 from the first record. This is the conditional path-independence pattern: with (B) fixed, terminal membership does not depend on the subsequent starting distribution, while removal timing still does.
 
-The assertions in `baseline_experiments.py --check` verify all five configurations and the cross-configuration comparisons. They are constructed deterministic demonstrations, not empirical tests or parameter estimates.
+The assertions in `baseline_experiments.py --check` verify all five configurations and the cross-configuration comparisons. For each configuration with the relative floor, the check independently computes (A_\infty=\{x\in B:P(x)\geq\theta^{(1-\alpha)/\beta}P^*\}) from (B), the prior and the parameters, and asserts that it equals the observed terminal support. These are constructed deterministic demonstrations, not empirical tests or parameter estimates.
 
 ### 1.4 Small parameter grid for the five-configuration ablation
 
@@ -104,7 +104,9 @@ Removal-cycle detail for the full model and the varied-record pair:
 | 0.68 | 0.50 | 0.25 | 2 | 3 | 0 |
 | 0.68 | 0.50 | 0.30 | 2 | 2 | 0 |
 
-The terminal support and removal-cycle separation holds in every grid setting: full and fixed-(k) share terminal support A, B, C while differing in removal cycle (after cycle 0 versus cycle 0), and the full model differs from the no-floor configuration in terminal support. The varied-record pair shares (B), terminal support and terminal distribution in every setting; its removal timing differs from the full model in 5 of the 8 settings and coincides in 3, which is consistent with terminal membership being independent of the subsequent starting distribution while timing remains trajectory-dependent. `baseline_experiments.py --check` asserts these outcomes for every grid point.
+The terminal support and removal-cycle separation holds in every grid setting: full and fixed-(k) share terminal support A, B, C while differing in removal cycle (after cycle 0 versus cycle 0), and the full model differs from the no-floor configuration in terminal support. The varied-record pair shares (B), terminal support and terminal distribution in every setting; its removal timing differs from the full model in 5 of the 8 settings and coincides in 3, which is consistent with terminal membership being independent of the subsequent starting distribution while timing remains trajectory-dependent. At every grid point, `baseline_experiments.py --check` independently computes the Proposition 4 support (A_\infty=\{x\in B:P(x)\geq\theta^{(1-\alpha)/\beta}P^*\}) and asserts that it equals the observed terminal support. It also computes both (S_{40}) and the Proposition 3 analytic limit for every configuration; across the grid the largest total-variation difference is 1e-12 and the largest maximum absolute difference is 1e-12.
+
+**Scope of the grid.** This is an eight-point parameter grid with one fixed prior and one fixed four-candidate universe. It varies θ, α and β only. It is a robustness check for these parameter changes, not a broad survey of priors, candidate counts, or candidate structures, and not a general robustness claim.
 
 ## 2. Test result and interpretation
 
@@ -116,7 +118,7 @@ The assertions in `baseline_experiments.py --check` encode the expected event at
 - floor arm: D is directly removed at cycle 0, with no evidence crossing;
 - floor-disabled arm: all four candidates remain;
 - five-configuration ablation: terminal support and removal cycle are reported separately for every configuration, and the varied-record pair shares (B) and terminal support while differing in removal cycle;
-- eight-point parameter grid: the same terminal-support and removal-cycle separation holds in every setting.
+- eight-point parameter grid: the same terminal-support and removal-cycle separation holds in every setting; observed terminal support matches the independently computed Proposition 4 cutoff, and horizon distributions match Proposition 3 limits within 1e-12 total variation.
 
 **Interpretation is deliberately narrow.** The simulations verify that the implementation can express and distinguish the two support-loss pathways under selected settings. They do not show that the parameters are realistic, that the latent evidence variable is empirically identifiable, that these mechanisms occur in human memory, or that the combined model is novel. These are deterministic constructed examples, not a parameter sweep or inferential study.
 
