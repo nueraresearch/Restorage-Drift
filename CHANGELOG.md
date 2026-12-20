@@ -1181,6 +1181,11 @@ The paper is 9,945 words / 22 pp; S1 is 11,251 words / 17 pp.
   crossed 5a/5b labels and planning rates. **None is frozen or established**;
   Section 7.1 rates remain planning arithmetic and no confirmatory verdict is
   issued until the new calibration is frozen in a protocol version.
+- S1 adds Section 6.1, a pre-specified construct-validity plan for the
+  text-support proxy: construct and unit, rubric and blinding, reliability and
+  adjudication, independence from probe outcomes, convergent and discriminant
+  checks, falsifying patterns, and propagation of scoring error into landmarks
+  and pathway classification. Validation has not been run.
 - `Item-Construction Standard.md` is added to the tree. The legacy eight-item pilot
   sets are labelled construction fixtures that fail the current arm-share bound.
 - S1, the submission package, evidence map and research history state explicitly
@@ -1188,4 +1193,4 @@ The paper is 9,945 words / 22 pp; S1 is 11,251 words / 17 pp.
   confirmatory execution.
 - `RESEARCH-HISTORY.md` records the published v1.4.0 tag, GitHub release and Zenodo
   record 25395765 with archive verification.
-- Version labels move to `1.4.1`; both PDFs and DOCX companions are rebuilt. The uncited Suchow et al. (2017) reference is removed, Section 3's historical narratives are replaced by explicitly hypothetical model demonstrations, Section 7 and Item Construction Standard §5.1 qualify matched-chain terminal independence by the same post-initial-removal support, and `DEPOSIT.md`'s inventory and artifact rows are regenerated for the tree. The paper is 9,999 words / 22 pp; S1 is 13,022 words / 21 pp. No new empirical data; no old record is edited.
+- Version labels move to `1.4.1`; both PDFs and DOCX companions are rebuilt. The uncited Suchow et al. (2017) reference is removed, Section 3's historical narratives are replaced by explicitly hypothetical model demonstrations, Section 7 and Item Construction Standard §5.1 qualify matched-chain terminal independence by the same post-initial-removal support, and `DEPOSIT.md`'s inventory and artifact rows are regenerated for the tree. The paper is 9,999 words / 22 pp; S1 is 13,872 words / 23 pp. No new empirical data; no old record is edited.

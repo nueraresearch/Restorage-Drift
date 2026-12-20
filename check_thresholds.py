@@ -100,6 +100,7 @@ NUMBER_WORDS = {w: n for n, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen "
     "fifteen sixteen seventeen eighteen nineteen twenty".split())}
 NUMBER_WORDS["twenty-one"] = 21
+NUMBER_WORDS["twenty-three"] = 23
 
 ROWS = [
     # Prediction 1's one-half rate is a planning value only. The audit shows that absence of
