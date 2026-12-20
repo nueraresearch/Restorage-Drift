@@ -78,10 +78,10 @@ The audit-branch candidate tree at `HEAD` is **113 files,
 | `.zenodo.json` | 4,470 | `8ee49706bcd1d94470b5c1e78d0e692d2d254aa77d03657353708b8b08ede01a` |
 | `BASELINE-ABLATION-RESULTS.md` | 19,196 | `4b1b040c87faf71f2f87a14215e8590b66d00f85308298e120ffdccdc7f2a5ed` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 83,993 | `9f1a1ab6707f41c5237f34258192ec98cfc643765323a866db1395b8fb7316da` |
+| `CHANGELOG.md` | 85,023 | `5906c54989c2a074dafca508a5a00d1fa1d120a604b03f93a3ab9ab103425491` |
 | `CLAIM-REGISTER.md` | 15,585 | `ee835ce432bc8fffd6c7941654716597c0267c9f4e36b06185bdf390311d7b37` |
 | `DECISIONS.md` | 9,313 | `afcc7dc6547565813a2c6c95d1011415973ce77d49f0dffa9e35e44ca56c26c6` |
-| `DEPOSIT.md` | 32,528 | — |
+| `DEPOSIT.md` | 33,919 | — |
 | `EVIDENCE-MAP.md` | 17,217 | `973bf3d297063fab6a810403e6443cc4b9e44c8213913dd43037aac37376d984` |
 | `FORMAL-BASELINE-COMPARISON.md` | 18,167 | `4c7da1e48884fbd98678fdedacc1e535f8ddb846047bce35d1d5e351feb92669` |
 | `Item-Construction Standard.md` | 12,607 | `e9cef2c776cd5fccac1ef165fcaca0f9601d87d837837171e85383b4660a4288` |
@@ -100,7 +100,7 @@ The audit-branch candidate tree at `HEAD` is **113 files,
 | `Restorage Drift.md` | 71,449 | `73202e92caaf93c48f74e70a6b69643cd137582e24ca872d73f018d5c480ecc5` |
 | `Restorage Drift.pdf` | 663,233 | `776400110cb600f3418e7030361abf814e7bb3fbcdedf1a20f053964279be387` |
 | `SEMANTIC-COMPRESSION-COMPARATOR.md` | 14,997 | `f3a72ecf178445c6f9e1b370f32cb1297c14ffd23ed98b7db43c6c941714c2c3` |
-| `THEORETICAL-DIFFERENTIATION-AUDIT.md` | 39,962 | `fd7afbd28cf6b53f8a29b1fcf6b1db489d382511fe6c86737d5c054545ae56ca` |
+| `THEORETICAL-DIFFERENTIATION-AUDIT.md` | 41,139 | `b6da2bceeb2963e4d3d00247ddf66a5996dbdfe1b9845de8e62fea4d9169697d` |
 | `V1.4.1-ADVERSARIAL-AUDIT.md` | 25,932 | `f5543e24c6ed0a026c122dab6b7b1a9b2b2fc282072b76e0bedf5e24c93e1ba2` |
 | `baseline_experiments.py` | 26,189 | `3ff57cf005001abe409393ddf43900ec5db4fc821472c22ce750f60291b67484` |
 | `build.py` | 11,591 | `919c456164e61b44683bbfe8e48f5e252c788a14be61b2d77954f1c091523f10` |
@@ -186,7 +186,7 @@ The audit-branch candidate tree at `HEAD` is **113 files,
 | `tests/proposition4_regression.py` | 10,258 | `d152049ab51d81884b215a68807bf1a609292c07f379926cd591053e4a7f6948` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
 | `tests/test_semantic_compression_comparator.py` | 1,800 | `506a4379f9bca7690a4502d6b1bb3f6b35a21a18431b3cdfd8a91b6f9d95b9f1` |
-| **Total** | **3,869,115** | |
+| **Total** | **3,872,713** | |
 
 Reproduce the count and the total:
 
