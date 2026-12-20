@@ -601,7 +601,12 @@ def built_version() -> str:
     text = path.read_text(encoding="utf-8") if path.exists() else ""
     m = re.search(r"git ls-tree -r --long (\S+)", text)
     ref = m.group(1) if m else "v1.0.0"
-    return ref[1:] if ref.startswith("v") else ref
+    if re.fullmatch(r"v\d+\.\d+\.\d+", ref):
+        return ref[1:]
+    # An audit-branch candidate names HEAD in its reproduce block because no release
+    # tag exists yet. Its version labels still identify the build version.
+    tree = re.search(r"This tree is `v(\d+\.\d+\.\d+)`", text)
+    return tree.group(1) if tree else ref
 
 
 def check_quotes(include_pages: bool) -> list[str]:

@@ -1211,6 +1211,21 @@ The paper is 9,945 words / 22 pp; S1 is 11,251 words / 17 pp.
   `THEORETICAL-DIFFERENTIATION-AUDIT.md` and `BASELINE-ABLATION-RESULTS.md` with
   the surrogate's status, records the change in `CLAIM-REGISTER.md`, and
   regenerates the deposit inventory.
+- Adds Zhou, Nagy, Dayan and Wu (2026), arXiv:2606.20623 [preprint], to the manuscript's
+  related work, the theoretical-differentiation audit and the C13/C14 evidence records,
+  and adds the 2026 conceptual comparison to the comparator report. The manuscript now
+  distinguishes the implemented finite-state surrogate from the unbuilt faithful neural
+  comparator. Word and page counts stay at 9,999 words / 22 pp after rebuilding.
+- Revises the comparator's Restorage Drift example to reuse the matched delayed-removal
+  configuration: candidate D clears the cycle-0 floor, is removed at cycle 2, and the
+  simulated terminal support {A, B, C} matches the analytic Proposition 4 cutoff. Revises
+  the older theoretical-audit test proposal so Restorage Drift mechanisms are not inserted
+  into the source semantic-compression baseline.
+- Corrects deposit provenance: `DEPOSIT.md` now labels the 113-file audit-branch inventory
+  as an unreleased candidate against `HEAD`, not a `v1.4.1` tagged tree, and records the
+  frozen `v1.4.0` release as 100 files. `check_thresholds.py` reads the build version from
+  the candidate's version labels when the reproduce command names `HEAD`; `--build` still
+  skips inventory and artifact-digest checks.
 - `Item-Construction Standard.md` is added to the tree. The legacy eight-item pilot
   sets are labelled construction fixtures that fail the current arm-share bound.
 - S1, the submission package, evidence map and research history state explicitly

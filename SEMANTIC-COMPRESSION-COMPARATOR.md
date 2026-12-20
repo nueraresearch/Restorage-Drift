@@ -1,8 +1,7 @@
-# Repeated Semantic-Compression Comparator: Operator Recovery and Limits
+# Finite-State Repeated Semantic-Compression Surrogate: Encoder–Decoder Operator and Limits
 
 **Branch:** `audit/v1.5.0-integrity-gate`  
-**Baseline:** `437eef6fe41376c76516038a9ae7be59b924f846`  
-**Status:** finite-state operator-level surrogate implemented; assertions passed in the development copy. This is **not** a reproduction of Nagy, Török, and Orbán (2020), their trained VAEs, datasets, or results.
+**Status:** finite-state encoder–decoder surrogate implemented; assertions and unit tests pass. This is **not** a reproduction of Nagy, Török, and Orbán (2020), their trained VAEs, datasets, or results.
 
 ## Executive result
 
@@ -94,17 +93,17 @@ Thus support loss alone is not a unique signature of Restorage Drift. The exact 
 
 ## 3. Comparison with a Restorage Drift example
 
-The script also runs the Restorage Drift recursion with constant evidence and:
+The script runs the Restorage Drift recursion with constant evidence, reusing the five-configuration matched ablation's delayed-removal setting:
 - (P=(0.25,0.30,0.25,0.20));
-- (S_0=(0.60,0.16,0.14,0.10));
-- α = 0.50, β = 0.30, θ = 0.20, ε = 0.20.
+- (S_0=(0.27,0.26,0.25,0.22));
+- α = 0.50, β = 0.30, θ = 0.80, ε = 0.20.
 
-The relative-mass floor removes D at cycle 0 because 0.10 < 0.20 × 0.60. Terminal support is {A, B, C}.
+At cycle 0 the floor is 0.80 × 0.27 = 0.216, and all four candidates clear it (D is at 0.22). After reconstruction updates, D falls below the relative-mass floor and is removed at cycle 2. Terminal support is {A, B, C}. The independently computed Proposition 4 cutoff is θ^((1−α)/β) P* = 0.80^((1−0.50)/0.30) × 0.30 ≈ 0.2068; A (0.25), B (0.30), and C (0.25) are at or above it, while D (0.20) is below. The simulated terminal support and the analytic support agree.
 
 | Property | Stochastic semantic compression | Deterministic MAP–MAP compression | Restorage Drift |
 |---|---|---|---|
 | Update | Markov kernel (T) | Deterministic map (f(x)) | Updates (K_n,E_n,S_n) |
-| Support in example | All four remain reachable | Collapses to A and D | D removed by relative-mass floor |
+| Support in example | All four remain reachable | Collapses to A and D | D removed at cycle 2 by relative-mass floor |
 | Can absent candidate reappear? | Yes, with positive decoder probability | No, outside map image | No, after irreversible removal |
 | Separate latent evidence | No | No | Yes |
 | Relative-mass floor | No | No | Yes |
@@ -125,6 +124,8 @@ Limits of the comparison:
 - No direct implementation-level equivalence or non-equivalence has been demonstrated.
 
 The 2025 work narrows the contribution; it does not refute the conditional mathematics of Proposition 4.
+
+A further relevant preprint is Zhou, Nagy, Dayan, and Wu (2026), *Path-dependent program induction under resource constraints explains human sequence learning* (arXiv:2606.20623). It formalizes resource-constrained sequence learning with local and global libraries in a hierarchical Adaptor Grammar, with memory and computation constraints and human sequence-learning evidence. It shares evolving representational structures and path dependence, so those themes are not new in general. It does not specify Restorage Drift's candidate inventory, separate evidence state, relative-mass removal rule, or Proposition 4 terminal-support cutoff. It is a preprint and is included as a conceptual and formal neighbour, not as an equivalent operator.
 
 ## 5. What this comparison does and does not establish
 
@@ -159,6 +160,7 @@ Do not impose Restorage Drift's absorbing support on the semantic-compression ba
 
 - Nagy, D. G., Török, B., & Orbán, G. (2020). Optimal forgetting: Semantic compression of episodic memories. *PLOS Computational Biology, 16*(10), e1008367. https://doi.org/10.1371/journal.pcbi.1008367
 - Nagy, D. G., Orbán, G., & Wu, C. M. (2025). Adaptive compression as a unifying framework for episodic and semantic memory. *Nature Reviews Psychology, 4*, 484–498. https://doi.org/10.1038/s44159-025-00458-6
+- Zhou, H., Nagy, D. G., Dayan, P., & Wu, C. M. (2026). Path-dependent program induction under resource constraints explains human sequence learning. arXiv:2606.20623 [preprint]. https://arxiv.org/abs/2606.20623
 - Griffiths, T. L., & Kalish, M. L. (2007). Language evolution by iterated learning with Bayesian agents. *Cognitive Science, 31*(3), 441–480. https://doi.org/10.1080/15326900701326576
 
 

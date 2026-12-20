@@ -23,12 +23,20 @@ class RepeatedSemanticCompressionTests(unittest.TestCase):
             {"A": "A", "B": "A", "C": "D", "D": "D"},
         )
 
-    def test_restorage_drift_example_uses_explicit_removal(self):
+    def test_restorage_drift_example_demonstrates_delayed_removal(self):
         result = comparator.restorage_drift()
+        self.assertEqual(result["B_post_initial_removal_support"], [
+            "A", "B", "C", "D"])
         self.assertEqual(result["direct_removals"], [
-            {"candidate": "D", "cycle": 0}
+            {"candidate": "D", "cycle": 2}
         ])
+        self.assertEqual([entry["cycle"] for entry in result["history"]
+                          if entry["removed"]], [2])
+        self.assertIn("D", result["history"][0]["active"])
+        self.assertIn("D", result["history"][1]["active"])
+        self.assertNotIn("D", result["history"][2]["active"])
         self.assertEqual(result["terminal_support"], ["A", "B", "C"])
+        self.assertEqual(result["analytic_terminal_support"], ["A", "B", "C"])
 
 
 if __name__ == "__main__":

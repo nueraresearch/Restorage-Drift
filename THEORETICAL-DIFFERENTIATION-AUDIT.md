@@ -67,13 +67,7 @@ This makes the manuscript's current contrast — “they compress an episode onc
 
 The paper should not imply that semantic compression is only single-pass unless the cited work itself explicitly limits the process in that way. Even if a particular implementation is single-pass, repeated application is a natural extension that must be ruled out before claiming novelty.
 
-**Required test:** define a repeated semantic-compression baseline using the cited model's own reconstruction/compression mechanism. Run it with and without:
-1. an explicit absorbing candidate set;
-2. a separate latent evidence variable;
-3. the relative-mass removal floor;
-4. the power-prior update.
-
-Compare trajectories, terminal support, and landmarks. If the same outcomes arise without all four components, the claimed necessity of the Restorage Drift decomposition is weakened. If the terminal cutoff is unique to the added floor, identify it as a theorem of that specified rule, not as a general discovery about memory.
+**Required test:** first define a repeated semantic-compression baseline using the cited model's own reconstruction/compression mechanism and measure its repeated-reconstruction behaviour. Separately introduce, in explicitly labelled modified models, an absorbing candidate set, a latent evidence variable, a relative-mass removal floor, or a power-prior update, and test which additional assumptions are necessary for the terminal-support result. Compare trajectories, terminal support, and landmarks. Do not insert Restorage Drift's mechanisms into the source baseline and then treat them as properties of the original model. If the same outcomes arise from the source model without those additions, the claimed necessity of the Restorage Drift decomposition is weakened. If the terminal cutoff is unique to the added floor, identify it as a theorem of that specified rule, not as a general discovery about memory.
 
 Source:
 - Nagy, D. G., Török, B., & Orbán, G. (2020), *Optimal Forgetting: Semantic Compression of Episodic Memories*, PLOS Computational Biology 16(10): e1008367. DOI: https://doi.org/10.1371/journal.pcbi.1008367
@@ -270,6 +264,8 @@ The following sources were inspected at abstract/accessible-page level for this 
    Relevant finding: recursive training on generated data can cause distributional tail loss and model degradation under the studied regimes.
 
 8. **Suchow, J. W., Bourgin, D. D., & Griffiths, T. L. (2017).** The manuscript cites this work for a within-mind evolutionary analogy. Its exact title, publication details, and the scope of the result must be verified before the current claim is retained.
+9. **Zhou, H., Nagy, D. G., Dayan, P., & Wu, C. M. (2026).** Path-dependent program induction under resource constraints explains human sequence learning. arXiv:2606.20623 [preprint]. https://arxiv.org/abs/2606.20623
+   Relevant finding: hierarchical Adaptor Grammar with local and global libraries, memory/computation constraints, online library updating, and an online human melodic sequence-learning experiment; experience order shapes later abstractions.
 
 ### Search limitations
 
@@ -328,3 +324,14 @@ The surrogate defines a fixed probabilistic encoder–decoder and its induced Ma
 A second, more consequential literature point is Nagy, Orbán, and Wu (2025), who explicitly develop adaptive semantic compression, online structure learning, episodic support for reinterpretation, and path-dependent memory. Iterative/adaptive compression and path dependence therefore cannot be claimed as novel in themselves. Their Perspective is not a unique executable algorithm, and no direct implementation-level equivalence with Restorage Drift has been shown.
 
 **Updated classification:** the possible formal contribution is the exact combination of absorbing candidate inventory, separate latent evidence state, relative-mass removal, and power-prior reconstruction. Novelty, empirical relevance, and non-equivalence to existing models remain unestablished. C13 remains Not established.
+
+
+## Literature update: resource-constrained path-dependent program induction (2026 preprint)
+
+Zhou, H., Nagy, D. G., Dayan, P., & Wu, C. M. (2026), *Path-dependent program induction under resource constraints explains human sequence learning* (arXiv:2606.20623, submitted 26 May 2026; preprint, not peer reviewed in the inspected record), integrates rate–distortion theory with hierarchical Adaptor Grammar program induction. It maintains distinct local (within-task) and global (across-task) libraries under memory and computation constraints, updates reusable structures online, and reports simulations plus an online human melodic sequence-learning experiment. The order of experience shapes the abstractions a learner builds, making learning path-dependent and resource-constrained.
+
+### Implications for Restorage Drift
+
+This preprint formalizes resource constraints, evolving representational structures, and path dependence in a neighbouring framework. Restorage Drift therefore cannot claim those themes as new general principles, and the Resource Constraint Principle (C14) remains a motivating hypothesis rather than an established distinct principle. The preprint does not specify a finite candidate inventory with irreversible removal, a separate non-increasing evidence state, a relative-mass removal floor, or Proposition 4's terminal-support cutoff. That leaves the exact formal combination as a candidate model-specific distinction, not evidence of novelty or equivalence.
+
+**Source inspected:** arXiv abstract and HTML/landing-page metadata for arXiv:2606.20623 (v1, 26 May 2026). This is a preprint; claims that would depend on peer review remain provisional. C13 remains Not established.

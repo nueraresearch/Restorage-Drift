@@ -167,7 +167,7 @@ S1 specifies the test. Two of its arms are controls the framework cannot survive
 | `Item-Construction Standard.md` | Construction rules for item sets; included from the 19 December 2026 audit revision |
 | `Iterative-Summarization Protocol.pdf` `.docx` | S1 as built at `v1.4.1`: 23 pp |
 | `RESEARCH-HISTORY.md` | Chronological empirical record, checksums, evidence classification and traceability |
-| `DEPOSIT.md` | The archived tree, file by file, with byte sizes and reproduce commands |
+| `DEPOSIT.md` | Candidate tree inventory, byte sizes and reproduce commands; not a tagged deposit |
 
 > **Build state.** The working tree carries post-preprint empirical-status, theory-manuscript and audit corrections. These
 > rebuild the pair as 22 pp for the paper and 23 pp for S1 from the Markdown in this tree; they
@@ -190,23 +190,25 @@ That rebuilds `Restorage Drift.pdf` and `Iterative-Summarization Protocol.pdf`. 
 
 ```bash
 python check_thresholds.py        # the numbers, the inventory, and every quoted count
-python check_thresholds.py --inventory v1.4.1  # print the next deposit's inventory block
-python check_thresholds.py --inventory v1.4.1 --verify  # also hold the pasted copy to the tag
+python check_thresholds.py --inventory TAG  # print a release tag's inventory block
+python check_thresholds.py --inventory TAG --verify  # hold the pasted copy to that tag
 python check_thresholds.py --archive  # also re-download the served archive and hash every member
 python tests/mutation_check.py    # every seeded fault; all must be caught, none may skip
 python check_thresholds.py --counts
 ```
 
-That inventory check needs tag `v1.4.1` in the clone: it hashes every file `DEPOSIT.md` lists
-and compares it with the tag's blob, and a clone without the tag **fails** rather than passing
-without a comparison — a shallow CI checkout is exactly the case that matters. Fetch it once
-with `git fetch --tags`, or, where the clone takes only one branch, with
-`git fetch origin refs/tags/v1.4.1:refs/tags/v1.4.1`. A checkout that carries no tags by design
+On this audit branch there is no release tag: `DEPOSIT.md` uses `HEAD` in its reproduce
+command, and a plain check compares the candidate inventory with `HEAD`. At a release, the
+inventory check needs the release tag in the clone: it hashes every listed file and compares
+it with the tag's blob, and a clone without the tag **fails** rather than passing without a
+comparison — a shallow CI checkout is exactly the case that matters. Fetch tags with
+`git fetch --tags`, or fetch one branch tag with
+`git fetch origin refs/tags/TAG:refs/tags/TAG`. A checkout that carries no tags by design
 — a source archive downloaded from the record, say — opts out explicitly with `--no-archive`,
 which reports in its output that the comparison did not happen; `python build.py --no-archive`
 forwards the flag to both of its checker passes. Adding `--archive` goes further and re-downloads
 the served archive, checks its MD5 against the record's, and compares every member
-with the same rows; the record it reads is the `v1.3.0` deposit, and it first holds that archive to the `DEPOSIT.md` carried inside it; comparing the two
+with the same rows; the record it reads is the `v1.4.0` deposit, and it first holds that archive to the `DEPOSIT.md` carried inside it; comparing the two
 manifests then reports a member whose row moved as newer than the deposit, and a member whose
 bytes moved without its row as a contradiction.
 

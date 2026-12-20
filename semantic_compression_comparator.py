@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite-state repeated semantic-compression operator recovery.
+"""Finite-state repeated semantic-compression surrogate (encoder-decoder operator).
 
 This is a constructed operator-level surrogate, NOT a reproduction of
 Nagy, Török & Orbán (2020), their trained VAEs, datasets, or results.
@@ -23,6 +23,7 @@ G = {"z1": (0.75, 0.20, 0.04, 0.01),
      "z2": (0.01, 0.04, 0.20, 0.75)}
 INITIAL = (0.60, 0.16, 0.14, 0.10)
 PRIOR = (0.25, 0.30, 0.25, 0.20)
+DRIFT_INITIAL = (0.27, 0.26, 0.25, 0.22)
 
 
 def transition():
@@ -46,9 +47,20 @@ def stochastic(cycles=40):
     return rows
 
 
-def restorage_drift(cycles=40, theta=0.20, alpha=0.50,
-                    beta=0.30, epsilon=0.20):
-    s, e, k = list(INITIAL), [1.0] * len(X), set(range(len(X)))
+def proposition4_support(initial_state, prior, theta, alpha, beta):
+    """Proposition 4 terminal support from the initial-floor support B."""
+    leader = max(initial_state)
+    support_b = [i for i, value in enumerate(initial_state)
+                 if value >= theta * leader]
+    p_star = max(prior[i] for i in support_b)
+    cutoff = theta ** ((1.0 - alpha) / beta) * p_star
+    return [X[i] for i in support_b if prior[i] >= cutoff]
+
+
+def restorage_drift(cycles=40, theta=0.80, alpha=0.50,
+                    beta=0.30, epsilon=0.20, initial_state=DRIFT_INITIAL):
+    """Delayed-removal example reusing the matched ablation configuration."""
+    s, e, k = list(initial_state), [1.0] * len(X), set(range(len(X)))
     removals, history = [], []
     for n in range(cycles + 1):
         active = [i for i in k if e[i] > epsilon]
@@ -68,8 +80,23 @@ def restorage_drift(cycles=40, theta=0.20, alpha=0.50,
              if i in active else 0.0 for i in range(len(X))]
         total = sum(w)
         s = [v / total for v in w]
-    return {"history": history, "direct_removals": removals,
-            "terminal_support": history[-1]["active"] if history else []}
+    leader = max(initial_state)
+    b_support = [X[i] for i, value in enumerate(initial_state)
+                 if value >= theta * leader]
+    return {
+        "initial_state": list(initial_state),
+        "prior": list(PRIOR),
+        "B_post_initial_removal_support": b_support,
+        "theta": theta,
+        "alpha": alpha,
+        "beta": beta,
+        "epsilon": epsilon,
+        "history": history,
+        "direct_removals": removals,
+        "terminal_support": history[-1]["active"] if history else [],
+        "analytic_terminal_support": proposition4_support(
+            initial_state, PRIOR, theta, alpha, beta),
+    }
 
 
 def result():
@@ -103,9 +130,12 @@ def check():
                for s in r["stochastic_policy"]["support_each_cycle"])
     assert r["deterministic_map_map"]["mapping"] == {
         "A": "A", "B": "A", "C": "D", "D": "D"}
-    assert r["restorage_drift_example"]["direct_removals"] == [
-        {"candidate": "D", "cycle": 0}]
-    assert r["restorage_drift_example"]["terminal_support"] == ["A", "B", "C"]
+    drift = r["restorage_drift_example"]
+    assert drift["direct_removals"] == [{"candidate": "D", "cycle": 2}]
+    assert drift["history"][0]["removed"] == []
+    assert drift["history"][2]["removed"] == ["D"]
+    assert drift["terminal_support"] == ["A", "B", "C"]
+    assert drift["analytic_terminal_support"] == ["A", "B", "C"]
     print("semantic-compression comparator checks passed")
 
 
