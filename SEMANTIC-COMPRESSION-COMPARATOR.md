@@ -160,3 +160,18 @@ Do not impose Restorage Drift's absorbing support on the semantic-compression ba
 - Nagy, D. G., Török, B., & Orbán, G. (2020). Optimal forgetting: Semantic compression of episodic memories. *PLOS Computational Biology, 16*(10), e1008367. https://doi.org/10.1371/journal.pcbi.1008367
 - Nagy, D. G., Orbán, G., & Wu, C. M. (2025). Adaptive compression as a unifying framework for episodic and semantic memory. *Nature Reviews Psychology, 4*, 484–498. https://doi.org/10.1038/s44159-025-00458-6
 - Griffiths, T. L., & Kalish, M. L. (2007). Language evolution by iterated learning with Bayesian agents. *Cognitive Science, 31*(3), 441–480. https://doi.org/10.1080/15326900701326576
+
+
+## 7. Text-VAE reconstruction readiness from the 2020 methods
+
+The published methods make the text implementation more specific than a generic VAE description:
+
+- encoder and decoder each use two dense hidden layers of 2,000 units with sigmoid nonlinearities;
+- the latent space is continuous, 100-dimensional, with a diagonal Gaussian prior;
+- decoder activations parameterize word probabilities through a learned semantic embedding matrix and a softmax;
+- the text likelihood factorizes over word positions, so words are generated independently conditional on the latent representation rather than by an autoregressive sequence model;
+- the reconstruction procedure includes a distinct-word constraint.
+
+These details are recoverable from the published methods. They are enough to specify a plausible architecture-level reconstruction, but not to claim an exact reproduction. A faithful rerun still needs the exact vocabulary and preprocessing, source corpus snapshot and split, all text-model training settings, checkpoint selection, randomization policy, and evaluation configuration. The article's data-availability statement identifies public source datasets, but the targeted source search in this audit did not identify a verified author code repository or trained checkpoint. This is a search result, not proof that no such code exists.
+
+**Implication for the next implementation:** text is a feasible reconstruction target, but the code should carry an explicit deviation register. Any missing training or preprocessing choices must be declared as reconstruction choices and tested for sensitivity, not silently filled in and called a reproduction.
