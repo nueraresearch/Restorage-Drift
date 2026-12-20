@@ -57,7 +57,7 @@ available in the records or working files named in `RESEARCH-HISTORY.md`.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **110 files,
-3,821,646 bytes**:
+3,823,278 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
@@ -66,21 +66,21 @@ without anything untracked or ignored. This release's tree is **110 files,
 | `.zenodo.json` | 4,470 | `8ee49706bcd1d94470b5c1e78d0e692d2d254aa77d03657353708b8b08ede01a` |
 | `BASELINE-ABLATION-RESULTS.md` | 17,638 | `ae8154bfef59e38701ef1a407662309d4ff8a8ed14c7567ac3d9ea1cfaeb4a58` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 81,177 | `07e4e84889e4313b19bf4f5bcfebbd9c8db4350938f5fa9841f14ad213a7fae9` |
-| `CLAIM-REGISTER.md` | 6,997 | `f0bcc86a54630e254a2edfb51fa93a7a17cea3f903cc3a40fe5b2a1591a33b97` |
+| `CHANGELOG.md` | 81,241 | `de4dbaedc10d3c804118d187aa7420f99d6427d6c3b7f8f69aab3cc6b3f8b664` |
+| `CLAIM-REGISTER.md` | 7,057 | `1ba71fa9eb491a7a646c7da924a729e66e5b54827ce150db8317cdba56e2d13b` |
 | `DECISIONS.md` | 9,313 | `afcc7dc6547565813a2c6c95d1011415973ce77d49f0dffa9e35e44ca56c26c6` |
 | `DEPOSIT.md` | 30,819 | — |
 | `EVIDENCE-MAP.md` | 17,217 | `973bf3d297063fab6a810403e6443cc4b9e44c8213913dd43037aac37376d984` |
 | `FORMAL-BASELINE-COMPARISON.md` | 16,825 | `1aecd2cdad50eb0c8025cbb8adb4e9cc993903b583efb3fb89d2a1cf45aacbf7` |
 | `Item-Construction Standard.md` | 12,607 | `e9cef2c776cd5fccac1ef165fcaca0f9601d87d837837171e85383b4660a4288` |
-| `Iterative-Summarization Protocol.docx` | 49,877 | `d6a3a7e90712a988145b9bdd6934a8b8f6ce01c14d91f939d37eb9c85758732d` |
-| `Iterative-Summarization Protocol.md` | 84,758 | `65658ea6755b29599a0986e00755b43d4a24bc583a4383680e61426f305b60bc` |
-| `Iterative-Summarization Protocol.pdf` | 301,497 | `9dd5107b52cb648059dad5bc5e65ef3a729cbbc2f87eeb0db4eee22cdda1cbd7` |
+| `Iterative-Summarization Protocol.docx` | 50,065 | `2b8d61c0f870e1752003ef00ff3d962306673953837ccad3a7d8059871acb6e9` |
+| `Iterative-Summarization Protocol.md` | 85,464 | `fb0b6076140a351780bc1bfce9ec99aee96dd68d56d1ec4608b6d4719503ec08` |
+| `Iterative-Summarization Protocol.pdf` | 302,111 | `9b55a2a6fdb6e7882bb3c74f8be9914e685c04d58fd7573cdb3cfe5c15fb7c97` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
 | `PREDICTION-AUDIT.md` | 36,677 | `aa59d3ca8423caa2ae4efbb500c822ec8ed698a3b25d2dc05a14d3cef0550926` |
 | `PROPOSITION-4-MATHEMATICAL-AUDIT.md` | 10,737 | `df382d7f7917a99dbcaba60c1709249b2f24ee9a1c863ec835a644d9dbc1a06f` |
 | `README.md` | 24,073 | `78b48b68bbc906925ee8439464536156a0a78c57a86d461a880462a09f67457f` |
-| `RELEASE_NOTES.md` | 24,725 | `3f1f36aa95d0836acdf77be83ef57ab16b0064a216c965e6e83c2c9d89e2a5f5` |
+| `RELEASE_NOTES.md` | 24,725 | `308d41a5e7c983b56b5aff9f082c6ab803820d0b09779c5f95768903c16105d2` |
 | `RELEASING.md` | 6,953 | `13f9e1df4e12c16fbca5cab1ccc2b951d89935ec4c804eb224646c8b93ef3010` |
 | `REPRODUCING.md` | 15,360 | `2add87888f59f4e992cbd473d4700026f6d3df5909cfd9711b541e604a6035ac` |
 | `RESEARCH-HISTORY.md` | 43,849 | `f2a1a6b094dac94ad6eb5f44b44c96a6264f7b4d05fd326d84afd48ba2b08781` |
@@ -164,14 +164,14 @@ without anything untracked or ignored. This release's tree is **110 files,
 | `scripts/null_calibration.py` | 9,652 | `5586aada85ae65581f11aab7ce91df72ff1d53cd333c05936b5adc10f6339336` |
 | `scripts/prediction_audit.py` | 5,869 | `d8b5f3ebfd75dd165352d8a7f783879bbf6233db9eaf29c0c676b4290e51bdd6` |
 | `simulation.py` | 14,210 | `1c9873ec19192c0af2c4257ce85e7b95e3f71e40e435fa806a7d9054b1944d73` |
-| `submission/ABSTRACT-KEYWORDS-DECLARATIONS.md` | 9,174 | `5229e95363d91a60995921c7636e5a6b8910452716fd5effac119a586d76acd4` |
+| `submission/ABSTRACT-KEYWORDS-DECLARATIONS.md` | 9,174 | `0696ca084fc6b08a8238c95058f075e9663969c6d35281ff80977dbb5e2efede` |
 | `submission/COVER-LETTER.md` | 3,197 | `739baaa7e32c9744b880e570a60642ccdb8e80fbbe18ed52ea74a9482bd2b1a8` |
-| `submission/README.md` | 3,288 | `6bf58faa87c1cf34b83777fe0150b9d0d8525eb29d07f43d05aeb335c8c90a7a` |
+| `submission/README.md` | 3,288 | `03133d76203410d71dcd207a24602006991d5d2102e386fa49cf3780195c1e0d` |
 | `submission/SUBMISSION-CHECKLIST.md` | 5,967 | `6a452285ac7f9152243bc6f05800f426ddf54674198d3c76f5f1b188874ac917` |
 | `tests/mutation_check.py` | 28,622 | `91922d13e7da2ed6df7efa60aad90c94ab0974e324e2cc5195fb98bc39d143d9` |
 | `tests/proposition4_regression.py` | 10,258 | `d152049ab51d81884b215a68807bf1a609292c07f379926cd591053e4a7f6948` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **3,821,646** | |
+| **Total** | **3,823,278** | |
 
 Reproduce the count and the total:
 
@@ -302,7 +302,7 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.4.1`; the deposit it comes from is `v1.4.0`, record 25395765, whose members are byte-identical to the files at the `v1.4.0` tag. The `v1.3.1` tag aligned the paper with preprint record 25386527 but has no GitHub release and no Zenodo repository archive. The `v1.4.1` audit revision includes `Item-Construction Standard.md`, changes Prediction 5c to a dependence-free `1/4` pair-level bound, adds provisional paired-design null calibrations for Predictions 1, 5a, 5b, 7 and 9 in S1 Section 7.2 and `scripts/null_calibration.py` (none frozen or established), corrects the crossed 5a/5b labels and planning rates, and states that the 40-item confirmatory set does not exist; its rebuilt paper is 9,999 words / 22 pp and S1 is 14,233 words / 23 pp. Earlier deposits, including `v1.4.0`, `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
+This tree is `v1.4.1`; the deposit it comes from is `v1.4.0`, record 25395765, whose members are byte-identical to the files at the `v1.4.0` tag. The `v1.3.1` tag aligned the paper with preprint record 25386527 but has no GitHub release and no Zenodo repository archive. The `v1.4.1` audit revision includes `Item-Construction Standard.md`, changes Prediction 5c to a dependence-free `1/4` pair-level bound, adds provisional paired-design null calibrations for Predictions 1, 5a, 5b, 7 and 9 in S1 Section 7.2 and `scripts/null_calibration.py` (none frozen or established), corrects the crossed 5a/5b labels and planning rates, and states that the 40-item confirmatory set does not exist; its rebuilt paper is 9,999 words / 22 pp and S1 is 14,340 words / 23 pp. Earlier deposits, including `v1.4.0`, `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
 
 | | |
 | :---- | :---- |
@@ -335,8 +335,8 @@ The four binaries below are the `v1.4.1` builds, made from the Markdown in this 
 | :---- | ----: | :---- |
 | `Restorage Drift.pdf` | 662,981 | `0728fef78a435b7135ea204ae4792c560c68928f3d59a1a1c67dc61d3e9dd62a` |
 | `Restorage Drift.docx` | 331,409 | `6079d78386f989d414b0793cb955574f242356d2c268016c3f188abd81294ed2` |
-| `Iterative-Summarization Protocol.pdf` | 301,497 | `9dd5107b52cb648059dad5bc5e65ef3a729cbbc2f87eeb0db4eee22cdda1cbd7` |
-| `Iterative-Summarization Protocol.docx` | 49,877 | `d6a3a7e90712a988145b9bdd6934a8b8f6ce01c14d91f939d37eb9c85758732d` |
+| `Iterative-Summarization Protocol.pdf` | 302,111 | `9b55a2a6fdb6e7882bb3c74f8be9914e685c04d58fd7573cdb3cfe5c15fb7c97` |
+| `Iterative-Summarization Protocol.docx` | 50,065 | `2b8d61c0f870e1752003ef00ff3d962306673953837ccad3a7d8059871acb6e9` |
 
 `check_thresholds.py` holds each of the four files to its size and digest on every plain run,
 which is the check to make at the tag. A build's own passes use `--build` and skip that
