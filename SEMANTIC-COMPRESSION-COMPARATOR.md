@@ -164,14 +164,19 @@ Do not impose Restorage Drift's absorbing support on the semantic-compression ba
 
 ## 7. Text-VAE reconstruction readiness from the 2020 methods
 
-The published methods make the text implementation more specific than a generic VAE description:
+The published methods specify a substantially more concrete text model than a generic VAE description:
 
+- training examples are Wikipedia excerpts subsampled to 40 words;
+- input is a bag-of-words count vector over the vocabulary (the paper describes a vocabulary of about 50,000 words), so word order is discarded;
 - encoder and decoder each use two dense hidden layers of 2,000 units with sigmoid nonlinearities;
 - the latent space is continuous, 100-dimensional, with a diagonal Gaussian prior;
-- decoder activations parameterize word probabilities through a learned semantic embedding matrix and a softmax;
-- the text likelihood factorizes over word positions, so words are generated independently conditional on the latent representation rather than by an autoregressive sequence model;
-- the reconstruction procedure includes a distinct-word constraint.
+- the decoder generates words independently through a learned semantic embedding matrix and softmax, rather than an autoregressive language model;
+- repeated word generation is possible under the factorized likelihood, so reconstruction applies a distinct-word constraint;
+- the text model uses Adam with learning rate 10^-5 and batch size 100;
+- the paper reports β=0.1 for the Wikipedia-trained model at the immediate-recall reference setting and β=0.5 for the synthetic-data model.
 
-These details are recoverable from the published methods. They are enough to specify a plausible architecture-level reconstruction, but not to claim an exact reproduction. A faithful rerun still needs the exact vocabulary and preprocessing, source corpus snapshot and split, all text-model training settings, checkpoint selection, randomization policy, and evaluation configuration. The article's data-availability statement identifies public source datasets, but the targeted source search in this audit did not identify a verified author code repository or trained checkpoint. This is a search result, not proof that no such code exists.
+The paper also describes a synthetic corpus: a 1,000-word vocabulary, 10 LDA topics, word and topic concentration parameters of 0.1, and 20,000 sampled documents. This is a promising reproducibility route because its generative source is specified more tightly than the Wikipedia corpus. The paper does not fully specify all choices needed to recreate the original run, including the complete corpus snapshot/tokenization/vocabulary ordering, exact number of optimization steps or stopping rule for the text model, all random seeds, and checkpoint selection.
 
-**Implication for the next implementation:** text is a feasible reconstruction target, but the code should carry an explicit deviation register. Any missing training or preprocessing choices must be declared as reconstruction choices and tested for sensitivity, not silently filled in and called a reproduction.
+These details are recoverable from the published methods. They support an architecture-level reconstruction and a controlled synthetic-data replication, but not a claim of exact reproduction. The targeted source search did not identify a verified author code repository or trained checkpoint; that is a search result, not proof that no such code exists.
+
+**Implication for the next implementation:** implement the described bag-of-words Text-VAE and first validate it on the paper's synthetic LDA corpus with every unreported choice listed in a deviation register. Then run the fixed-model repeated encoder–decoder operator under separately frozen stochastic and deterministic policies. Only after the synthetic pipeline is stable should the Wikipedia-based reproduction be attempted.
