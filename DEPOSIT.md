@@ -68,7 +68,7 @@ tree, and `release.py tag` will create and verify the tag. Do not cite this cand
 deposit. `check_thresholds.py --build` skips the inventory, tag and artifact-digest checks;
 a plain run on this branch checks the candidate tree at `HEAD`, not a tag.
 
-This release's tree is **113 files,
+The audit-branch candidate tree at `HEAD` is **113 files,
 3,869,115 bytes**:
 
 | File | Bytes | SHA-256 |
@@ -343,9 +343,9 @@ list is kept, so a post-deposit edit costs its row and nothing else. The version
 release and is the one to cite; the concept DOI names the project and resolves to the newest
 version. A published version is not edited: `v1.2.10` keeps its DOI and its bytes.
 
-## The built artifacts, as built for this version
+## Candidate build artifacts
 
-The four binaries below are the `v1.4.1` builds, made from the Markdown in this tree;
+The four binaries below are candidate build artifacts carrying the `v1.4.1` version labels. They are not a published `v1.4.1` release and are made from the Markdown in this tree;
 `python build.py` and `python make_docx.py` reproduce them byte for byte from this source tree.
 
 | File | Bytes | SHA-256 |
@@ -361,6 +361,14 @@ comparison, along with the inventory and the tag: a tree being prepared for a re
 tag yet, and the binaries it is about to write are not the deposit's. For `v1.0.0`
 the four members of the served archive were compared with the checkout and matched the digests
 its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to this table.
+
+## Residual verification limits
+
+The mutation harness is not yet a complete demonstration that every checker guard is effective. The latest reported run caught 41 seeded faults, skipped 2, and missed 2. The two misses are the **P1 wording guard** (the mutation labelled `P1 loses its contrast`) and the **closed-form conditions fixture** (the mutation labelled `closed form conditions`). These are recorded as unresolved test-coverage defects, not as passing checks. The skipped cases likewise provide no evidence that their corresponding guards work.
+
+**Release-risk decision:** these misses are acceptable only while this branch remains an unreleased audit candidate. They are not acceptable as evidence for a fully verified release. Before tagging or depositing, either repair the two mutations so the intended defects are caught and rerun the harness with no misses or skips, or document an explicit release-owner waiver supported by independent tests of both behaviours. No such waiver is recorded here.
+
+The independent mathematical review of Proposition 4 and the full source-by-source reference audit remain **open**. Internal proof checks, computational tests, and the scoped literature comparison do not substitute for either. C13 (theoretical differentiation) remains not established.
 
 ## What this record does not establish
 
