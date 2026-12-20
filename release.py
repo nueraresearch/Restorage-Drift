@@ -212,7 +212,8 @@ def build() -> None:
 
 # ---------------------------------------------------------------- inventory + artifacts
 
-INVENTORY_START = re.compile(r"This release's tree is \*\*\d+ files,\n[\d,]+ bytes\*\*:\n\n"
+INVENTORY_START = re.compile(r"(?:This release's tree|The audit-branch candidate tree at `HEAD`) is "
+                             r"\*\*\d+ files,\n[\d,]+ bytes\*\*:\n\n"
                              r"\| File \| Bytes \| SHA-256 \|\n\| :---- \| ----: \| :---- \|\n")
 TOTAL_ROW = re.compile(r"\| \*\*Total\*\* \| \*\*[\d,]+\*\* \| \|\n")
 
@@ -239,7 +240,8 @@ def blob(tree: str, path: str) -> bytes:
                           capture_output=True).stdout
 
 
-def inventory_block(files: list[tuple[str, int]], tree: str, carrying_size: int) -> str:
+def inventory_block(files: list[tuple[str, int]], tree: str, carrying_size: int,
+                    candidate: bool = False) -> str:
     digests = {p: hashlib.sha256(blob(tree, p)).hexdigest() for p, _ in files if p != CARRYING}
     rows = []
     for path, size in files:
@@ -248,7 +250,9 @@ def inventory_block(files: list[tuple[str, int]], tree: str, carrying_size: int)
         else:
             rows.append(f"| `{path}` | {size:,} | `{digests[path]}` |")
     total = sum(carrying_size if p == CARRYING else s for p, s in files)
-    return (f"This release's tree is **{len(files)} files,\n{total:,} bytes**:\n\n"
+    lead = ("The audit-branch candidate tree at `HEAD` is" if candidate
+            else "This release's tree is")
+    return (f"{lead} **{len(files)} files,\n{total:,} bytes**:\n\n"
             "| File | Bytes | SHA-256 |\n| :---- | ----: | :---- |\n"
             + "\n".join(rows) + "\n" + f"| **Total** | **{total:,}** | |\n")
 
@@ -266,9 +270,10 @@ def write_inventory() -> int:
     # The block is the only part that moves, so the head and tail are read once. Slicing
     # the rewritten text on each pass silently cuts at the old total row's offset.
     head, tail = text[:m.start()], text[total.end():]
+    is_candidate = m.group(0).startswith("The audit-branch candidate tree")
     size = dict(files)[CARRYING]
     for _ in range(20):
-        block = inventory_block(files, tree, size)
+        block = inventory_block(files, tree, size, candidate=is_candidate)
         candidate = head + block + tail
         grown = len(candidate.encode("utf-8"))
         if grown == size:

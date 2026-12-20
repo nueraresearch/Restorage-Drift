@@ -227,7 +227,7 @@ pandoc "Restorage Drift.md" -o "Restorage Drift.pdf" \
 
 ## 🧾 Held outside this record
 
-`Item-Construction Standard.md` is now included in the repository so the construction rules are auditable; the legacy pilot sets remain working material. Two other working documents are in neither this repository nor its `v1.4.1` tag, and neither is cited by the paper:
+`Item-Construction Standard.md` is now included in the repository so the construction rules are auditable; the legacy pilot sets remain working material. Two other working documents are in neither this repository nor the frozen `v1.4.0` release, and neither is cited by the paper:
 
 - `Human Restorage Study.*` — human-study design, v1.2. Its own header says it is not a supplement.
 - `Registration Fields Draft.md` — draft OSF preregistration fields, derived from S1: its error ceilings, Holm family, count lines and design figures are the protocol's own values and are re-checked against it on every build made where the file exists. Its three open values are settled: an open-weights snapshot pinned by provider, repository, revision, quantization and engine version; one OSF project holding every artifact class; and a 10% share at which a compromised arm is flagged rather than voided. The file carries no proposal markers and is ready to file; it has not been filed. The exclusion rules were never open: five objective clauses, three redraws, and no rule added after the first chain.

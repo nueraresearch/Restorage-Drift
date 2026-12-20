@@ -69,7 +69,7 @@ deposit. `check_thresholds.py --build` skips the inventory, tag and artifact-dig
 a plain run on this branch checks the candidate tree at `HEAD`, not a tag.
 
 The audit-branch candidate tree at `HEAD` is **113 files,
-3,872,713 bytes**:
+3,873,965 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
@@ -78,10 +78,10 @@ The audit-branch candidate tree at `HEAD` is **113 files,
 | `.zenodo.json` | 4,470 | `8ee49706bcd1d94470b5c1e78d0e692d2d254aa77d03657353708b8b08ede01a` |
 | `BASELINE-ABLATION-RESULTS.md` | 19,196 | `4b1b040c87faf71f2f87a14215e8590b66d00f85308298e120ffdccdc7f2a5ed` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 85,023 | `5906c54989c2a074dafca508a5a00d1fa1d120a604b03f93a3ab9ab103425491` |
+| `CHANGELOG.md` | 85,354 | `d6ed8ca4252d69cceb010eb2accef6d3d55c9cc778a7a0eadeb5db7a02a3d2fb` |
 | `CLAIM-REGISTER.md` | 15,585 | `ee835ce432bc8fffd6c7941654716597c0267c9f4e36b06185bdf390311d7b37` |
 | `DECISIONS.md` | 9,313 | `afcc7dc6547565813a2c6c95d1011415973ce77d49f0dffa9e35e44ca56c26c6` |
-| `DEPOSIT.md` | 33,919 | — |
+| `DEPOSIT.md` | 33,941 | — |
 | `EVIDENCE-MAP.md` | 17,217 | `973bf3d297063fab6a810403e6443cc4b9e44c8213913dd43037aac37376d984` |
 | `FORMAL-BASELINE-COMPARISON.md` | 18,167 | `4c7da1e48884fbd98678fdedacc1e535f8ddb846047bce35d1d5e351feb92669` |
 | `Item-Construction Standard.md` | 12,607 | `e9cef2c776cd5fccac1ef165fcaca0f9601d87d837837171e85383b4660a4288` |
@@ -91,7 +91,7 @@ The audit-branch candidate tree at `HEAD` is **113 files,
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
 | `PREDICTION-AUDIT.md` | 36,748 | `8fb0bb00e9d7e472e0c99daa347f1561ac0bc706a1b2ddeb9f669d75bbc441db` |
 | `PROPOSITION-4-MATHEMATICAL-AUDIT.md` | 10,727 | `4c1d677611ced4abdd71778dfacea93fa41cc22a6524f4e22c0aa547f2265679` |
-| `README.md` | 24,414 | `9e3c511cec6a48581183ed40bcb04d0f32c90751d6e0f7386343a7dba2335448` |
+| `README.md` | 24,425 | `b66d2e492581eda66090649a9a8d5325629bd0d2e0672a5fa0be5c6976159a95` |
 | `RELEASE_NOTES.md` | 24,725 | `6229326a68471cc610aa4024ebf1fc31504179eed851b1558238190d0850042a` |
 | `RELEASING.md` | 6,953 | `13f9e1df4e12c16fbca5cab1ccc2b951d89935ec4c804eb224646c8b93ef3010` |
 | `REPRODUCING.md` | 15,360 | `2add87888f59f4e992cbd473d4700026f6d3df5909cfd9711b541e604a6035ac` |
@@ -99,12 +99,12 @@ The audit-branch candidate tree at `HEAD` is **113 files,
 | `Restorage Drift.docx` | 331,518 | `ca7d47c7116c591cb24ba9dc31ff11abd4b0f48f6552d36a7a235c9e3939cb1a` |
 | `Restorage Drift.md` | 71,449 | `73202e92caaf93c48f74e70a6b69643cd137582e24ca872d73f018d5c480ecc5` |
 | `Restorage Drift.pdf` | 663,233 | `776400110cb600f3418e7030361abf814e7bb3fbcdedf1a20f053964279be387` |
-| `SEMANTIC-COMPRESSION-COMPARATOR.md` | 14,997 | `f3a72ecf178445c6f9e1b370f32cb1297c14ffd23ed98b7db43c6c941714c2c3` |
+| `SEMANTIC-COMPRESSION-COMPARATOR.md` | 15,397 | `f82794e8c72e7ef609667b20ec3aa46eacc2d634920c5a3050745793cbca9f12` |
 | `THEORETICAL-DIFFERENTIATION-AUDIT.md` | 41,139 | `b6da2bceeb2963e4d3d00247ddf66a5996dbdfe1b9845de8e62fea4d9169697d` |
 | `V1.4.1-ADVERSARIAL-AUDIT.md` | 25,932 | `f5543e24c6ed0a026c122dab6b7b1a9b2b2fc282072b76e0bedf5e24c93e1ba2` |
 | `baseline_experiments.py` | 26,189 | `3ff57cf005001abe409393ddf43900ec5db4fc821472c22ce750f60291b67484` |
 | `build.py` | 11,591 | `919c456164e61b44683bbfe8e48f5e252c788a14be61b2d77954f1c091523f10` |
-| `check_thresholds.py` | 117,392 | `befb1bb3df9625a9a0a1781fc2621c3f8d4ffc7e6486bc627b81c2774722720c` |
+| `check_thresholds.py` | 117,557 | `96af289994b7d17ec4479c454f52b4b2178cbb805486d94871fa24146ed0766f` |
 | `fig-header.tex` | 200 | `ae7a1117341dda5f45d2bc8c81b400afc9f0f9716598d2c08d5924fbeb97420f` |
 | `figures/fig1-cycle.png` | 116,678 | `bf577138d0a255c194eee2fbed22071d0e45016688389dc8b66ecceeef247397` |
 | `figures/fig2-drift.png` | 190,526 | `0e081be4b901d6768395b52d2b21e83604f21c6401f2a3967f766bedc0b562c1` |
@@ -119,7 +119,7 @@ The audit-branch candidate tree at `HEAD` is **113 files,
 | `registration-pack/pairs-v3-replication/replication.work.json` | 9,973 | `299d8124c02f533b30a25967d2919095359bf1ada073a5ef4e5f60b05f8e3bce` |
 | `registration-pack/pairs-v3-replication/run_sequential.log` | 16,298 | `01bc947ea9b504225871d107c02c5548e6e7214a670f4b34119f9feb6f758d15` |
 | `registration-pack/pairs-v3-replication/run_sequential.py` | 6,303 | `6ca5ce1d7f0e49a214444f613591d18fcacbc1d7093b86ae10d1daf5064fd3d6` |
-| `release.py` | 33,841 | `05ea04dfadfeab2189c11aac72e8beacd07dde72fb27c5b9e35d7303502bab8b` |
+| `release.py` | 34,164 | `b1c334d2677bf0925236b748b205d121dde9b2c2066b193d403e8fcaf24ebe9e` |
 | `review-packs/README.md` | 498 | `33cf8f13bbb079e40b7719de339e95321b062a8933ff703ffbd7dcc6efe182d4` |
 | `review-packs/first-paper-erratum/PACK-MANIFEST.json` | 7,683 | `145ba3c16d48c06168c90dc9e7e56df70666ae246134b823611215b8f3e53a05` |
 | `review-packs/first-paper-erratum/README.md` | 3,314 | `5d7ad62b2c05ee9699e566423b18c8be9d7779951a612b79d611999c760bcd30` |
@@ -186,7 +186,7 @@ The audit-branch candidate tree at `HEAD` is **113 files,
 | `tests/proposition4_regression.py` | 10,258 | `d152049ab51d81884b215a68807bf1a609292c07f379926cd591053e4a7f6948` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
 | `tests/test_semantic_compression_comparator.py` | 1,800 | `506a4379f9bca7690a4502d6b1bb3f6b35a21a18431b3cdfd8a91b6f9d95b9f1` |
-| **Total** | **3,872,713** | |
+| **Total** | **3,873,965** | |
 
 Reproduce the count and the total:
 
@@ -345,7 +345,7 @@ version. A published version is not edited: `v1.2.10` keeps its DOI and its byte
 
 ## Candidate build artifacts
 
-The four binaries below are candidate build artifacts carrying the `v1.4.1` version labels. They are not a published `v1.4.1` release and are made from the Markdown in this tree;
+The four binaries below are the `v1.4.1` builds. They are candidate build artifacts carrying the `v1.4.1` version labels, not a published `v1.4.1` release, and are made from the Markdown in this tree;
 `python build.py` and `python make_docx.py` reproduce them byte for byte from this source tree.
 
 | File | Bytes | SHA-256 |

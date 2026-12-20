@@ -98,7 +98,7 @@ The script runs the Restorage Drift recursion with constant evidence, reusing th
 - (S_0=(0.27,0.26,0.25,0.22));
 - α = 0.50, β = 0.30, θ = 0.80, ε = 0.20.
 
-At cycle 0 the floor is 0.80 × 0.27 = 0.216, and all four candidates clear it (D is at 0.22). After reconstruction updates, D falls below the relative-mass floor and is removed at cycle 2. Terminal support is {A, B, C}. The independently computed Proposition 4 cutoff is θ^((1−α)/β) P* = 0.80^((1−0.50)/0.30) × 0.30 ≈ 0.2068; A (0.25), B (0.30), and C (0.25) are at or above it, while D (0.20) is below. The simulated terminal support and the analytic support agree.
+At cycle 0 the floor is 0.80 × 0.27 = 0.216, and all four candidates clear it (D is at 0.22). After reconstruction updates, D falls below the relative-mass floor and is removed at cycle 2. Terminal support is {A, B, C}. The independently computed Proposition 4 cutoff is θ^((1−α)/β) P* = 0.80^((1−0.50)/0.30) × 0.30 ≈ 0.2068; A (0.25), B (0.30), and C (0.25) are at or above it, while D (0.20) is below. The simulated terminal support and the analytic support agree. The analytic helper is fixture-specific: it takes the initial state as defining the post-initial-removal support and uses the comparator's fixed `PRIOR`. It is not a general independent implementation of Proposition 4 for arbitrary evidence histories or candidate sets.
 
 | Property | Stochastic semantic compression | Deterministic MAP–MAP compression | Restorage Drift |
 |---|---|---|---|
@@ -141,6 +141,7 @@ A further relevant preprint is Zhou, Nagy, Dayan, and Wu (2026), *Path-dependent
 - Faithful executable reconstruction of the 2025 adaptive-compression framework.
 - Empirical superiority, inferiority, or fit of either model.
 - Proof of Restorage Drift's novelty relative to all prior work.
+- General Proposition 4 verification for arbitrary evidence histories or candidate sets; the analytic helper is fixture-specific.
 - Psychological identification of (E_n(x)), or evidence that a real memory system follows the Restorage Drift update.
 
 ## 6. Next decisive work

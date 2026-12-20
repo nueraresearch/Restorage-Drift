@@ -1996,7 +1996,8 @@ def check_analysis_specs(text: str) -> list[str]:
 # the table does, and the checker holds both, so printing the table alone left a second edit -
 # one the rehearsal found by pasting the table and getting a single complaint about the sentence.
 INVENTORY_BLOCK = re.compile(
-    r"This release's tree is \*\*\d+ files,\n[\d,]+ bytes\*\*:\n\n"
+    r"(?:This release's tree|The audit-branch candidate tree at `HEAD`) is "
+    r"\*\*\d+ files,\n[\d,]+ bytes\*\*:\n\n"
     r"\| File \| Bytes \| SHA-256 \|\n\| :---- \| ----: \| :---- \|\n(?:\|.*\n)+")
 
 
@@ -2049,7 +2050,9 @@ def print_inventory(ref: str, verify: bool = False) -> int:
         rows = [f"| `{path}` | {(size if path == CARRYING_FILE else held):,} | "
                 f"{'—' if path == CARRYING_FILE else chr(96) + digests[path] + chr(96)} |"
                 for path, held in files]
-        return (f"This release's tree is **{len(files)} files,\n{base + size:,} bytes**:\n\n"
+        lead = ("The audit-branch candidate tree at `HEAD` is" if ref == "HEAD"
+                else "This release's tree is")
+        return (f"{lead} **{len(files)} files,\n{base + size:,} bytes**:\n\n"
                 "| File | Bytes | SHA-256 |\n| :---- | ----: | :---- |\n"
                 + "\n".join(rows) + "\n" + f"| **Total** | **{base + size:,}** | |\n")
 
