@@ -69,7 +69,7 @@ deposit. `check_thresholds.py --build` skips the inventory, tag and artifact-dig
 a plain run on this branch checks the candidate tree at `HEAD`, not a tag.
 
 The audit-branch candidate tree at `HEAD` is **113 files,
-3,869,115 bytes**:
+3,872,713 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
