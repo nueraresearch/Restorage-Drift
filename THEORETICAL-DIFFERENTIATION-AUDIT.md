@@ -335,3 +335,13 @@ Zhou, H., Nagy, D. G., Dayan, P., & Wu, C. M. (2026), *Path-dependent program in
 This preprint formalizes resource constraints, evolving representational structures, and path dependence in a neighbouring framework. Restorage Drift therefore cannot claim those themes as new general principles, and the Resource Constraint Principle (C14) remains a motivating hypothesis rather than an established distinct principle. The preprint does not specify a finite candidate inventory with irreversible removal, a separate non-increasing evidence state, a relative-mass removal floor, or Proposition 4's terminal-support cutoff. That leaves the exact formal combination as a candidate model-specific distinction, not evidence of novelty or equivalence.
 
 **Source inspected:** arXiv abstract and HTML/landing-page metadata for arXiv:2606.20623 (v1, 26 May 2026). This is a preprint; claims that would depend on peer review remain provisional. C13 remains Not established.
+
+
+## Open independent-review gates — 20 December 2026
+
+The following are deliberately **open**, not inferred as complete from the internal audit work:
+
+1. **External mathematical review:** Proposition 4 has an internal proof audit and computational boundary checks, but no independent second-mathematician verification is recorded. The review must inspect the assumptions, support definition, strict inequality at the removal floor, the post-initial-removal support condition, and the terminal-support derivation.
+2. **Full source/reference audit:** the literature comparison above is scoped and partly based on accessible abstracts/landing pages. It is not a complete source-by-source audit of every manuscript citation, nor a systematic search establishing priority. Each manuscript reference still needs bibliographic verification and claim-to-source checking against the cited source itself.
+
+Neither gate is closed by the finite-state comparator, the build checks, or the mutation harness. C13 remains **Not established**; C14 remains a motivating hypothesis. These gates must remain open in any release-readiness summary until evidence of their completion is recorded.
