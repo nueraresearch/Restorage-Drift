@@ -69,7 +69,7 @@ deposit. `check_thresholds.py --build` skips the inventory, tag and artifact-dig
 a plain run on this branch checks the candidate tree at `HEAD`, not a tag.
 
 This release's tree is **113 files,
-3,869,067 bytes**:
+3,869,115 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
@@ -104,7 +104,7 @@ This release's tree is **113 files,
 | `V1.4.1-ADVERSARIAL-AUDIT.md` | 25,932 | `f5543e24c6ed0a026c122dab6b7b1a9b2b2fc282072b76e0bedf5e24c93e1ba2` |
 | `baseline_experiments.py` | 26,189 | `3ff57cf005001abe409393ddf43900ec5db4fc821472c22ce750f60291b67484` |
 | `build.py` | 11,591 | `919c456164e61b44683bbfe8e48f5e252c788a14be61b2d77954f1c091523f10` |
-| `check_thresholds.py` | 117,344 | `84729780ba293409e54657bc36d17650c1595528c04b98007602dff4f73e6ab3` |
+| `check_thresholds.py` | 117,392 | `befb1bb3df9625a9a0a1781fc2621c3f8d4ffc7e6486bc627b81c2774722720c` |
 | `fig-header.tex` | 200 | `ae7a1117341dda5f45d2bc8c81b400afc9f0f9716598d2c08d5924fbeb97420f` |
 | `figures/fig1-cycle.png` | 116,678 | `bf577138d0a255c194eee2fbed22071d0e45016688389dc8b66ecceeef247397` |
 | `figures/fig2-drift.png` | 190,526 | `0e081be4b901d6768395b52d2b21e83604f21c6401f2a3967f766bedc0b562c1` |
@@ -186,7 +186,7 @@ This release's tree is **113 files,
 | `tests/proposition4_regression.py` | 10,258 | `d152049ab51d81884b215a68807bf1a609292c07f379926cd591053e4a7f6948` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
 | `tests/test_semantic_compression_comparator.py` | 1,800 | `506a4379f9bca7690a4502d6b1bb3f6b35a21a18431b3cdfd8a91b6f9d95b9f1` |
-| **Total** | **3,869,067** | |
+| **Total** | **3,869,115** | |
 
 Reproduce the count and the total:
 

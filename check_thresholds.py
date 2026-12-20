@@ -2011,8 +2011,9 @@ def print_inventory(ref: str, verify: bool = False) -> int:
     """
     import contextlib
     import io
-    if subprocess.run(["git", "rev-parse", "--verify", "-q", f"refs/tags/{ref}^{{commit}}"],
-                      cwd=ROOT, capture_output=True).returncode != 0:
+    is_tag = subprocess.run(["git", "rev-parse", "--verify", "-q", f"refs/tags/{ref}^{{commit}}"],
+                            cwd=ROOT, capture_output=True).returncode == 0
+    if not is_tag and ref != "HEAD":
         print(f"inventory: {ref} is not a tag in this clone, so a table generated from it "
               "would not describe a deposit")
         return 1
