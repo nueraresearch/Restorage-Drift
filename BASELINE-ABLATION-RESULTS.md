@@ -54,15 +54,41 @@ Set θ = 0.20 and hold all evidence constant (ρ=1). Compare the full rule with 
 
 At cycle 0, the leading mass is 0.60 and the floor is 0.12. D begins at 0.10 and is removed because (0.10<0.20\times0.60). Evidence remains above threshold for every candidate. Disabling the floor preserves D. This isolates the support effect of the relative-mass rule in the chosen example.
 
+### 1.3 Five-configuration matched ablation
+
+All five configurations share the prior (P=(0.25,0.30,0.25,0.20)), α=0.50, β=0.30, ε=0.20, θ=0.80 and a 40-cycle horizon. Configurations 1, 2, 3 and 5 hold evidence constant (ρ=1) to isolate the removal rule. Configuration 4 varies only evidence retention (ρ_B=0.80) with the relative floor disabled. Configuration 1 uses (S_0=(0.27,0.26,0.25,0.22)); configuration 5 uses the different record (S_0=(0.25,0.25,0.25,0.25)). Both records keep all four candidates above the floor when removal first reads the state, so both have (B=A_N^+=\{A,B,C,D\}).
+
+Direct removal cycle is the cycle (n) whose removal step removes the candidate. Evidence-unavailability cycle is the first cycle at which (E_n(x)\leq\varepsilon). The two are reported separately from terminal support:
+
+| Configuration | Changed rule | (B=A_N^+) | Terminal support | Direct removal cycle | Evidence-unavailability cycle |
+|---|---|---|---|---|---|
+| 1 Full model | Relative-mass floor + power update | A, B, C, D | A, B, C | D at cycle 2 | None |
+| 2 Power update without floor | No removal rule | n/a | A, B, C, D | None | None |
+| 3 Fixed-(k) removal, (k=3) | Top-3 selection at cycle 0, then power update | n/a | A, B, C | D at cycle 0 | None |
+| 4 Evidence threshold without floor | Floor disabled, (\rho_B=0.80) | n/a | A, C, D | None | B at cycle 8 |
+| 5 Full model, varied record | Same rule as 1, uniform starting record | A, B, C, D | A, B, C | D at cycle 4 | None |
+
+Terminal distributions match the surviving supports: configurations 1, 3 and 5 end at (0.320965, 0.358069, 0.320965, 0); configuration 2 ends at (0.250608, 0.279579, 0.250608, 0.219205); configuration 4 ends at (0.347864, 0, 0.347864, 0.304273).
+
+What each comparison shows:
+
+- **Floor versus no floor (1 vs 2):** Without the floor, all four candidates survive. The terminal cutoff requires a removal rule (Proposition 4 assumes the relative floor).
+- **Floor versus fixed-(k) (1 vs 3):** Both end with support A, B, C, but D is removed at cycle 0 by fixed-(k) and at cycle 2 by the relative floor. Terminal support alone does not separate the two rules; the removal cycle does.
+- **Evidence only (4):** With the floor disabled, candidate B becomes unavailable at cycle 8 through evidence decay alone. This shows the evidence pathway can change terminal support without direct removal.
+- **Varied starting record, same (B) (5 vs 1):** Both records keep all four candidates in (B) and end with the same terminal support and terminal distribution. D is removed at cycle 4 from the uniform record and at cycle 2 from the first record. This is the conditional path-independence pattern: with (B) fixed, terminal membership does not depend on the subsequent starting distribution, while removal timing still does.
+
+The assertions in `baseline_experiments.py --check` verify all five configurations and the cross-configuration comparisons. They are constructed deterministic demonstrations, not empirical tests or parameter estimates.
+
 ## 2. Test result and interpretation
 
-The assertions in `baseline_experiments.py --check` encode the expected event attribution and terminal supports. An independent execution of the same recurrence passed all five arm checks:
+The assertions in `baseline_experiments.py --check` encode the expected event attribution and terminal supports. An independent execution of the same recurrence passed the legacy pathway checks and the five-configuration matched ablation:
 
 - evidence arm: B crosses at cycle 8, with no direct removal;
 - evidence-held arm: no evidence crossing, all four candidates remain;
 - no-floor evidence control: same evidence-mediated loss as the full evidence arm;
 - floor arm: D is directly removed at cycle 0, with no evidence crossing;
-- floor-disabled arm: all four candidates remain.
+- floor-disabled arm: all four candidates remain;
+- five-configuration ablation: terminal support and removal cycle are reported separately for every configuration, and the varied-record pair shares (B) and terminal support while differing in removal cycle.
 
 **Interpretation is deliberately narrow.** The simulations verify that the implementation can express and distinguish the two support-loss pathways under selected settings. They do not show that the parameters are realistic, that the latent evidence variable is empirically identifiable, that these mechanisms occur in human memory, or that the combined model is novel. These are deterministic constructed examples, not a parameter sweep or inferential study.
 

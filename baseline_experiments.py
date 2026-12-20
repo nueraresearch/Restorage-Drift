@@ -5,6 +5,11 @@ Run:
     python baseline_experiments.py
     python baseline_experiments.py --check
 
+The script keeps the legacy pathway contrasts and adds a five-configuration
+matched ablation: full model, power update without the floor, fixed-k removal,
+evidence-threshold removal without the floor, and the full model with varied
+starting records that share the same post-initial-removal support.
+
 This is a transparent implementation of the manuscript's stated update order:
 (1) compute A_n from K_n and E_n;
 (2) apply the relative-mass deletion rule to S_n on A_n;
@@ -31,15 +36,25 @@ BETA = 0.3
 EPSILON = 0.2
 HORIZON = 40
 
+# Five-configuration matched ablation settings.
+ABLATION_THETA = 0.80
+ABLATION_INITIAL_STATE = (0.27, 0.26, 0.25, 0.22)
+ABLATION_VARIED_STATE = (0.25, 0.25, 0.25, 0.25)
+FIXED_K = 3
+EVIDENCE_RETENTION = (1.0, 0.80, 1.0, 1.0)
+
 
 def simulate(*, theta: float, retention: tuple[float, ...],
-             floor_enabled: bool, horizon: int = HORIZON) -> dict[str, Any]:
+             floor_enabled: bool, horizon: int = HORIZON,
+             initial_state: tuple[float, ...] | None = None,
+             fixed_k: int | None = None) -> dict[str, Any]:
     """Run one deterministic trajectory and retain event provenance."""
-    if not (len(PRIOR) == len(INITIAL_STATE) == len(retention)):
+    base_state = INITIAL_STATE if initial_state is None else initial_state
+    if not (len(PRIOR) == len(base_state) == len(retention)):
         raise ValueError("prior, state and retention vectors must have equal length")
-    if any(v <= 0 for v in PRIOR) or any(v <= 0 for v in INITIAL_STATE):
+    if any(v <= 0 for v in PRIOR) or any(v <= 0 for v in base_state):
         raise ValueError("this experiment requires positive prior and initial state")
-    if abs(sum(PRIOR) - 1.0) > 1e-12 or abs(sum(INITIAL_STATE) - 1.0) > 1e-12:
+    if abs(sum(PRIOR) - 1.0) > 1e-12 or abs(sum(base_state) - 1.0) > 1e-12:
         raise ValueError("prior and initial state must each sum to one")
     if any(not (0.0 < r <= 1.0) for r in retention):
         raise ValueError("retention factors must lie in (0, 1]")
@@ -47,12 +62,18 @@ def simulate(*, theta: float, retention: tuple[float, ...],
         raise ValueError("theta must lie in (0, 1)")
     if horizon < 1:
         raise ValueError("horizon must be positive")
+    if fixed_k is not None:
+        if floor_enabled:
+            raise ValueError("fixed_k and floor_enabled are alternative removal rules")
+        if not (1 <= fixed_k < len(NAMES)):
+            raise ValueError("fixed_k must lie between 1 and the number of candidates minus one")
 
     k = set(range(len(NAMES)))
     evidence = list(INITIAL_EVIDENCE)
-    state = list(INITIAL_STATE)
+    state = list(base_state)
     first_direct: dict[str, int] = {}
     first_evidence: dict[str, int] = {}
+    b_support: list[str] | None = None
     trajectory: list[dict[str, Any]] = []
 
     for n in range(horizon):
@@ -61,10 +82,23 @@ def simulate(*, theta: float, retention: tuple[float, ...],
             break
 
         leader_mass = max(state[i] for i in active)
-        removed = [
-            i for i in active
-            if floor_enabled and state[i] < theta * leader_mass
-        ]
+        if n == 0 and floor_enabled:
+            # B = A_N^+: candidates that clear the relative floor when removal
+            # first reads the state. The record can change B; comparisons of
+            # terminal membership hold B fixed.
+            b_support = [
+                NAMES[i] for i in active
+                if state[i] >= theta * leader_mass
+            ]
+        if fixed_k is not None:
+            ranked = sorted(active, key=lambda i: (-state[i], i))
+            keep = set(ranked[:fixed_k])
+            removed = [i for i in active if n == 0 and i not in keep]
+        else:
+            removed = [
+                i for i in active
+                if floor_enabled and state[i] < theta * leader_mass
+            ]
         for i in removed:
             first_direct.setdefault(NAMES[i], n)
         k.difference_update(removed)
@@ -115,6 +149,9 @@ def simulate(*, theta: float, retention: tuple[float, ...],
     return {
         "theta": theta,
         "floor_enabled": floor_enabled,
+        "fixed_k": fixed_k,
+        "initial_state": list(base_state),
+        "B_post_initial_removal_support": b_support,
         "retention": list(retention),
         "alpha": ALPHA,
         "beta": BETA,
@@ -126,6 +163,17 @@ def simulate(*, theta: float, retention: tuple[float, ...],
         "terminal_state": [round(v, 12) for v in state],
         "terminal_evidence": [round(v, 12) for v in evidence],
         "trajectory": trajectory,
+    }
+
+
+def summary(result: dict[str, Any]) -> dict[str, Any]:
+    """Report terminal support separately from the cycles that removed candidates."""
+    return {
+        "B_post_initial_removal_support": result["B_post_initial_removal_support"],
+        "terminal_support": result["terminal_active_set"],
+        "direct_removal_cycles": result["first_direct_removal_cycle"],
+        "evidence_unavailability_cycles": result["first_evidence_unavailability_cycle"],
+        "terminal_state": result["terminal_state"],
     }
 
 
@@ -150,6 +198,53 @@ def experiments() -> dict[str, Any]:
     floor_disabled = simulate(
         theta=0.20, retention=(1.0, 1.0, 1.0, 1.0), floor_enabled=False
     )
+
+    # Five-configuration matched ablation. Configurations 1-3 and 5 hold
+    # evidence constant to isolate the removal rule; configuration 4 varies
+    # only evidence retention with the floor disabled.
+    full_model = simulate(
+        theta=ABLATION_THETA, retention=(1.0, 1.0, 1.0, 1.0),
+        floor_enabled=True, initial_state=ABLATION_INITIAL_STATE,
+    )
+    power_no_floor = simulate(
+        theta=ABLATION_THETA, retention=(1.0, 1.0, 1.0, 1.0),
+        floor_enabled=False, initial_state=ABLATION_INITIAL_STATE,
+    )
+    fixed_k = simulate(
+        theta=ABLATION_THETA, retention=(1.0, 1.0, 1.0, 1.0),
+        floor_enabled=False, initial_state=ABLATION_INITIAL_STATE,
+        fixed_k=FIXED_K,
+    )
+    evidence_no_floor = simulate(
+        theta=ABLATION_THETA, retention=EVIDENCE_RETENTION,
+        floor_enabled=False, initial_state=ABLATION_INITIAL_STATE,
+    )
+    varied_record = simulate(
+        theta=ABLATION_THETA, retention=(1.0, 1.0, 1.0, 1.0),
+        floor_enabled=True, initial_state=ABLATION_VARIED_STATE,
+    )
+    ablation_configs = {
+        "1_full_model": {
+            "description": "Relative-mass floor plus power update; evidence held constant.",
+            "summary": summary(full_model), "result": full_model,
+        },
+        "2_power_without_floor": {
+            "description": "Power update with no removal floor and evidence held constant.",
+            "summary": summary(power_no_floor), "result": power_no_floor,
+        },
+        "3_fixed_k_removal": {
+            "description": "One top-k selection at cycle 0 followed by the power update; evidence held constant.",
+            "summary": summary(fixed_k), "result": fixed_k,
+        },
+        "4_evidence_without_floor": {
+            "description": "Evidence-threshold removal only, with the relative floor disabled.",
+            "summary": summary(evidence_no_floor), "result": evidence_no_floor,
+        },
+        "5_full_varied_record": {
+            "description": "Full model with a different starting record that clears the same initial floor support.",
+            "summary": summary(varied_record), "result": varied_record,
+        },
+    }
     return {
         "design": {
             "candidate_names": list(NAMES),
@@ -171,6 +266,16 @@ def experiments() -> dict[str, Any]:
         "removal_floor_contrast": {
             "full_model": floor_full,
             "floor_disabled_ablation": floor_disabled,
+        },
+        "matched_five_configuration_ablation": {
+            "settings": {
+                "theta": ABLATION_THETA,
+                "initial_state_full": list(ABLATION_INITIAL_STATE),
+                "initial_state_varied": list(ABLATION_VARIED_STATE),
+                "fixed_k": FIXED_K,
+                "evidence_retention": list(EVIDENCE_RETENTION),
+            },
+            "configurations": ablation_configs,
         },
     }
 
@@ -208,6 +313,40 @@ def check(results: dict[str, Any]) -> list[str]:
         errors.append("floor-disabled support must retain all candidates")
     if disabled["first_direct_removal_cycle"]:
         errors.append("floor-disabled ablation must have no direct removals")
+
+    ab = results["matched_five_configuration_ablation"]["configurations"]
+    expected = {
+        "1_full_model": (["A", "B", "C"], {"D": 2}, {}, ["A", "B", "C", "D"]),
+        "2_power_without_floor": (["A", "B", "C", "D"], {}, {}, None),
+        "3_fixed_k_removal": (["A", "B", "C"], {"D": 0}, {}, None),
+        "4_evidence_without_floor": (["A", "C", "D"], {}, {"B": 8}, None),
+        "5_full_varied_record": (["A", "B", "C"], {"D": 4}, {}, ["A", "B", "C", "D"]),
+    }
+    for name, (terminal, direct, evidence_cycle, b_support) in expected.items():
+        got = ab[name]["summary"]
+        if got["terminal_support"] != terminal:
+            errors.append(f"{name}: terminal support mismatch")
+        if got["direct_removal_cycles"] != direct:
+            errors.append(f"{name}: direct removal cycles mismatch")
+        if got["evidence_unavailability_cycles"] != evidence_cycle:
+            errors.append(f"{name}: evidence unavailability cycles mismatch")
+        if got["B_post_initial_removal_support"] != b_support:
+            errors.append(f"{name}: post-initial-removal support mismatch")
+    full_summary = ab["1_full_model"]["summary"]
+    fixed_summary = ab["3_fixed_k_removal"]["summary"]
+    varied_summary = ab["5_full_varied_record"]["summary"]
+    if full_summary["terminal_support"] != fixed_summary["terminal_support"]:
+        errors.append("full and fixed-k configurations should share terminal support")
+    if full_summary["direct_removal_cycles"] == fixed_summary["direct_removal_cycles"]:
+        errors.append("full and fixed-k configurations should differ in removal cycle")
+    if full_summary["terminal_support"] != varied_summary["terminal_support"]:
+        errors.append("varied starting record should preserve terminal support")
+    if full_summary["direct_removal_cycles"] == varied_summary["direct_removal_cycles"]:
+        errors.append("varied starting record should change removal timing")
+    if full_summary["B_post_initial_removal_support"] != varied_summary["B_post_initial_removal_support"]:
+        errors.append("varied starting record should share the post-initial-removal support")
+    if full_summary["terminal_state"] != varied_summary["terminal_state"]:
+        errors.append("varied starting record should converge to the same terminal state")
     return errors
 
 
@@ -223,6 +362,7 @@ def main() -> int:
             return 1
         print("PASS: matched evidence and removal-floor ablations")
         print("PASS: evidence threshold crossing and direct removal are separately attributed")
+        print("PASS: five-configuration matched ablation preserves terminal-support and removal-cycle separation")
         return 0
     print(json.dumps(result, indent=2))
     return 0
