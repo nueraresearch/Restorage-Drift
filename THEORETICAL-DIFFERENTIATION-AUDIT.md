@@ -317,3 +317,14 @@ The manuscript's related-work section now includes this 2025 account and explici
 
 **Source inspected:** Nature Reviews Psychology article landing-page metadata and abstract, plus the author-hosted PDF's accessible text. This is not a full systematic review. Full bibliographic metadata verified from the publisher listing: published 5 June 2025, volume 4, pages 484–498, DOI 10.1038/s44159-025-00458-6.
 
+
+
+## Comparator addendum — 20 December 2026
+
+The repeated semantic-compression question has advanced from a proposed operator to an abstract finite-state surrogate. See `SEMANTIC-COMPRESSION-COMPARATOR.md` and `semantic_compression_comparator.py`.
+
+The surrogate defines a fixed probabilistic encoder–decoder and its induced Markov kernel. With full decoder support, every candidate is regenerated with positive probability and support does not shrink. A deterministic MAP–MAP policy for the same toy model maps A and B to A, and C and D to D; this is many-to-one quantization, not the Proposition 4 prior-mass cutoff. The result is policy-dependent and is not a reproduction of the 2020 trained VAEs.
+
+A second, more consequential literature point is Nagy, Orbán, and Wu (2025), who explicitly develop adaptive semantic compression, online structure learning, episodic support for reinterpretation, and path-dependent memory. Iterative/adaptive compression and path dependence therefore cannot be claimed as novel in themselves. Their Perspective is not a unique executable algorithm, and no direct implementation-level equivalence with Restorage Drift has been shown.
+
+**Updated classification:** the possible formal contribution is the exact combination of absorbing candidate inventory, separate latent evidence state, relative-mass removal, and power-prior reconstruction. Novelty, empirical relevance, and non-equivalence to existing models remain unestablished. C13 remains Not established.
