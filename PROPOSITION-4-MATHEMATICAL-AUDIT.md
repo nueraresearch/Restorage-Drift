@@ -145,15 +145,15 @@ The corollary is not a general removal-time formula. It is exact only while the 
 - `closed_form_applies` checks the leader trace rather than assuming the strongest-prior rival is always the leader.
 - The manuscript correctly separates terminal support from transient removal timing.
 
-### 5.2 A misleading unreachable branch
+### 5.2 A misleading unreachable branch (removed)
 
-In `closed_form_T_A`, the check `if r0 <= theta: return 1` is unreachable under the function's earlier guard `if record[0] < max(record): return None` and the selection of a positive rival (m). The function requires the target to be a record leader, so (r_0=S_0(x)/S_0(m)\ge1>\theta). This branch does not create a numerical error in accepted inputs, but it suggests that the helper handles an initially sub-floor target when it actually rejects non-leading targets earlier.
+In `closed_form_T_A`, the check `if r0 <= theta: return 1` was unreachable under the function's earlier guard `if record[0] < max(record): return None` and the selection of a positive rival (m). The function requires the target to be a record leader, so (r_0=S_0(x)/S_0(m)\ge1>\theta). This branch did not create a numerical error in accepted inputs, but it suggested that the helper handled an initially sub-floor target when it actually rejected non-leading targets earlier.
 
-**Recommended cleanup:** remove the unreachable branch and state in the docstring that the helper only handles a target that leads at cycle zero. If support for initially sub-floor targets is desired, implement it as a separate case that does not conflict with the helper's target-leader precondition.
+**Resolved on the audit branch:** the branch has been removed and the docstring states that the helper only handles a target that leads at cycle zero.
 
-### 5.3 Test gap
+### 5.3 Test gap (closed)
 
-The existing guards and mutation checks appear to protect the helper's leader condition, but the reviewed source does not establish a dedicated test suite for all Proposition 4 boundary cases. In particular, tests should explicitly cover:
+The reviewed v1.4.1 source did not establish a dedicated test suite for all Proposition 4 boundary cases. The audit branch now includes `tests/proposition4_regression.py`, which covers:
 - initial equality at the removal floor;
 - equality at the prior cutoff;
 - strict inequality just below the prior cutoff;
@@ -161,18 +161,19 @@ The existing guards and mutation checks appear to protect the helper's leader co
 - a highest-prior rival removed at cycle zero;
 - a leader change before the predicted removal;
 - a leader change after the predicted removal (which should not invalidate an already reached removal);
-- a predicted removal beyond the replay horizon.
+- a predicted removal beyond the replay horizon;
+- a non-leading target.
 
-The mathematical proof is the primary justification. Regression tests should protect the implementation from drifting away from it.
+The mathematical proof is the primary justification. Regression tests protect the implementation from drifting away from it.
 
-## 6. Required changes before calling Proposition 4 release-audited
+## 6. Audit follow-up status
 
-1. Remove or explain the unreachable `r0 <= theta` branch in `closed_form_T_A`.
-2. Add exact boundary tests for the strict floor and weak terminal cutoff.
-3. Add tests for multiple maximizers and the initial-floor rival selection.
-4. Test leader changes on both sides of the removal cycle and test the finite replay-horizon limitation.
-5. Keep the proposition's assumptions adjacent to the result; do not abbreviate them in the abstract or public summary.
-6. Have a second mathematically competent reader independently derive the cutoff from the recurrence before calling the proposition externally verified.
+1. Done: the unreachable `r0 <= theta` branch in `closed_form_T_A` was removed.
+2. Done: exact boundary tests for the strict floor and weak terminal cutoff are in `tests/proposition4_regression.py`.
+3. Done: tests for multiple maximizers and the initial-floor rival selection are in the same suite.
+4. Done: tests cover leader changes on both sides of the removal cycle and the finite replay-horizon limitation.
+5. Retained: the manuscript keeps the proposition's assumptions adjacent to the result and states its conditional scope in the abstract and §5.5.
+6. Open: a second mathematically competent reader must independently derive the cutoff from the recurrence before the proposition is called externally verified.
 
 ## 7. Verdict
 
@@ -180,6 +181,6 @@ The mathematical proof is the primary justification. Regression tests should pro
 
 **Removal-cycle corollary: mathematically sound under its additional fixed-leader condition, with the stated strict-inequality cycle count.**
 
-**Implementation: the simulation's update order and leader guard align with the manuscript. One unreachable branch and a boundary-test coverage gap should be cleaned up.**
+**Implementation: the simulation's update order and leader guard align with the manuscript. The unreachable branch has been removed and the boundary-test coverage gap has been closed on the audit branch. External second-reader proof review remains open.**
 
 This is a positive mathematical audit, not a validation of the model's empirical relevance, the resource-budget mapping, the latent evidence construct, or the novelty claim. The theorem establishes a property of the specified recursion. It does not establish that a real information-processing system follows that recursion.

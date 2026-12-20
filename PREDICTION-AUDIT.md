@@ -135,7 +135,7 @@ The joint power is therefore between .485 and .786 across this defensible range.
 ## 7. What an individual prediction cannot establish
 
 - **A single prediction is not validation.** Even strong support for one prediction (for example, Prediction 1 directionality or Prediction 3 re-storage contrast) does not establish the other predictions, the complete multi-cycle mechanism, or the framework across systems.
-- **Probe behavior is not latent state or latent evidence.** `\hat T_A`, `\hat T_d`, `\hat T_o`, and modes are probe-derived; `\hat E_n` is a text proxy. The paper's identification argument (§5.9) says `S_n` alone cannot separate direct removal from evidence decay; S1's independent text score narrows but does not eliminate that gap.
+- **Probe behavior is not latent state or latent evidence.** `\hat T_A`, `\hat T_d`, `\hat T_o`, and modes are probe-derived; `\hat E_n` is a text proxy. The paper's identification argument (§5.9) says `S_n` alone cannot separate direct removal from evidence decay; S1's text score, independent of probe responses but not an independent criterion measure of `E_n`, narrows but does not eliminate that gap.
 - **Convergence is not unique to re-storage.** Proposition 3's limit on a fixed support follows from the stated contraction; it is not by itself evidence for the recursion or for a particular compression operator. Control arms and the discriminating contrasts carry that burden.
 - **Prediction 2 depends on a separate hypothesis** about how `W` maps to `\alpha` and `\beta`; failure bears on that coupling, not directly on the core recursion.
 - **Prediction 8 is a pipeline check**, not a test of drift; it can detect coding/decoding faults but not faults that preserve the ordering.

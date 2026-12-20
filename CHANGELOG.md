@@ -1192,6 +1192,14 @@ The paper is 9,945 words / 22 pp; S1 is 11,251 words / 17 pp.
   (0 > 1, 2 > 0, 3 > 2), labels calibration as controlled rubric calibration
   rather than independent validation, and describes the ±1 perturbations as
   bounded sensitivity checks. Validation has not been run.
+- Reconciles claim statuses across `CLAIM-REGISTER.md`, README, S1, the paper's
+  status statements and the audit documents: C04 is a conditional derived result
+  with a positive internal proof audit and external second-reader verification
+  pending; C10 keeps its provisional status and no-independent-criterion
+  qualification with a revised overturning condition; C14 is recorded as a
+  motivating hypothesis; audit documents mark completed ablations, implementation
+  cleanup and calibration-plan status. Previous and new wording is recorded in
+  the claim-status reconciliation record at the end of `CLAIM-REGISTER.md`.
 - `Item-Construction Standard.md` is added to the tree. The legacy eight-item pilot
   sets are labelled construction fixtures that fail the current arm-share bound.
 - S1, the submission package, evidence map and research history state explicitly

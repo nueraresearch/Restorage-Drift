@@ -57,7 +57,7 @@ available in the records or working files named in `RESEARCH-HISTORY.md`.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **110 files,
-3,824,027 bytes**:
+3,831,231 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
@@ -66,20 +66,20 @@ without anything untracked or ignored. This release's tree is **110 files,
 | `.zenodo.json` | 4,470 | `8ee49706bcd1d94470b5c1e78d0e692d2d254aa77d03657353708b8b08ede01a` |
 | `BASELINE-ABLATION-RESULTS.md` | 17,638 | `ae8154bfef59e38701ef1a407662309d4ff8a8ed14c7567ac3d9ea1cfaeb4a58` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 81,331 | `1055104268f3e00a3a3dd34ddea2a65e8e2e33fc0e0c52d6b98b751cd59ceb03` |
-| `CLAIM-REGISTER.md` | 7,057 | `1ba71fa9eb491a7a646c7da924a729e66e5b54827ce150db8317cdba56e2d13b` |
+| `CHANGELOG.md` | 81,956 | `8e259feeb28a33b0d3cf86b69c424abc52c85ab050e000ae3c70c4f083c04651` |
+| `CLAIM-REGISTER.md` | 11,822 | `0cdbea62e7b2d46c68369affc970a966dc23a2881e667a3ad430a28bdd0c790d` |
 | `DECISIONS.md` | 9,313 | `afcc7dc6547565813a2c6c95d1011415973ce77d49f0dffa9e35e44ca56c26c6` |
-| `DEPOSIT.md` | 30,819 | — |
+| `DEPOSIT.md` | 30,820 | — |
 | `EVIDENCE-MAP.md` | 17,217 | `973bf3d297063fab6a810403e6443cc4b9e44c8213913dd43037aac37376d984` |
-| `FORMAL-BASELINE-COMPARISON.md` | 16,825 | `1aecd2cdad50eb0c8025cbb8adb4e9cc993903b583efb3fb89d2a1cf45aacbf7` |
+| `FORMAL-BASELINE-COMPARISON.md` | 17,053 | `d6493ce21d55239795839348ec4526f2b980d96065c861eb71d1f27bb35a1586` |
 | `Item-Construction Standard.md` | 12,607 | `e9cef2c776cd5fccac1ef165fcaca0f9601d87d837837171e85383b4660a4288` |
 | `Iterative-Summarization Protocol.docx` | 50,149 | `45bdee410246751d4043f971599b7479fbcccec621d1f8f63e3c6fcfba54ecb5` |
 | `Iterative-Summarization Protocol.md` | 85,717 | `61f81236e041397575dc5cc7febf4e39685f19916273afd5eb0681f9010d0299` |
 | `Iterative-Summarization Protocol.pdf` | 302,433 | `644271371ec12e3f8d72fc5190fa43ab87f12aedf368b927d44d2dcb9d1654fc` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
-| `PREDICTION-AUDIT.md` | 36,677 | `aa59d3ca8423caa2ae4efbb500c822ec8ed698a3b25d2dc05a14d3cef0550926` |
-| `PROPOSITION-4-MATHEMATICAL-AUDIT.md` | 10,737 | `df382d7f7917a99dbcaba60c1709249b2f24ee9a1c863ec835a644d9dbc1a06f` |
-| `README.md` | 24,073 | `78b48b68bbc906925ee8439464536156a0a78c57a86d461a880462a09f67457f` |
+| `PREDICTION-AUDIT.md` | 36,748 | `8fb0bb00e9d7e472e0c99daa347f1561ac0bc706a1b2ddeb9f669d75bbc441db` |
+| `PROPOSITION-4-MATHEMATICAL-AUDIT.md` | 10,727 | `4c1d677611ced4abdd71778dfacea93fa41cc22a6524f4e22c0aa547f2265679` |
+| `README.md` | 24,280 | `ed9184bfadf1def40dc50625058410037b4b175a55515eb8d9425906d677ab6b` |
 | `RELEASE_NOTES.md` | 24,725 | `6229326a68471cc610aa4024ebf1fc31504179eed851b1558238190d0850042a` |
 | `RELEASING.md` | 6,953 | `13f9e1df4e12c16fbca5cab1ccc2b951d89935ec4c804eb224646c8b93ef3010` |
 | `REPRODUCING.md` | 15,360 | `2add87888f59f4e992cbd473d4700026f6d3df5909cfd9711b541e604a6035ac` |
@@ -87,8 +87,8 @@ without anything untracked or ignored. This release's tree is **110 files,
 | `Restorage Drift.docx` | 331,409 | `6079d78386f989d414b0793cb955574f242356d2c268016c3f188abd81294ed2` |
 | `Restorage Drift.md` | 71,336 | `b4a9c2a9bb6386a4467ced5d705b69423a5d05758fdf49461aebf51c350189a7` |
 | `Restorage Drift.pdf` | 662,981 | `0728fef78a435b7135ea204ae4792c560c68928f3d59a1a1c67dc61d3e9dd62a` |
-| `THEORETICAL-DIFFERENTIATION-AUDIT.md` | 35,028 | `c357a7074fe866506459badc12799fb27ee89d46d2b12f3e449823c1af8c2b96` |
-| `V1.4.1-ADVERSARIAL-AUDIT.md` | 25,168 | `d2905e15d004f87728058040cfbc9eaa44792647da44809cc6d79e5e33ac7146` |
+| `THEORETICAL-DIFFERENTIATION-AUDIT.md` | 35,581 | `8f3499b30987e664447eef91e1ac07108da190176987cef17bfd307e8f74ccdc` |
+| `V1.4.1-ADVERSARIAL-AUDIT.md` | 25,932 | `f5543e24c6ed0a026c122dab6b7b1a9b2b2fc282072b76e0bedf5e24c93e1ba2` |
 | `baseline_experiments.py` | 26,189 | `3ff57cf005001abe409393ddf43900ec5db4fc821472c22ce750f60291b67484` |
 | `build.py` | 11,591 | `919c456164e61b44683bbfe8e48f5e252c788a14be61b2d77954f1c091523f10` |
 | `check_thresholds.py` | 117,062 | `0a4046b9cbef430f730643a07178f80387ddc5e9f3690b808f05792cf098a2f0` |
@@ -171,7 +171,7 @@ without anything untracked or ignored. This release's tree is **110 files,
 | `tests/mutation_check.py` | 28,622 | `91922d13e7da2ed6df7efa60aad90c94ab0974e324e2cc5195fb98bc39d143d9` |
 | `tests/proposition4_regression.py` | 10,258 | `d152049ab51d81884b215a68807bf1a609292c07f379926cd591053e4a7f6948` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **3,824,027** | |
+| **Total** | **3,831,231** | |
 
 Reproduce the count and the total:
 

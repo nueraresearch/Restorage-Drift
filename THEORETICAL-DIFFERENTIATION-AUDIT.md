@@ -147,11 +147,11 @@ Source:
 
 ### 2.7 Information bottleneck and rate-distortion
 
-The Resource Constraint Principle currently states, in broad terms, that when state complexity exceeds preservation capacity, systems increasingly rely on compression and reconstruction. This is compatible with information-bottleneck and rate-distortion perspectives; it is not yet a distinct explanatory principle.
+The Resource Constraint Principle states, in broad terms, that when state complexity exceeds preservation capacity, systems increasingly rely on compression and reconstruction. This is compatible with information-bottleneck and rate-distortion perspectives; it is not a distinct explanatory principle. The current manuscript (§2 and §5.7) already calls it a motivating hypothesis, not a derived law.
 
 The manuscript's own scope conditions say that the mapping from resource budget (W) to (ho_x(W)), (alpha), and (eta) is not established. Without a measurable mapping and a prediction that differs from existing rate-distortion or semantic-compression models, “Resource Constraint Principle” overstates what has been derived.
 
-**Required action:** either formalize a resource-budget mapping and derive a discriminating prediction, or rename this as a resource-constraint assumption/motivation. Do not retain it as an independent principle merely for rhetorical prominence.
+**Required action:** keep the motivating-hypothesis wording and do not present it as an independent principle without a measurable budget mapping and discriminating prediction.
 
 **Classification:** **Not established as a distinct principle.**
 
@@ -180,7 +180,7 @@ This is a conditional result about the specified recursion. It does not establis
 - that the model's predictions differ empirically from semantic compression or iterated learning;
 - that the broad cross-domain framework is validated.
 
-### The key formal comparison still required
+### The key formal comparison: status
 
 Construct the transition system induced by §5 and compare it with:
 - a finite Markov chain with absorbing states;
@@ -189,7 +189,7 @@ Construct the transition system induced by §5 and compare it with:
 - a baseline with no explicit evidence variable;
 - a baseline with no relative-mass removal rule.
 
-The critical question is not whether the equations can be written differently. It is whether the proposed decomposition yields a result, prediction, or identifiable quantity that the baselines cannot reproduce without adding an equivalent assumption.
+**Status on the audit branch:** `FORMAL-BASELINE-COMPARISON.md` documents the Markov, generalized-Bayes, no-evidence and no-floor comparisons, and `baseline_experiments.py` with `BASELINE-ABLATION-RESULTS.md` adds matched deterministic ablations. The repeated Nagy et al. semantic-compression operator remains unimplemented, so formal non-equivalence with that baseline is still unresolved. The remaining question is whether the proposed decomposition yields a result, prediction, or identifiable quantity that the baselines cannot reproduce without adding an equivalent assumption.
 
 If no such difference is found, the honest contribution is still potentially useful: a compact synthesis, explicit decomposition, and derivation for a specified update rule. It should simply be presented as that.
 
@@ -202,7 +202,7 @@ If no such difference is found, the honest contribution is still potentially use
 | Abstract | Calls the work a theoretical contribution while implying a broad process novelty not yet established. | State it is a proposed formal model; name the exact conditional support-cutoff result; say multi-cycle empirical validation has not been performed. |
 | §1 gap statement | Implies repeated compression/reconstruction is relatively absent from prior work. | Narrow to the exact joint formalization not found in the reviewed neighbours, and qualify the search scope. |
 | §1 coined phenomenon | Re-storage is presented as the defining novelty. | Define the term descriptively; do not imply the re-storage loop alone is new. |
-| §2 Resource Constraint Principle | Broad statement lacks a measurable budget-to-operator mapping. | Rename as an assumption/motivation unless a quantitative mapping and prediction are supplied. |
+| §2 Resource Constraint Principle | Already downgraded to a motivating hypothesis in §2/§5.7; still lacks a measurable budget-to-operator mapping or distinct prediction. | Keep the motivating-hypothesis wording; do not present it as an independent principle without a mapping. |
 | §3 worked examples | Specific historical causal paths are narrated without direct evidence. | Retain only as explicitly hypothetical illustrations or remove. |
 | §4 iterated learning | “No learner–teacher boundary” overstates the distinction. | Replace with a precise comparison of transition/state-space assumptions. |
 | §4 semantic compression | Single-pass contrast is too weak to establish novelty. | Acknowledge iterative application as an obvious baseline and test it. |
@@ -224,7 +224,7 @@ If no such difference is found, the honest contribution is still potentially use
 | Restorage Drift separates candidate removal, latent evidence decay, and reconstructed probability. | Distinction in this model's specification; empirical status unresolved. | “The present model explicitly represents these as separate state variables/processes.” |
 | The terminal support is a prior-mass upper set under the relative floor. | Derived conditional result of this model. | State all assumptions; do not call it a general law of memory. |
 | The model introduces a new general theory of memory drift. | Not established. | Do not claim. |
-| Resource Constraint Principle is a new principle. | Not established. | Rename or operationalize. |
+| Resource Constraint Principle is a new principle. | Not established; the manuscript treats it as a motivating hypothesis. | Keep as motivating hypothesis; do not claim as an independent principle without operationalization. |
 | The framework explains the Mandela Effect. | Not established. | “The Mandela Effect motivates examples; the examples do not test the model.” |
 | The framework applies to AI, culture, organizations, and human memory. | Hypotheses. | Present as candidate domains for future testing. |
 

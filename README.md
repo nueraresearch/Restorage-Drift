@@ -68,7 +68,7 @@ A system that compresses, reconstructs and stores again is usually measured once
 
 ---
 
-## ⚖️ What is claimed as new — and what is not
+## ⚖️ What is claimed — and what is not new
 
 Convergence of iterated transmission on a learner's prior is not new. Griffiths and Kalish (2007) established it for iterated Bayesian learning, and Kirby, Dowman and Griffiths (2007) showed that the transmission bottleneck, rather than prior strength, governs how far the outcome departs from unbiased copying. **Neither result is claimed here.**
 
@@ -115,8 +115,8 @@ Both figures are drawn by `figures/make_figures.py` at the parameters stated in 
 | **Formal structure** | Separation of removal, evidence decay and reconstruction into three operations on one state | That any observed system behaves this way |
 | **Derived results** | Three conditional results for a finite candidate universe — nested active support, finite support stabilization, convergence to a restricted power-weighted prior — and, from Proposition 4, a terminal support that is a prior-mass cutoff independent of the initial leader when removal follows a relative-mass floor, with the removal cycle in closed form while one candidate leads throughout | That the conditions hold in any real compression pipeline, or that the latent evidence state can be identified without an independent measure |
 | **Distinguishability** | Three outcomes — gradual probability drift, direct representational loss, delayed evidence-mediated loss — that a terminal measurement need not separate | That the three are separable in practice, at achievable sample sizes |
-| **Empirical evidence** | Related one-step paired-recovery studies have been run with frozen designs; the follow-up's 20-pair result is confirmatory for that narrow contrast, and a small qwen replication shows the same direction | That the full multi-cycle protocol has been run, or that the paired recovery study establishes the complete Restorage Drift mechanism |
-| **Testability** | S1 specifies a direct run with controls the framework cannot survive without, and a pre-specified analysis | Any chain under protocol S1 having been run |
+| **Empirical evidence** | Related one-step paired-recovery studies have been run with frozen designs; the follow-up's 20-pair result is confirmatory for that narrow contrast, and a small four-pair qwen replication shows the same direction but is exploratory and too small for a threshold or generality verdict | That the full multi-cycle protocol has been run, or that the paired recovery study establishes the complete Restorage Drift mechanism |
+| **Testability** | S1 specifies a proposed direct run with controls the framework cannot survive without, and a planned analysis | That any chain under protocol S1 has been run, that the forty-item set exists, or that the provisional §7.2 nulls are frozen; S1 is not ready for confirmatory execution |
 
 ---
 

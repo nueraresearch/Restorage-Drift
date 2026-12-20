@@ -192,13 +192,13 @@ The manuscript should not claim that the comparisons establish a novel general t
 
 Even this formulation should be treated as a **model-specific contribution**, not a priority claim. The semantic-compression comparison and broader priority search remain open.
 
-### Required next tests
+### Next tests: status
 
-- Add a matched evidence-crossing experiment to quantify the separate evidence variable's effect.
-- Add an explicit no-floor ablation and retain the same initial state and parameters.
-- Compare exact trajectories, terminal supports, and removal times—not only final distributions.
-- Recover and implement Nagy et al.'s actual semantic-compression operator before making a direct claim about it.
-- Keep the Markov and generalized-Bayes representations in the paper's limitations/related-work discussion, not as evidence that the model is wholly reducible or wholly novel.
+- Done: a matched evidence-crossing experiment in `baseline_experiments.py` reports evidence unavailability separately from direct removal.
+- Done: an explicit no-floor ablation with the same initial state and parameters is included there and in the matched five-configuration ablation.
+- Done: exact trajectories, terminal supports and removal cycles are reported in `BASELINE-ABLATION-RESULTS.md`, including the parameter grid and analytic-cutoff checks.
+- Outstanding: recover and implement Nagy et al.'s actual semantic-compression operator before making a direct claim about it.
+- Outstanding: broaden the priority search. Keep the Markov and generalized-Bayes representations in the paper's limitations/related-work discussion, not as evidence that the model is wholly reducible or wholly novel.
 
 ## 9. Sources and scope
 
