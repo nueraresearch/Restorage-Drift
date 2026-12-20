@@ -69,29 +69,29 @@ The Resource Constraint Principle is a motivating hypothesis, not a derived law:
 
 The model does not map a resource budget to removal, evidence retention, or reconstruction parameters, or establish that lower budgets increase prior influence. Those relationships need separate operationalization and testing for each application (§5.7).
 
-## **3\. Worked Examples & Mode-Dependent Drift Pathways**
+## **3\. Illustrative Model Demonstrations & Mode-Dependent Drift Pathways**
 
 The framework treats the drift threshold as mode-sensitive: what is stripped, how much disambiguating detail is lost, what prior structure ($P$) is available, and how reconstruction ($R$) operates all shape how a state moves across cycles.
 
-The three cases below are widely circulated examples of shared misremembering, not results of controlled studies. Population-level evidence for consistent shared false memory exists, but so far chiefly for visual icons (Prasad & Bainbridge, 2022); prior-driven substitution of the same kind is well established in the laboratory (Roediger & McDermott, 1995). For the verbal and orthographic cases the available record is popular documentation, and the analyses below should be read as illustrations of a mechanism rather than as evidence for it.
+This section gives three constructed demonstrations of that claim. They are hypothetical model runs, not observations or historical reconstructions. The familiar variants in the headings label a candidate set; no claim is made that the model explains how any actual variant arose. For each demonstration, the candidate set, prior, compressed content, and cycle sequence are stipulated. Population-level evidence for consistent shared false memory exists chiefly for visual icons (Prasad & Bainbridge, 2022), and prior-driven substitution is well established in the laboratory (Roediger & McDermott, 1995); neither is a test of the model.
 
-| Example | Compression Mode | What Is Stripped / Compressed | Dominant Prior / Cue ($P$) | Resulting Drift & Attractor (A) |
+| Demonstration | Compression Mode | Stipulated Compression | Stipulated Prior / Cue ($P$) | Model Outcome |
 | :---- | :---- | :---- | :---- | :---- |
-| *Looney Tunes* $\to$ *Looney Toons* | Qualifier & schema compression | Musical / orchestral framing | Broad cartoon category \+ phonetic similarity | Shifts from *"Tunes"* to *"Toons"* once musical cue weakens |
-| *Berenstain Bears* $\to$ *Berenstein Bears* | Orthographic compression | Exact low-frequency spelling (-stain) | High-frequency surname/cultural prior (-stein) | Spelling shifts to \-stein while series concept persists |
-| *"No, I am your father"* $\to$ *"Luke, I am your father"* | Contextual & cue compression | Surrounding scene dialogue / "No." anchor | Standalone quote demand \+ addressee cue ("Luke") | Adds "Luke," to make quote self-contained outside scene |
+| *Looney Tunes* $\to$ *Looney Toons* | Qualifier & schema compression | Musical / orchestral framing removed | Broad cartoon category \+ phonetic similarity | Prior-favored variant crosses $T_d$ and becomes modal on the surviving support |
+| *Berenstain Bears* $\to$ *Berenstein Bears* | Orthographic compression | Letter-level spelling detail removed | High-frequency surname prior (-stein) | Spelling variant gains mass while the series label persists |
+| *"No, I am your father"* $\to$ *"Luke, I am your father"* | Contextual & cue compression | Scene context and "No." anchor removed | Standalone quote demand \+ addressee cue ("Luke") | Addressee cue is supplied and the longer variant becomes modal |
 
-### **Example 1: *Looney Tunes* $\to$ *Looney Toons* (Qualifier & Schema Compression)**
+### **Hypothetical Demonstration 1: *Looney Tunes* $\to$ *Looney Toons* (Qualifier & Schema Compression)**
 
-* **Initial State & Compression ($C$):** An animated series centered on musical and orchestral themes ("tunes") is encountered alongside broad cartoon conventions. Over time, specific qualifier detail ("musical") is compressed away in favor of a generalized cartoon schema.
-* **Reconstruction & Prior Influence ($P$):** When reconstructing the title from a compressed representation, the strong category prior of "cartoons" interacts with phonetic similarity ("tunes" / "toons").
-* **Re-storage & Threshold Crossing ($T_d$):** As the musical-qualifier anchor weakens across repeated recalls and retellings, the title's reconstruction stops being majority-anchored to the record and becomes majority prior-supplied. Once *"Looney Toons"* is re-stored and reinforced as the dominant form, it becomes the modal candidate on the surviving support — the attractor $A$ of §5.5; the Toons variant circulates widely enough to be catalogued in popular accounts as a recurring shared misremembering.
+* **Stipulated setup and compression ($C$):** Suppose the candidate set contains the two title forms and the stored state initially favors *Looney Tunes*. Suppose compression removes the musical qualifier, so the compressed trace no longer distinguishes the forms.
+* **Stipulated prior ($P$):** Suppose the prior favors *Looney Toons* through broad cartoon category and phonetic similarity.
+* **Illustrative trajectory ($T_d$):** If the compressed trace no longer supports *Tunes* above the model's floor, that candidate can be removed and cannot return under §5's absorbing support. If *Toons* is then re-stored, repeated cycles push the state toward the prior's mode on the surviving support ($A$ of §5.5). The crossing occurs because of the stipulated compression and prior, not because any historical title changed in this way.
 
 ```{=latex}
 \needspace{10\baselineskip}
 ```
 
-### **State Evolution Walkthrough: *Looney Tunes* $\to$ *Looney Toons***
+### **Stipulated State Sequence for Demonstration 1 (illustrative only)**
 
 Looney Tunes is a musical cartoon short  
   $\to$ Looney Tunes is a musical cartoon  
@@ -101,51 +101,51 @@ Looney Tunes is a musical cartoon short
   $\to$ Looney Cartoons  
   $\to$ Looney Toons
 
-### **Example 2: *Berenstain Bears* $\to$ *Berenstein Bears* (Orthographic Compression Under Prior Bias)**
+### **Hypothetical Demonstration 2: *Berenstain Bears* $\to$ *Berenstein Bears* (Orthographic Compression Under Prior Bias)**
 
-* **Initial State & Compression ($C$):** The surname *Berenstain* contains a low-frequency orthographic ending (-stain) inside a familiar children's book schema. Under routine reading and memory compression, exact letter-level detail is compressed more aggressively than high-level narrative or character identity.
-* **Reconstruction & Prior Influence ($P$):** During recall without direct visual inspection, orthographic reconstruction leans on high-frequency English and cultural surname priors (-stein). Rendered at the level of letters, this is the same prior-driven substitution that laboratory paradigms produce at the level of meaning, where associative structure reliably yields confident endorsement of material never presented (Roediger & McDermott, 1995).
-* **Re-storage & Threshold Crossing ($T_d$):** When \-stein is repeatedly reconstructed and re-stored, the drift threshold is crossed at the orthographic level even while the broader series identity remains intact—illustrating how localized character-level compression can shift spelling without erasing the surrounding concept.
+* **Stipulated setup and compression ($C$):** Suppose the candidate set contains the spellings *Berenstain* and *Berenstein*, with the stored state initially on *-stain*. Suppose compression retains series-level content but removes letter-level detail.
+* **Stipulated prior ($P$):** Suppose orthographic reconstruction favors the higher-frequency *-stein* ending. Laboratory work shows that associative structure can produce confident endorsement of material never presented (Roediger & McDermott, 1995); that finding motivates the stipulated prior but does not establish this trajectory.
+* **Illustrative trajectory ($T_d$):** Under the recursion, the *-stein* candidate gains mass each cycle. If the *-stain* candidate falls below the relative-mass floor it is removed and cannot be re-stored; if it remains above the floor, it stays available while *-stein* can cross $T_d$. In either case the demonstration is local to spelling and does not claim that the historical series title changed this way.
 
 ```{=latex}
 \needspace{10\baselineskip}
 ```
 
-### **State Evolution Walkthrough: *Berenstain Bears* $\to$ *Berenstein Bears***
+### **Stipulated State Sequence for Demonstration 2 (illustrative only)**
 
 Series schema \+ "-stain" spelling  
   $\to$ Exact letter detail compressed  ($C$)
   
   $\to$ High-frequency "-stein" prior applied  ($P$)
   
-  $\to$ Crosses $T_d$ at orthographic level while concept holds  
+  $\to$ Prior-favored spelling crosses $T_d$ while the concept holds  
   $\to$ Re-stored with "-stein" $\to$ Stabilizes as the **mode of** Attractor ($A$)
 
-### **Example 3: *"No, I am your father"* $\to$ *"Luke, I am your father"* (Contextual & Cue Compression)**
+### **Hypothetical Demonstration 3: *"No, I am your father"* $\to$ *"Luke, I am your father"* (Contextual & Cue Compression)**
 
-* **Initial State & Compression ($C$):** In its original scene context, the line functions as a direct rebuttal ("No. I am your father.") anchored to preceding dialogue. When lifted out of the scene for standalone quotation, surrounding conversational context is compressed away.
-* **Reconstruction & Prior Influence ($P$):** Stripped of immediate scene context, a standalone quote lacks an explicit addressee or setup. Verbatim form is retained only briefly even for material just heard, while gist persists, so a line recalled years later is regenerated rather than replayed (Sachs, 1967). Reconstruction draws on cultural and narrative priors to supply an identifying cue ("Luke").
-* **Re-storage & Threshold Crossing ($T_d$):** Once "Luke, I am your father" is repeatedly recalled, quoted, and re-stored as a self-contained line, contextual compression pushes the state past its threshold into a new stabilized phrasing.
+* **Stipulated setup and compression ($C$):** Suppose the candidate set contains the two quote forms, with the stored state initially on the longer form. Suppose compression removes the scene context and the "No." anchor.
+* **Stipulated prior ($P$):** Suppose a standalone quotation favors an explicit addressee, so the prior supplies "Luke." Verbatim wording fades faster than gist in laboratory recall (Sachs, 1967); that finding motivates a lossy reconstruction but does not establish this specific sequence.
+* **Illustrative trajectory ($T_d$):** With the anchor removed, the longer form can fall below the floor and leave the support, or it can remain available while the shorter form crosses $T_d$. Repeated re-storage then favors the standalone form on the surviving support. This is a stipulated run, not a claim about how the quotation actually circulated.
 
 ```{=latex}
 \needspace{10\baselineskip}
 ```
 
-### **State Evolution Walkthrough: *"No, I am your father"* $\to$ *"Luke, I am your father"***
+### **Stipulated State Sequence for Demonstration 3 (illustrative only)**
 
 Scene dialogue ("No. I am your father.")  
   $\to$ Scene context / "No." anchor compressed  ($C$)
   
   $\to$ Standalone quote prior supplies "Luke" cue  ($P$)
   
-  $\to$ Crosses $T_d$ when quote detaches from scene  
+  $\to$ Quote form crosses $T_d$ under the stipulated compression  
   $\to$ Re-stored as "Luke, I am your father" $\to$ Stabilizes as the **mode of** Attractor ($A$)
 
 ```{=latex}
 \vspace{9pt}
 ```
 
-Taken together, these examples illustrate three compression modes and their threshold moments; none is a test of the model.
+Taken together, these constructed demonstrations show how three compression modes can produce different threshold moments inside the model. They are illustrations only; none is a test of the model or evidence for any historical pathway.
 
 ## **4. Relationship to Existing Models**
 
