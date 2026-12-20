@@ -79,6 +79,33 @@ What each comparison shows:
 
 The assertions in `baseline_experiments.py --check` verify all five configurations and the cross-configuration comparisons. They are constructed deterministic demonstrations, not empirical tests or parameter estimates.
 
+### 1.4 Small parameter grid for the five-configuration ablation
+
+To check that the separation in §1.3 is not specific to one constructed setting, the same five configurations were run on an eight-point grid: θ ∈ {0.65, 0.68}, α ∈ {0.45, 0.50}, β ∈ {0.25, 0.30}. The grid uses prior (P=(0.22,0.40,0.23,0.15)), evidence held constant except in configuration 4, starting record (S_0=(0.27,0.26,0.25,0.22)) for configurations 1–4, and the varied record (S_0=(0.25,0.25,0.25,0.25)) for configuration 5. All other settings match §1.3.
+
+Across all eight settings:
+
+- Configuration 1 (full model): terminal support A, B, C; D is removed after cycle 0; (B=\{A,B,C,D\}).
+- Configuration 2 (no floor): terminal support A, B, C, D; no direct removal.
+- Configuration 3 (fixed-(k), (k=3)): terminal support A, B, C; D is removed at cycle 0.
+- Configuration 4 (evidence only): terminal support A, C, D; no direct removal; B becomes unavailable at cycle 8.
+- Configuration 5 (varied record): terminal support A, B, C; same (B) and same terminal distribution as configuration 1; D is removed after cycle 0.
+
+Removal-cycle detail for the full model and the varied-record pair:
+
+| θ | α | β | Full: D removal cycle | Varied record: D removal cycle | Fixed-(k): D removal cycle |
+|---:|---:|---:|---:|---:|---:|
+| 0.65 | 0.45 | 0.25 | 4 | 5 | 0 |
+| 0.65 | 0.45 | 0.30 | 2 | 3 | 0 |
+| 0.65 | 0.50 | 0.25 | 3 | 4 | 0 |
+| 0.65 | 0.50 | 0.30 | 2 | 2 | 0 |
+| 0.68 | 0.45 | 0.25 | 2 | 3 | 0 |
+| 0.68 | 0.45 | 0.30 | 2 | 2 | 0 |
+| 0.68 | 0.50 | 0.25 | 2 | 3 | 0 |
+| 0.68 | 0.50 | 0.30 | 2 | 2 | 0 |
+
+The terminal support and removal-cycle separation holds in every grid setting: full and fixed-(k) share terminal support A, B, C while differing in removal cycle (after cycle 0 versus cycle 0), and the full model differs from the no-floor configuration in terminal support. The varied-record pair shares (B), terminal support and terminal distribution in every setting; its removal timing differs from the full model in 5 of the 8 settings and coincides in 3, which is consistent with terminal membership being independent of the subsequent starting distribution while timing remains trajectory-dependent. `baseline_experiments.py --check` asserts these outcomes for every grid point.
+
 ## 2. Test result and interpretation
 
 The assertions in `baseline_experiments.py --check` encode the expected event attribution and terminal supports. An independent execution of the same recurrence passed the legacy pathway checks and the five-configuration matched ablation:
@@ -88,7 +115,8 @@ The assertions in `baseline_experiments.py --check` encode the expected event at
 - no-floor evidence control: same evidence-mediated loss as the full evidence arm;
 - floor arm: D is directly removed at cycle 0, with no evidence crossing;
 - floor-disabled arm: all four candidates remain;
-- five-configuration ablation: terminal support and removal cycle are reported separately for every configuration, and the varied-record pair shares (B) and terminal support while differing in removal cycle.
+- five-configuration ablation: terminal support and removal cycle are reported separately for every configuration, and the varied-record pair shares (B) and terminal support while differing in removal cycle;
+- eight-point parameter grid: the same terminal-support and removal-cycle separation holds in every setting.
 
 **Interpretation is deliberately narrow.** The simulations verify that the implementation can express and distinguish the two support-loss pathways under selected settings. They do not show that the parameters are realistic, that the latent evidence variable is empirically identifiable, that these mechanisms occur in human memory, or that the combined model is novel. These are deterministic constructed examples, not a parameter sweep or inferential study.
 

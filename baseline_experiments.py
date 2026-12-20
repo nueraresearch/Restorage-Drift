@@ -43,23 +43,37 @@ ABLATION_VARIED_STATE = (0.25, 0.25, 0.25, 0.25)
 FIXED_K = 3
 EVIDENCE_RETENTION = (1.0, 0.80, 1.0, 1.0)
 
+# Small parameter grid for the five-configuration matched ablation.
+GRID_PRIOR = (0.22, 0.40, 0.23, 0.15)
+GRID_THETAS = (0.65, 0.68)
+GRID_ALPHAS = (0.45, 0.50)
+GRID_BETAS = (0.25, 0.30)
+
 
 def simulate(*, theta: float, retention: tuple[float, ...],
              floor_enabled: bool, horizon: int = HORIZON,
              initial_state: tuple[float, ...] | None = None,
-             fixed_k: int | None = None) -> dict[str, Any]:
+             fixed_k: int | None = None,
+             prior: tuple[float, ...] | None = None,
+             alpha: float | None = None,
+             beta: float | None = None) -> dict[str, Any]:
     """Run one deterministic trajectory and retain event provenance."""
+    base_prior = PRIOR if prior is None else prior
     base_state = INITIAL_STATE if initial_state is None else initial_state
-    if not (len(PRIOR) == len(base_state) == len(retention)):
+    base_alpha = ALPHA if alpha is None else alpha
+    base_beta = BETA if beta is None else beta
+    if not (len(base_prior) == len(base_state) == len(retention)):
         raise ValueError("prior, state and retention vectors must have equal length")
-    if any(v <= 0 for v in PRIOR) or any(v <= 0 for v in base_state):
+    if any(v <= 0 for v in base_prior) or any(v <= 0 for v in base_state):
         raise ValueError("this experiment requires positive prior and initial state")
-    if abs(sum(PRIOR) - 1.0) > 1e-12 or abs(sum(base_state) - 1.0) > 1e-12:
+    if abs(sum(base_prior) - 1.0) > 1e-12 or abs(sum(base_state) - 1.0) > 1e-12:
         raise ValueError("prior and initial state must each sum to one")
     if any(not (0.0 < r <= 1.0) for r in retention):
         raise ValueError("retention factors must lie in (0, 1]")
     if not (0.0 < theta < 1.0):
         raise ValueError("theta must lie in (0, 1)")
+    if base_alpha <= 0 or base_beta <= 0:
+        raise ValueError("alpha and beta must be positive")
     if horizon < 1:
         raise ValueError("horizon must be positive")
     if fixed_k is not None:
@@ -125,7 +139,7 @@ def simulate(*, theta: float, retention: tuple[float, ...],
             break
 
         weights = {
-            i: (state[i] ** ALPHA) * (PRIOR[i] ** BETA)
+            i: (state[i] ** base_alpha) * (base_prior[i] ** base_beta)
             for i in next_active
         }
         normalizer = sum(weights.values())
@@ -152,9 +166,10 @@ def simulate(*, theta: float, retention: tuple[float, ...],
         "fixed_k": fixed_k,
         "initial_state": list(base_state),
         "B_post_initial_removal_support": b_support,
+        "prior": list(base_prior),
         "retention": list(retention),
-        "alpha": ALPHA,
-        "beta": BETA,
+        "alpha": base_alpha,
+        "beta": base_beta,
         "epsilon": EPSILON,
         "horizon": horizon,
         "first_direct_removal_cycle": first_direct,
@@ -174,6 +189,34 @@ def summary(result: dict[str, Any]) -> dict[str, Any]:
         "direct_removal_cycles": result["first_direct_removal_cycle"],
         "evidence_unavailability_cycles": result["first_evidence_unavailability_cycle"],
         "terminal_state": result["terminal_state"],
+    }
+
+
+def five_configuration_summaries(theta: float, alpha: float, beta: float,
+                                 prior: tuple[float, ...] | None = None,
+                                 full_state: tuple[float, ...] = ABLATION_INITIAL_STATE,
+                                 varied_state: tuple[float, ...] = ABLATION_VARIED_STATE) -> dict[str, Any]:
+    """Run the five matched configurations and return their summaries."""
+    p = GRID_PRIOR if prior is None else prior
+    common = {"theta": theta, "alpha": alpha, "beta": beta, "prior": p}
+    full_model = simulate(retention=(1.0, 1.0, 1.0, 1.0),
+                          floor_enabled=True, initial_state=full_state, **common)
+    power_no_floor = simulate(retention=(1.0, 1.0, 1.0, 1.0),
+                              floor_enabled=False, initial_state=full_state, **common)
+    fixed_k = simulate(retention=(1.0, 1.0, 1.0, 1.0),
+                       floor_enabled=False, initial_state=full_state,
+                       fixed_k=FIXED_K, **common)
+    evidence_no_floor = simulate(retention=EVIDENCE_RETENTION,
+                                 floor_enabled=False, initial_state=full_state,
+                                 **common)
+    varied_record = simulate(retention=(1.0, 1.0, 1.0, 1.0),
+                             floor_enabled=True, initial_state=varied_state, **common)
+    return {
+        "1_full_model": summary(full_model),
+        "2_power_without_floor": summary(power_no_floor),
+        "3_fixed_k_removal": summary(fixed_k),
+        "4_evidence_without_floor": summary(evidence_no_floor),
+        "5_full_varied_record": summary(varied_record),
     }
 
 
@@ -277,6 +320,29 @@ def experiments() -> dict[str, Any]:
             },
             "configurations": ablation_configs,
         },
+        "matched_five_configuration_grid": {
+            "settings": {
+                "prior": list(GRID_PRIOR),
+                "theta_values": list(GRID_THETAS),
+                "alpha_values": list(GRID_ALPHAS),
+                "beta_values": list(GRID_BETAS),
+                "initial_state_full": list(ABLATION_INITIAL_STATE),
+                "initial_state_varied": list(ABLATION_VARIED_STATE),
+                "fixed_k": FIXED_K,
+                "evidence_retention": list(EVIDENCE_RETENTION),
+            },
+            "points": [
+                {
+                    "theta": theta,
+                    "alpha": alpha,
+                    "beta": beta,
+                    "configurations": five_configuration_summaries(theta, alpha, beta),
+                }
+                for theta in GRID_THETAS
+                for alpha in GRID_ALPHAS
+                for beta in GRID_BETAS
+            ],
+        },
     }
 
 
@@ -347,6 +413,45 @@ def check(results: dict[str, Any]) -> list[str]:
         errors.append("varied starting record should share the post-initial-removal support")
     if full_summary["terminal_state"] != varied_summary["terminal_state"]:
         errors.append("varied starting record should converge to the same terminal state")
+
+    grid = results["matched_five_configuration_grid"]
+    expected_points = len(GRID_THETAS) * len(GRID_ALPHAS) * len(GRID_BETAS)
+    if len(grid["points"]) != expected_points:
+        errors.append(f"grid should contain {expected_points} points")
+    for point in grid["points"]:
+        tag = f"grid theta={point['theta']}, alpha={point['alpha']}, beta={point['beta']}"
+        cfg = point["configurations"]
+        full_s = cfg["1_full_model"]
+        no_floor_s = cfg["2_power_without_floor"]
+        fixed_s = cfg["3_fixed_k_removal"]
+        evidence_s = cfg["4_evidence_without_floor"]
+        varied_s = cfg["5_full_varied_record"]
+        if full_s["terminal_support"] != ["A", "B", "C"]:
+            errors.append(f"{tag}: full terminal support mismatch")
+        if set(full_s["direct_removal_cycles"]) != {"D"} or full_s["direct_removal_cycles"]["D"] <= 0:
+            errors.append(f"{tag}: full model should remove D after cycle 0")
+        if full_s["B_post_initial_removal_support"] != ["A", "B", "C", "D"]:
+            errors.append(f"{tag}: full post-initial-removal support mismatch")
+        if no_floor_s["terminal_support"] != ["A", "B", "C", "D"] or no_floor_s["direct_removal_cycles"]:
+            errors.append(f"{tag}: no-floor configuration should retain all candidates without direct removal")
+        if fixed_s["terminal_support"] != ["A", "B", "C"] or fixed_s["direct_removal_cycles"] != {"D": 0}:
+            errors.append(f"{tag}: fixed-k configuration should remove D at cycle 0 and end at A, B, C")
+        if (evidence_s["terminal_support"] != ["A", "C", "D"]
+                or evidence_s["direct_removal_cycles"]
+                or evidence_s["evidence_unavailability_cycles"] != {"B": 8}):
+            errors.append(f"{tag}: evidence-only configuration mismatch")
+        if varied_s["terminal_support"] != ["A", "B", "C"]:
+            errors.append(f"{tag}: varied-record terminal support mismatch")
+        if varied_s["B_post_initial_removal_support"] != ["A", "B", "C", "D"]:
+            errors.append(f"{tag}: varied record should share post-initial-removal support")
+        if set(varied_s["direct_removal_cycles"]) != {"D"} or varied_s["direct_removal_cycles"]["D"] <= 0:
+            errors.append(f"{tag}: varied record should remove D after cycle 0")
+        if varied_s["terminal_state"] != full_s["terminal_state"]:
+            errors.append(f"{tag}: varied record should reach the same terminal state")
+        if full_s["terminal_support"] != fixed_s["terminal_support"]:
+            errors.append(f"{tag}: full and fixed-k should share terminal support")
+        if full_s["direct_removal_cycles"] == fixed_s["direct_removal_cycles"]:
+            errors.append(f"{tag}: full and fixed-k should differ in removal cycle")
     return errors
 
 
@@ -363,6 +468,7 @@ def main() -> int:
         print("PASS: matched evidence and removal-floor ablations")
         print("PASS: evidence threshold crossing and direct removal are separately attributed")
         print("PASS: five-configuration matched ablation preserves terminal-support and removal-cycle separation")
+        print(f"PASS: five-configuration parameter grid ({len(result['matched_five_configuration_grid']['points'])} settings) preserves terminal-support and removal-cycle separation")
         return 0
     print(json.dumps(result, indent=2))
     return 0
