@@ -1788,11 +1788,14 @@ def check_prop4_support(draws: int = 240, seed: int = 20261215,
 
 CLOSED_FORM_ANCHORS = ("the record leads at cycle 0", "still leads at removal",
                        "the form fails")
-# The draw that exposed the missing conditions: the lead changes at cycle 1 and the form
-# reports the removal one cycle late. It is a fixture, not a random draw, so the guard is
-# exercised on every run rather than whenever a sample happens to contain one.
-CLOSED_FORM_LIMIT = ([0.2029, 0.3735, 0.0595, 0.3641], [0.2233, 0.1818, 0.2440, 0.3510],
-                     0.268, 0.900, 0.50)
+# The draw that exposed the missing conditions: target 0 leads at cycle 0, rival 3 takes
+# the lead at cycle 1, and the form reports removal at cycle 3 while the rule removes the
+# target at cycle 2. Target 0 leading at cycle 0 is required for this fixture to reach
+# _leaders_hold. It is a fixture, not a random draw, so the guard is exercised on every run
+# rather than whenever a sample happens to contain one.
+CLOSED_FORM_LIMIT = ([0.164145, 0.377499, 0.119171, 0.339185],
+                     [0.343585, 0.153069, 0.179991, 0.323355],
+                     0.2814252578062312, 1.6944866907470002, 0.3055714925180454)
 
 
 def check_closed_form_conditions(draws: int = 240, seed: int = 20261204) -> list[str]:
@@ -2207,6 +2210,7 @@ def main() -> int:
     for anchor, why in (
             ("planning values only", "the one-half rate is labelled provisional"),
             ("not valid", "the v1.4.0 exchangeability argument is rejected"),
+            ("two named answers", "the contrast names the two answers"),
             ("one-step response from prior knowledge", "the failure direction is stated"),
             ("Arm C", "the no-re-storage control is named"),
             ("Prediction 5b", "one quarter is assigned to the four-candidate mode contest")):

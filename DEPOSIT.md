@@ -69,7 +69,7 @@ deposit. `check_thresholds.py --build` skips the inventory, tag and artifact-dig
 a plain run on this branch checks the candidate tree at `HEAD`, not a tag.
 
 The audit-branch candidate tree at `HEAD` is **113 files,
-3,873,965 bytes**:
+3,874,000 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
@@ -78,10 +78,10 @@ The audit-branch candidate tree at `HEAD` is **113 files,
 | `.zenodo.json` | 4,470 | `8ee49706bcd1d94470b5c1e78d0e692d2d254aa77d03657353708b8b08ede01a` |
 | `BASELINE-ABLATION-RESULTS.md` | 19,196 | `4b1b040c87faf71f2f87a14215e8590b66d00f85308298e120ffdccdc7f2a5ed` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 85,354 | `d6ed8ca4252d69cceb010eb2accef6d3d55c9cc778a7a0eadeb5db7a02a3d2fb` |
+| `CHANGELOG.md` | 85,354 | `3ebddd2316fe9bb3d9d04ddad2b0b59df8d4d6a647ef91850c19d8a7dd5e3ea8` |
 | `CLAIM-REGISTER.md` | 15,585 | `ee835ce432bc8fffd6c7941654716597c0267c9f4e36b06185bdf390311d7b37` |
 | `DECISIONS.md` | 9,313 | `afcc7dc6547565813a2c6c95d1011415973ce77d49f0dffa9e35e44ca56c26c6` |
-| `DEPOSIT.md` | 33,941 | — |
+| `DEPOSIT.md` | 33,543 | — |
 | `EVIDENCE-MAP.md` | 17,217 | `973bf3d297063fab6a810403e6443cc4b9e44c8213913dd43037aac37376d984` |
 | `FORMAL-BASELINE-COMPARISON.md` | 18,167 | `4c7da1e48884fbd98678fdedacc1e535f8ddb846047bce35d1d5e351feb92669` |
 | `Item-Construction Standard.md` | 12,607 | `e9cef2c776cd5fccac1ef165fcaca0f9601d87d837837171e85383b4660a4288` |
@@ -104,7 +104,7 @@ The audit-branch candidate tree at `HEAD` is **113 files,
 | `V1.4.1-ADVERSARIAL-AUDIT.md` | 25,932 | `f5543e24c6ed0a026c122dab6b7b1a9b2b2fc282072b76e0bedf5e24c93e1ba2` |
 | `baseline_experiments.py` | 26,189 | `3ff57cf005001abe409393ddf43900ec5db4fc821472c22ce750f60291b67484` |
 | `build.py` | 11,591 | `919c456164e61b44683bbfe8e48f5e252c788a14be61b2d77954f1c091523f10` |
-| `check_thresholds.py` | 117,557 | `96af289994b7d17ec4479c454f52b4b2178cbb805486d94871fa24146ed0766f` |
+| `check_thresholds.py` | 117,863 | `f7eddd4c33827f7eeb6535acb5de28833d7f0d8cefc8cc1d8d9a2fc528d90cf8` |
 | `fig-header.tex` | 200 | `ae7a1117341dda5f45d2bc8c81b400afc9f0f9716598d2c08d5924fbeb97420f` |
 | `figures/fig1-cycle.png` | 116,678 | `bf577138d0a255c194eee2fbed22071d0e45016688389dc8b66ecceeef247397` |
 | `figures/fig2-drift.png` | 190,526 | `0e081be4b901d6768395b52d2b21e83604f21c6401f2a3967f766bedc0b562c1` |
@@ -182,11 +182,11 @@ The audit-branch candidate tree at `HEAD` is **113 files,
 | `submission/COVER-LETTER.md` | 3,197 | `739baaa7e32c9744b880e570a60642ccdb8e80fbbe18ed52ea74a9482bd2b1a8` |
 | `submission/README.md` | 3,288 | `dc68c2311fd8b85b9b8a8dbf8464d0db1cd24eb957342a440137be4f8c38322a` |
 | `submission/SUBMISSION-CHECKLIST.md` | 5,967 | `6a452285ac7f9152243bc6f05800f426ddf54674198d3c76f5f1b188874ac917` |
-| `tests/mutation_check.py` | 28,622 | `91922d13e7da2ed6df7efa60aad90c94ab0974e324e2cc5195fb98bc39d143d9` |
+| `tests/mutation_check.py` | 28,749 | `39feb8b07c82b093b874c7dbad5d03d15eb73255cbb7ba2235dc67bead694772` |
 | `tests/proposition4_regression.py` | 10,258 | `d152049ab51d81884b215a68807bf1a609292c07f379926cd591053e4a7f6948` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
 | `tests/test_semantic_compression_comparator.py` | 1,800 | `506a4379f9bca7690a4502d6b1bb3f6b35a21a18431b3cdfd8a91b6f9d95b9f1` |
-| **Total** | **3,873,965** | |
+| **Total** | **3,874,000** | |
 
 Reproduce the count and the total:
 
@@ -364,9 +364,7 @@ its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to th
 
 ## Residual verification limits
 
-The mutation harness is not yet a complete demonstration that every checker guard is effective. The latest reported run caught 41 seeded faults, skipped 2, and missed 2. The two misses are the **P1 wording guard** (the mutation labelled `P1 loses its contrast`) and the **closed-form conditions fixture** (the mutation labelled `closed form conditions`). These are recorded as unresolved test-coverage defects, not as passing checks. The skipped cases likewise provide no evidence that their corresponding guards work.
-
-**Release-risk decision:** these misses are acceptable only while this branch remains an unreleased audit candidate. They are not acceptable as evidence for a fully verified release. Before tagging or depositing, either repair the two mutations so the intended defects are caught and rerun the harness with no misses or skips, or document an explicit release-owner waiver supported by independent tests of both behaviours. No such waiver is recorded here.
+The mutation harness now completes with 0 misses and 0 skips. A clean checkout catches all 45 seeded faults it exercises; where the external item-set pack is present, the item-set manifest digest fault is added and the total is 46 caught. The two earlier misses (`P1 loses its contrast` and `closed form conditions`) and the two earlier skipped 7.1 wording-anchor faults were repaired. The P1 checker now guards the `two named answers` phrase, the closed-form fixture reaches `_leaders_hold`, and the two 7.1 mutations target current guarded text. No mutation waiver is needed.
 
 The independent mathematical review of Proposition 4 and the full source-by-source reference audit remain **open**. Internal proof checks, computational tests, and the scoped literature comparison do not substitute for either. C13 (theoretical differentiation) remains not established.
 
