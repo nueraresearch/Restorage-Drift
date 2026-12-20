@@ -9,7 +9,7 @@ This is a venue-neutral checklist. **No target journal has been selected.** Conf
 - [ ] Author: J.B.T. Beebe, Independent Researcher; ORCID 0009-0009-2394-9714; corresponding email jbbeebe@student.fullsail.edu.
 - [ ] Abstract is the exact current abstract from the manuscript (see `ABSTRACT-KEYWORDS-DECLARATIONS.md`).
 - [ ] Keywords are the eight manuscript keywords (see `ABSTRACT-KEYWORDS-DECLARATIONS.md`).
-- [ ] Main text is 9,926 words in the current source and 22 pp in the current PDF, within this series' 10,000-word limit. Confirm the venue's own word limit, whether it includes abstract/references, and whether the paper must be shortened.
+- [ ] Main text is 9,999 words in the current source and 22 pp in the current PDF, within this series' 10,000-word limit. Confirm the venue's own word limit, whether it includes abstract/references, and whether the paper must be shortened.
 - [ ] Figures are present, legible at the venue's required resolution/size, with captions and permissions/attribution checked. Current figures are `figures/fig1-cycle.png` and `figures/fig2-drift.png`.
 - [ ] References follow the venue's style and every in-text citation has an entry.
 - [ ] Supplementary Material S1 (`Iterative-Summarization Protocol.pdf` / `.docx` / `.md`) is uploaded only if supplements are accepted, and is labelled as a proposed protocol, not as completed empirical work.

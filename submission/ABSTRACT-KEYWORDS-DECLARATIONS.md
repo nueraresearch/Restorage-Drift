@@ -28,7 +28,7 @@ Human recollection is reconstructive rather than archival, but the reconstructio
 
 ## Length
 
-- Paper source: 9,926 words; built PDF: 22 pp. This is within the series' own
+- Paper source: 9,999 words; built PDF: 22 pp. This is within the series' own
   10,000-word limit. Check the chosen venue's separate limit.
 - Supplementary Material S1 (`Iterative-Summarization Protocol.md`): 13,022
   words; built PDF: 21 pp. S1 is a proposed protocol and has not been run. Its

@@ -57,36 +57,36 @@ available in the records or working files named in `RESEARCH-HISTORY.md`.
 
 Zenodo archives a release's Git tree: the tracked files at the tag, without `.git` and
 without anything untracked or ignored. This release's tree is **110 files,
-3,773,525 bytes**:
+3,776,371 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `.gitattributes` | 114 | `95c07fd72d298e7f3cc311f360dda0095f4ebda1832749c2db46fe7cd53b84a6` |
 | `.gitignore` | 474 | `9d11f25fe027ba4e443c67e01b2262a25fd09767a2afbfff73622521b84e0c83` |
-| `.zenodo.json` | 4,468 | `a0fe6fcc24e0eb0bae391982a6ecafbe499805e42b7e22e8b122064c9c1a02b6` |
+| `.zenodo.json` | 4,468 | `7d84ee5b19bb22c3003c61990a576e7d9357d5cb6fbc062adeb0257004fba37a` |
 | `BASELINE-ABLATION-RESULTS.md` | 9,967 | `09983c657535c3cd9ecdbf0352871d9333feda21dd78f843bdee8395f2edd717` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 80,389 | `9a7f3f4784a1c15e37fdf97d7dfe5c6b075e75d85f4aa8eda8c52c6b61a4f250` |
+| `CHANGELOG.md` | 80,522 | `e5101c0442af63ec8806d7613cb041f543bd323c1d63547ba23a4a1a9d976c72` |
 | `CLAIM-REGISTER.md` | 6,686 | `6af89f615c05b63f7074f1c9a1c8e17c49bfc3a0e6607fc6bdb5501fb86f6aa6` |
 | `DECISIONS.md` | 9,313 | `afcc7dc6547565813a2c6c95d1011415973ce77d49f0dffa9e35e44ca56c26c6` |
 | `DEPOSIT.md` | 30,817 | — |
 | `EVIDENCE-MAP.md` | 17,217 | `973bf3d297063fab6a810403e6443cc4b9e44c8213913dd43037aac37376d984` |
 | `FORMAL-BASELINE-COMPARISON.md` | 16,825 | `1aecd2cdad50eb0c8025cbb8adb4e9cc993903b583efb3fb89d2a1cf45aacbf7` |
-| `Item-Construction Standard.md` | 11,887 | `8409eab1813e05d289e4e87845ca010b09e3588b519faee148bc4dbcc324f3db` |
+| `Item-Construction Standard.md` | 12,607 | `e9cef2c776cd5fccac1ef165fcaca0f9601d87d837837171e85383b4660a4288` |
 | `Iterative-Summarization Protocol.docx` | 46,812 | `830c17308b774111bf2a659bc422459f0179d202bde4f5978b213b3f7be84f38` |
 | `Iterative-Summarization Protocol.md` | 76,919 | `c09bfbd3908110cb8a2044f05a7e8116f1c2b0d275a17c68efddbaac0efd452e` |
 | `Iterative-Summarization Protocol.pdf` | 293,363 | `ea7198e053c03e7f29378ff32fdfe1874064b59519b4ba127f1f6bb92e9c866e` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
 | `PREDICTION-AUDIT.md` | 36,677 | `aa59d3ca8423caa2ae4efbb500c822ec8ed698a3b25d2dc05a14d3cef0550926` |
 | `PROPOSITION-4-MATHEMATICAL-AUDIT.md` | 10,737 | `df382d7f7917a99dbcaba60c1709249b2f24ee9a1c863ec835a644d9dbc1a06f` |
-| `README.md` | 24,073 | `be86cc6fd1a78f0204ece9fdc3ee4c5cc83d12ef42d3832027e8959290514bc4` |
-| `RELEASE_NOTES.md` | 24,725 | `481152eaf5af149ea706e5bada9c1bcbf8f2ceaccc273f4f1b647661a1eea561` |
+| `README.md` | 24,073 | `1757ebf1b439bf64d73b0891d966f3c797b000af1d062d6ef75e53761a4cfbf2` |
+| `RELEASE_NOTES.md` | 24,725 | `4f8c971e04a35e002e5eb1595473a21381b4b6d41d4229520de674f82fbf7540` |
 | `RELEASING.md` | 6,953 | `13f9e1df4e12c16fbca5cab1ccc2b951d89935ec4c804eb224646c8b93ef3010` |
 | `REPRODUCING.md` | 15,360 | `2add87888f59f4e992cbd473d4700026f6d3df5909cfd9711b541e604a6035ac` |
 | `RESEARCH-HISTORY.md` | 43,849 | `f2a1a6b094dac94ad6eb5f44b44c96a6264f7b4d05fd326d84afd48ba2b08781` |
-| `Restorage Drift.docx` | 331,116 | `bd7bb361b647cdd253bcd03bf31831f4f27434352bc7ad185d95e1d60c7b9b76` |
-| `Restorage Drift.md` | 70,751 | `ff044e4a0613548d43c125d323e05f8ab4c34c1420588646d8913993c79338fc` |
-| `Restorage Drift.pdf` | 661,866 | `e95095e4ea98d68e3309ea4fc8b782df5bb84ec0b3a4369b0c7f475c79f023f8` |
+| `Restorage Drift.docx` | 331,409 | `6079d78386f989d414b0793cb955574f242356d2c268016c3f188abd81294ed2` |
+| `Restorage Drift.md` | 71,336 | `b4a9c2a9bb6386a4467ced5d705b69423a5d05758fdf49461aebf51c350189a7` |
+| `Restorage Drift.pdf` | 662,981 | `0728fef78a435b7135ea204ae4792c560c68928f3d59a1a1c67dc61d3e9dd62a` |
 | `THEORETICAL-DIFFERENTIATION-AUDIT.md` | 35,028 | `c357a7074fe866506459badc12799fb27ee89d46d2b12f3e449823c1af8c2b96` |
 | `V1.4.1-ADVERSARIAL-AUDIT.md` | 25,168 | `d2905e15d004f87728058040cfbc9eaa44792647da44809cc6d79e5e33ac7146` |
 | `baseline_experiments.py` | 8,627 | `5e866d1cc96266af98813f4f260a387d73e72ab145daf45fd19d270e69e7e83d` |
@@ -164,14 +164,14 @@ without anything untracked or ignored. This release's tree is **110 files,
 | `scripts/null_calibration.py` | 9,652 | `5586aada85ae65581f11aab7ce91df72ff1d53cd333c05936b5adc10f6339336` |
 | `scripts/prediction_audit.py` | 5,869 | `d8b5f3ebfd75dd165352d8a7f783879bbf6233db9eaf29c0c676b4290e51bdd6` |
 | `simulation.py` | 14,210 | `1c9873ec19192c0af2c4257ce85e7b95e3f71e40e435fa806a7d9054b1944d73` |
-| `submission/ABSTRACT-KEYWORDS-DECLARATIONS.md` | 9,174 | `d02e7dffb62ac3e2b5eecb954f2ddf99f15ef57009d3bd6c807a8ab7596aeba7` |
+| `submission/ABSTRACT-KEYWORDS-DECLARATIONS.md` | 9,174 | `e046ea312478baba49d017703b3e0956122fc309c2748aa9bd262891efa74815` |
 | `submission/COVER-LETTER.md` | 3,197 | `739baaa7e32c9744b880e570a60642ccdb8e80fbbe18ed52ea74a9482bd2b1a8` |
-| `submission/README.md` | 3,288 | `e73503f691a671540e55523443c333ccdf5b8bdf65b51ab07d84a224313b9587` |
-| `submission/SUBMISSION-CHECKLIST.md` | 5,967 | `d31ce9e22a337cb2cbeb12c1d74062aa8c9f215d32a4f3beb20c678665d7bfb9` |
+| `submission/README.md` | 3,288 | `b2b4fac3f212bcc9a4dbc90b3a187bfb25fd70cd7fb8f4c13c694ba73f1d6a75` |
+| `submission/SUBMISSION-CHECKLIST.md` | 5,967 | `6a452285ac7f9152243bc6f05800f426ddf54674198d3c76f5f1b188874ac917` |
 | `tests/mutation_check.py` | 28,622 | `91922d13e7da2ed6df7efa60aad90c94ab0974e324e2cc5195fb98bc39d143d9` |
 | `tests/proposition4_regression.py` | 10,258 | `d152049ab51d81884b215a68807bf1a609292c07f379926cd591053e4a7f6948` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
-| **Total** | **3,773,525** | |
+| **Total** | **3,776,371** | |
 
 Reproduce the count and the total:
 
@@ -302,7 +302,7 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.4.1`; the deposit it comes from is `v1.4.0`, record 25395765, whose members are byte-identical to the files at the `v1.4.0` tag. The `v1.3.1` tag aligned the paper with preprint record 25386527 but has no GitHub release and no Zenodo repository archive. The `v1.4.1` audit revision includes `Item-Construction Standard.md`, changes Prediction 5c to a dependence-free `1/4` pair-level bound, adds provisional paired-design null calibrations for Predictions 1, 5a, 5b, 7 and 9 in S1 Section 7.2 and `scripts/null_calibration.py` (none frozen or established), corrects the crossed 5a/5b labels and planning rates, and states that the 40-item confirmatory set does not exist; its rebuilt paper is 9,926 words / 22 pp and S1 is 13,022 words / 21 pp. Earlier deposits, including `v1.4.0`, `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
+This tree is `v1.4.1`; the deposit it comes from is `v1.4.0`, record 25395765, whose members are byte-identical to the files at the `v1.4.0` tag. The `v1.3.1` tag aligned the paper with preprint record 25386527 but has no GitHub release and no Zenodo repository archive. The `v1.4.1` audit revision includes `Item-Construction Standard.md`, changes Prediction 5c to a dependence-free `1/4` pair-level bound, adds provisional paired-design null calibrations for Predictions 1, 5a, 5b, 7 and 9 in S1 Section 7.2 and `scripts/null_calibration.py` (none frozen or established), corrects the crossed 5a/5b labels and planning rates, and states that the 40-item confirmatory set does not exist; its rebuilt paper is 9,999 words / 22 pp and S1 is 13,022 words / 21 pp. Earlier deposits, including `v1.4.0`, `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
 
 | | |
 | :---- | :---- |
@@ -333,8 +333,8 @@ The four binaries below are the `v1.4.1` builds, made from the Markdown in this 
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
-| `Restorage Drift.pdf` | 661,866 | `e95095e4ea98d68e3309ea4fc8b782df5bb84ec0b3a4369b0c7f475c79f023f8` |
-| `Restorage Drift.docx` | 331,116 | `bd7bb361b647cdd253bcd03bf31831f4f27434352bc7ad185d95e1d60c7b9b76` |
+| `Restorage Drift.pdf` | 662,981 | `0728fef78a435b7135ea204ae4792c560c68928f3d59a1a1c67dc61d3e9dd62a` |
+| `Restorage Drift.docx` | 331,409 | `6079d78386f989d414b0793cb955574f242356d2c268016c3f188abd81294ed2` |
 | `Iterative-Summarization Protocol.pdf` | 293,363 | `ea7198e053c03e7f29378ff32fdfe1874064b59519b4ba127f1f6bb92e9c866e` |
 | `Iterative-Summarization Protocol.docx` | 46,812 | `830c17308b774111bf2a659bc422459f0179d202bde4f5978b213b3f7be84f38` |
 
