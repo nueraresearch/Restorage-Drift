@@ -68,20 +68,21 @@ tree, and `release.py tag` will create and verify the tag. Do not cite this cand
 deposit. `check_thresholds.py --build` skips the inventory, tag and artifact-digest checks;
 a plain run on this branch checks the candidate tree at `HEAD`, not a tag.
 
-The audit-branch candidate tree at `HEAD` is **113 files,
-3,874,000 bytes**:
+The audit-branch candidate tree at `HEAD` is **114 files,
+3,911,872 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `.gitattributes` | 114 | `95c07fd72d298e7f3cc311f360dda0095f4ebda1832749c2db46fe7cd53b84a6` |
 | `.gitignore` | 474 | `9d11f25fe027ba4e443c67e01b2262a25fd09767a2afbfff73622521b84e0c83` |
 | `.zenodo.json` | 4,470 | `8ee49706bcd1d94470b5c1e78d0e692d2d254aa77d03657353708b8b08ede01a` |
+| `ACADEMIC-PEER-REVIEW-2DD66F4.md` | 37,541 | `7e0ebf653f34e5268fc8b4ed7a7b95ef8fade1a9137333d105a08b30bdfd4590` |
 | `BASELINE-ABLATION-RESULTS.md` | 19,196 | `4b1b040c87faf71f2f87a14215e8590b66d00f85308298e120ffdccdc7f2a5ed` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
 | `CHANGELOG.md` | 85,354 | `3ebddd2316fe9bb3d9d04ddad2b0b59df8d4d6a647ef91850c19d8a7dd5e3ea8` |
 | `CLAIM-REGISTER.md` | 15,585 | `ee835ce432bc8fffd6c7941654716597c0267c9f4e36b06185bdf390311d7b37` |
 | `DECISIONS.md` | 9,313 | `afcc7dc6547565813a2c6c95d1011415973ce77d49f0dffa9e35e44ca56c26c6` |
-| `DEPOSIT.md` | 33,543 | — |
+| `DEPOSIT.md` | 33,874 | — |
 | `EVIDENCE-MAP.md` | 17,217 | `973bf3d297063fab6a810403e6443cc4b9e44c8213913dd43037aac37376d984` |
 | `FORMAL-BASELINE-COMPARISON.md` | 18,167 | `4c7da1e48884fbd98678fdedacc1e535f8ddb846047bce35d1d5e351feb92669` |
 | `Item-Construction Standard.md` | 12,607 | `e9cef2c776cd5fccac1ef165fcaca0f9601d87d837837171e85383b4660a4288` |
@@ -186,7 +187,7 @@ The audit-branch candidate tree at `HEAD` is **113 files,
 | `tests/proposition4_regression.py` | 10,258 | `d152049ab51d81884b215a68807bf1a609292c07f379926cd591053e4a7f6948` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
 | `tests/test_semantic_compression_comparator.py` | 1,800 | `506a4379f9bca7690a4502d6b1bb3f6b35a21a18431b3cdfd8a91b6f9d95b9f1` |
-| **Total** | **3,874,000** | |
+| **Total** | **3,911,872** | |
 
 Reproduce the count and the total:
 
@@ -364,7 +365,7 @@ its own `DEPOSIT.md` records; those bytes belong to the frozen record, not to th
 
 ## Residual verification limits
 
-The mutation harness now completes with 0 misses and 0 skips. A clean checkout catches all 45 seeded faults it exercises; where the external item-set pack is present, the item-set manifest digest fault is added and the total is 46 caught. The two earlier misses (`P1 loses its contrast` and `closed form conditions`) and the two earlier skipped 7.1 wording-anchor faults were repaired. The P1 checker now guards the `two named answers` phrase, the closed-form fixture reaches `_leaders_hold`, and the two 7.1 mutations target current guarded text. No mutation waiver is needed.
+The mutation harness now completes with 0 misses and 0 skips. A clean checkout catches all 45 seeded faults it exercises; where the external item-set pack is present, the item-set manifest digest fault is added and the total is 46 caught. The two earlier misses (`P1 loses its contrast` and `closed form conditions`) and the two earlier skipped 7.1 wording-anchor faults were repaired. The P1 checker now guards the `two named answers` phrase, the closed-form fixture reaches `_leaders_hold`, and the two 7.1 mutations target current guarded text. No mutation waiver is needed. Zero seeded mutation misses does not demonstrate exhaustive detection of all possible semantic or scientific errors; passing the harness does not establish independent execution or the correctness of Proposition 4.
 
 The independent mathematical review of Proposition 4 and the full source-by-source reference audit remain **open**. Internal proof checks, computational tests, and the scoped literature comparison do not substitute for either. C13 (theoretical differentiation) remains not established.
 
