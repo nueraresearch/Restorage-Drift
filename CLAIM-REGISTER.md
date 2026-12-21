@@ -2,6 +2,8 @@
 
 **Audit baseline:** repository default-branch working tree inspected 19 December 2026; manuscript identifies itself as v1.4.1. This register is an audit artifact, not a statement that v1.4.1's tag or Zenodo archive has been independently verified.
 
+**Authority.** This register is the controlling record for claim status. `README.md` and the lab page summarize it, and other documents defer to it for status. Evidence links are in `EVIDENCE-MAP.md`; artifact and release status are in `DEPOSIT.md`.
+
 ## Status vocabulary
 
 - **Derived:** follows from the stated mathematical assumptions, subject to independent proof review.

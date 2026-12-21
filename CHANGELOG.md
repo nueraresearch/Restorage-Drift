@@ -1242,3 +1242,13 @@ The paper is 9,945 words / 22 pp; S1 is 11,251 words / 17 pp.
 - Records the earlier mutation run (41 caught, 2 skipped, 2 missed): the misses were the P1 wording guard (`P1 loses its contrast`) and the closed-form conditions fixture (`closed form conditions`), and the skips were two stale 7.1 wording anchors. Those four guards are now repaired and rerun. A clean checkout catches all 45 seeded faults it exercises with 0 misses and 0 skips; a working checkout with the external item-set pack catches 46. The earlier release-risk decision required repair and rerun before release; that condition is now met without a waiver.
 - Reaffirms that independent mathematical review of Proposition 4 and the full source-by-source reference audit remain open. C13 remains Not established and C14 remains a motivating hypothesis.
 - Aligns `check_thresholds.py` and `release.py` with the candidate inventory heading so `--inventory HEAD` and the inventory-emission mutation guard work again. Restores the build-label sentence pattern so `release.py check` recognizes the candidate artifacts, and states that the comparator's analytic helper is fixture-specific.
+
+## Reviewer response and comparison table — 21 December 2026
+
+- Applies the repo-side reviewer responses M02, M06, M09 and M11 to the paper, S1, the comparison record and the governance documents. External gates M03 (mathematical review), M04 (literature review) and M05 (construct validity) remain open and unresolved.
+- M02: `Restorage Drift.md` §1 states the four-level classification (conceptual framework, mathematical instantiation, derived propositions, empirical operationalization); §2 marks the cycle equation as level 1; §4, §5 and §7 carry the levels through; S1 §1 identifies itself as level 4 testing the level-2 instantiation.
+- M06: `Restorage Drift.md` §2 and §5.7 separate resource constraints as motivation, experimental manipulation, and an unestablished formal causal mechanism; S1 §5 states that `W` is an experimental variable, not a derived mapping. C14 remains Not established.
+- M09: `FORMAL-BASELINE-COMPARISON.md` §10 adds the cross-framework comparison table across state, compression, evidence, support, reconstruction, iteration, terminal behavior and empirical status, with acknowledged overlaps; the paper's §4 points to it and states that it establishes neither equivalence nor priority.
+- M11: `README.md` adds the seven-level document authority hierarchy; `CLAIM-REGISTER.md` states that it controls claim status and that README and the lab page summarize it.
+- Adds an author-response table to `ACADEMIC-PEER-REVIEW-2DD66F4.md` while preserving the original reviewer wording above it.
+- The paper is 9,999 words / 22 pp; S1 is 14,423 words / 23 pp.

@@ -12,7 +12,7 @@ Restorage Drift makes claims that are specific enough to fail. This document spe
 
 Each of the theory's four state variables has an operational counterpart here. $K_n$ is manipulated directly, by what the stored text does and does not contain. $E_n$ is scored from that text by blinded coders. $A_n$ is estimated by recovery under a fixed probe procedure. $S_n$ is estimated by the distribution of probe responses. The first two are what the earlier draft of this protocol omitted, and without them the design tests reweighting while assuming the two mechanisms the theory was revised to separate.
 
-The protocol is a companion, not an appendix. It is written to be pre-registered and run as an independent study, and it tests one instantiation of the framework rather than the framework as a whole. The phenomenon under test is restorage drift, in the theory's sense: drift that compounds because reconstructed output is written back as the state the next cycle operates on, instead of the record being preserved alongside it. Where the theory asserts that *some* $C$ and *some* $R$ operate under a resource constraint, this protocol fixes both and asks whether the resulting trajectory behaves as Section 5 predicts.
+The protocol is a companion, not an appendix. It is the level-4 empirical operationalization, written to be pre-registered and run as an independent study; it tests the level-2 instantiation of Section 5 rather than the level-1 framework as a whole. The phenomenon under test is restorage drift, in the theory's sense: drift that compounds because reconstructed output is written back as the state the next cycle operates on, instead of the record being preserved alongside it. Where the theory asserts that *some* $C$ and *some* $R$ operate under a resource constraint, this protocol fixes both and asks whether the resulting trajectory behaves as Section 5 predicts.
 
 **Relation to completed empirical work.** This protocol is the proposed direct validation of the multi-cycle mechanism. Related empirical studies have been completed and archived separately: a screening phase (record 25101790), an initial paired screen (record 25252400), its erratum (record 25254730), a frozen corrected follow-up and its completed report (records 25257889 and 25349321), and a small qwen replication in `registration-pack/pairs-v3-replication/`. Those studies test a one-step kept-versus-cut recovery contrast. They do not run the repeated self-summarization loop specified here, and they do not validate the theory. See `RESEARCH-HISTORY.md`.
 
@@ -89,6 +89,8 @@ Arm D is the sharpest test of the attractor claim in Section 5.5, provided the c
 - **Compression mode**, crossed with arms where possible: paraphrase, orthographic perturbation, and qualifier deletion, corresponding to the three modes of Section 3 of the theory.
 - **Target position** (Arm B2 only): whether $x^{*}$ falls inside or outside the retained window.
 - **Sampling temperature** fixed and reported; model snapshot pinned by version string for the whole run.
+
+Resource constraints motivate the framework, and the budget $W$ is manipulated here as an experimental variable. No formal causal relationship from $W$ to model parameters is established, and lower $W$ is not assumed to increase prior influence (theory §2, §5.7; C14).
 
 ## **6\. Measures**
 

@@ -33,6 +33,22 @@ Version 1.4.1 — 19 December 2026. Preprint; not peer reviewed.
 
 ---
 
+## 📚 Document authority
+
+Each layer has one controlling record. Other documents summarize these records and do not redefine scientific or release status.
+
+| Order | Document | Authority |
+| :--- | :--- | :--- |
+| 1 | `Restorage Drift.md` | Authoritative statement of the theory and its conditional results |
+| 2 | `CLAIM-REGISTER.md` | Authoritative status of each scientific claim; controls README and public summaries |
+| 3 | `EVIDENCE-MAP.md` | Authoritative connection between claims and supporting evidence |
+| 4 | `PROPOSITION-4-MATHEMATICAL-AUDIT.md`, `THEORETICAL-DIFFERENTIATION-AUDIT.md` | Verification records and limitations for the mathematical and differentiation audits |
+| 5 | `Iterative-Summarization Protocol.md`, `PREDICTION-AUDIT.md` | Proposed empirical tests and prediction audit |
+| 6 | `RESEARCH-HISTORY.md` | Provenance, corrections and empirical limits |
+| 7 | `DEPOSIT.md` | Artifact inventory and release state |
+
+---
+
 ## 📊 Empirical research status
 
 - Related paired-recovery experiments have been conducted. They test a one-step kept-versus-cut recovery contrast on short text passages, not the multi-cycle recursion of the framework.

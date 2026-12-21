@@ -69,37 +69,37 @@ deposit. `check_thresholds.py --build` skips the inventory, tag and artifact-dig
 a plain run on this branch checks the candidate tree at `HEAD`, not a tag.
 
 The audit-branch candidate tree at `HEAD` is **114 files,
-3,911,872 bytes**:
+3,929,933 bytes**:
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
 | `.gitattributes` | 114 | `95c07fd72d298e7f3cc311f360dda0095f4ebda1832749c2db46fe7cd53b84a6` |
 | `.gitignore` | 474 | `9d11f25fe027ba4e443c67e01b2262a25fd09767a2afbfff73622521b84e0c83` |
 | `.zenodo.json` | 4,470 | `8ee49706bcd1d94470b5c1e78d0e692d2d254aa77d03657353708b8b08ede01a` |
-| `ACADEMIC-PEER-REVIEW-2DD66F4.md` | 37,541 | `7e0ebf653f34e5268fc8b4ed7a7b95ef8fade1a9137333d105a08b30bdfd4590` |
+| `ACADEMIC-PEER-REVIEW-2DD66F4.md` | 46,002 | `52fd2cf62c70dd19b757db6a05fc3416fd3c8e8a45f70ae79cfcf572d7e68ca2` |
 | `BASELINE-ABLATION-RESULTS.md` | 19,196 | `4b1b040c87faf71f2f87a14215e8590b66d00f85308298e120ffdccdc7f2a5ed` |
 | `BUILDING.md` | 3,583 | `dce3a0b1adadeb3f630cb2cac12f3fa87cc43beacda9c9fcc16bed225b742e5b` |
-| `CHANGELOG.md` | 85,354 | `3ebddd2316fe9bb3d9d04ddad2b0b59df8d4d6a647ef91850c19d8a7dd5e3ea8` |
-| `CLAIM-REGISTER.md` | 15,585 | `ee835ce432bc8fffd6c7941654716597c0267c9f4e36b06185bdf390311d7b37` |
+| `CHANGELOG.md` | 86,954 | `cab836839e2aad4247f0c6b2fc6f90a4b7843d3bcdab8c2a35fe02550a26a469` |
+| `CLAIM-REGISTER.md` | 15,836 | `e8de98aa75ed3bee2c4e496a9e9e92d7658b3fd8611ce045da3f4f7fa5aa63b1` |
 | `DECISIONS.md` | 9,313 | `afcc7dc6547565813a2c6c95d1011415973ce77d49f0dffa9e35e44ca56c26c6` |
 | `DEPOSIT.md` | 33,874 | — |
 | `EVIDENCE-MAP.md` | 17,217 | `973bf3d297063fab6a810403e6443cc4b9e44c8213913dd43037aac37376d984` |
-| `FORMAL-BASELINE-COMPARISON.md` | 18,167 | `4c7da1e48884fbd98678fdedacc1e535f8ddb846047bce35d1d5e351feb92669` |
+| `FORMAL-BASELINE-COMPARISON.md` | 22,417 | `fa56ed014afaa649f7c993e7812b4558211c840d788dcf6e16aaad70e01b7907` |
 | `Item-Construction Standard.md` | 12,607 | `e9cef2c776cd5fccac1ef165fcaca0f9601d87d837837171e85383b4660a4288` |
-| `Iterative-Summarization Protocol.docx` | 50,149 | `45bdee410246751d4043f971599b7479fbcccec621d1f8f63e3c6fcfba54ecb5` |
-| `Iterative-Summarization Protocol.md` | 85,717 | `61f81236e041397575dc5cc7febf4e39685f19916273afd5eb0681f9010d0299` |
-| `Iterative-Summarization Protocol.pdf` | 302,433 | `644271371ec12e3f8d72fc5190fa43ab87f12aedf368b927d44d2dcb9d1654fc` |
+| `Iterative-Summarization Protocol.docx` | 50,306 | `c929a12909eeda9932bf59237b5b53fc2bb1ec75f5fb392d3f8e385105e453de` |
+| `Iterative-Summarization Protocol.md` | 86,039 | `bc16548797d8c327f492d9a5813b45457d44dc9ab41f6ebf950b2696335a315b` |
+| `Iterative-Summarization Protocol.pdf` | 303,154 | `82891cc621cf48628826aff8c9094396e846e753dd2ee2c558983d1f0ac5d7ca` |
 | `LICENSE` | 3,009 | `055acf7e446bf36a3aa4d001cccdb350cb03dec1879de39686faaeed5161bed2` |
 | `PREDICTION-AUDIT.md` | 36,748 | `8fb0bb00e9d7e472e0c99daa347f1561ac0bc706a1b2ddeb9f669d75bbc441db` |
 | `PROPOSITION-4-MATHEMATICAL-AUDIT.md` | 10,727 | `4c1d677611ced4abdd71778dfacea93fa41cc22a6524f4e22c0aa547f2265679` |
-| `README.md` | 24,425 | `b66d2e492581eda66090649a9a8d5325629bd0d2e0672a5fa0be5c6976159a95` |
-| `RELEASE_NOTES.md` | 24,725 | `6229326a68471cc610aa4024ebf1fc31504179eed851b1558238190d0850042a` |
+| `README.md` | 25,375 | `a89a52ea817a712a615e098c43a544bb1fd1c7ba9138240ed0e6f46edb05fd3f` |
+| `RELEASE_NOTES.md` | 24,725 | `5c0caf5a9a974692c0b6e3effa50d491cf2a938e06515926b5ea8aa21ede791b` |
 | `RELEASING.md` | 6,953 | `13f9e1df4e12c16fbca5cab1ccc2b951d89935ec4c804eb224646c8b93ef3010` |
 | `REPRODUCING.md` | 15,360 | `2add87888f59f4e992cbd473d4700026f6d3df5909cfd9711b541e604a6035ac` |
 | `RESEARCH-HISTORY.md` | 43,849 | `f2a1a6b094dac94ad6eb5f44b44c96a6264f7b4d05fd326d84afd48ba2b08781` |
-| `Restorage Drift.docx` | 331,518 | `ca7d47c7116c591cb24ba9dc31ff11abd4b0f48f6552d36a7a235c9e3939cb1a` |
-| `Restorage Drift.md` | 71,449 | `73202e92caaf93c48f74e70a6b69643cd137582e24ca872d73f018d5c480ecc5` |
-| `Restorage Drift.pdf` | 663,233 | `776400110cb600f3418e7030361abf814e7bb3fbcdedf1a20f053964279be387` |
+| `Restorage Drift.docx` | 331,719 | `fc0d820c64deaf49996fc4ec26a0c8b07804c8a8fa5503cfa2ec9c82d1681cca` |
+| `Restorage Drift.md` | 71,491 | `975330a273ea07b8e526583cd0c029c2f9ffcd9163e93840f23cf6c6f1aef3d2` |
+| `Restorage Drift.pdf` | 664,339 | `19ae18bad55a7a8f373dbe27de6a481e29a31422fda797d48a204b9f78c40e1c` |
 | `SEMANTIC-COMPRESSION-COMPARATOR.md` | 15,397 | `f82794e8c72e7ef609667b20ec3aa46eacc2d634920c5a3050745793cbca9f12` |
 | `THEORETICAL-DIFFERENTIATION-AUDIT.md` | 41,139 | `b6da2bceeb2963e4d3d00247ddf66a5996dbdfe1b9845de8e62fea4d9169697d` |
 | `V1.4.1-ADVERSARIAL-AUDIT.md` | 25,932 | `f5543e24c6ed0a026c122dab6b7b1a9b2b2fc282072b76e0bedf5e24c93e1ba2` |
@@ -179,15 +179,15 @@ The audit-branch candidate tree at `HEAD` is **114 files,
 | `scripts/prediction_audit.py` | 5,869 | `d8b5f3ebfd75dd165352d8a7f783879bbf6233db9eaf29c0c676b4290e51bdd6` |
 | `semantic_compression_comparator.py` | 5,588 | `8ffdbcb14786d24bcffe2cd1a429a9e39b51a7b829ddc2ec8e7bff79d5778d11` |
 | `simulation.py` | 14,210 | `1c9873ec19192c0af2c4257ce85e7b95e3f71e40e435fa806a7d9054b1944d73` |
-| `submission/ABSTRACT-KEYWORDS-DECLARATIONS.md` | 9,174 | `f769916051735d4482978634c2edf68d0b304fa990781a29b4232abc883d41c6` |
+| `submission/ABSTRACT-KEYWORDS-DECLARATIONS.md` | 9,174 | `72a38984ffaf50c39c23d671871183451808037d3704d81e69777e3cce965f4e` |
 | `submission/COVER-LETTER.md` | 3,197 | `739baaa7e32c9744b880e570a60642ccdb8e80fbbe18ed52ea74a9482bd2b1a8` |
-| `submission/README.md` | 3,288 | `dc68c2311fd8b85b9b8a8dbf8464d0db1cd24eb957342a440137be4f8c38322a` |
+| `submission/README.md` | 3,288 | `603557de41e260f753373b4486f4f2b19bdb5cee7a27bbcec8a39f2ddc86fc11` |
 | `submission/SUBMISSION-CHECKLIST.md` | 5,967 | `6a452285ac7f9152243bc6f05800f426ddf54674198d3c76f5f1b188874ac917` |
 | `tests/mutation_check.py` | 28,749 | `39feb8b07c82b093b874c7dbad5d03d15eb73255cbb7ba2235dc67bead694772` |
 | `tests/proposition4_regression.py` | 10,258 | `d152049ab51d81884b215a68807bf1a609292c07f379926cd591053e4a7f6948` |
 | `tests/rehearsal_guard.py` | 1,910 | `28d5361671f79e1a37f35df65873778d83ef15ef483cc72900b13be83eb230d1` |
 | `tests/test_semantic_compression_comparator.py` | 1,800 | `506a4379f9bca7690a4502d6b1bb3f6b35a21a18431b3cdfd8a91b6f9d95b9f1` |
-| **Total** | **3,911,872** | |
+| **Total** | **3,929,933** | |
 
 Reproduce the count and the total:
 
@@ -320,7 +320,7 @@ this section are re-checked on every build rather than resting on a transcript.
 
 ## The deposit
 
-This tree is `v1.4.1` in its version labels, but it is an unreleased audit-branch candidate; no `v1.4.1` tag or deposit exists; the deposit it comes from is `v1.4.0`, record 25395765, whose members are byte-identical to the files at the `v1.4.0` tag. The `v1.3.1` tag aligned the paper with preprint record 25386527 but has no GitHub release and no Zenodo repository archive. The `v1.4.1` audit revision includes `Item-Construction Standard.md`, changes Prediction 5c to a dependence-free `1/4` pair-level bound, adds provisional paired-design null calibrations for Predictions 1, 5a, 5b, 7 and 9 in S1 Section 7.2 and `scripts/null_calibration.py` (none frozen or established), corrects the crossed 5a/5b labels and planning rates, and states that the 40-item confirmatory set does not exist; its rebuilt paper is 9,999 words / 22 pp and S1 is 14,377 words / 23 pp. Earlier deposits, including `v1.4.0`, `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
+This tree is `v1.4.1` in its version labels, but it is an unreleased audit-branch candidate; no `v1.4.1` tag or deposit exists; the deposit it comes from is `v1.4.0`, record 25395765, whose members are byte-identical to the files at the `v1.4.0` tag. The `v1.3.1` tag aligned the paper with preprint record 25386527 but has no GitHub release and no Zenodo repository archive. The `v1.4.1` audit revision includes `Item-Construction Standard.md`, changes Prediction 5c to a dependence-free `1/4` pair-level bound, adds provisional paired-design null calibrations for Predictions 1, 5a, 5b, 7 and 9 in S1 Section 7.2 and `scripts/null_calibration.py` (none frozen or established), corrects the crossed 5a/5b labels and planning rates, and states that the 40-item confirmatory set does not exist; its rebuilt paper is 9,999 words / 22 pp and S1 is 14,423 words / 23 pp. Earlier deposits, including `v1.4.0`, `v1.3.0`, `v1.2.12`, `v1.2.11`, and the first deposit `v1.0.0`, are frozen at their own DOIs.
 
 | | |
 | :---- | :---- |
@@ -351,10 +351,10 @@ The four binaries below are the `v1.4.1` builds. They are candidate build artifa
 
 | File | Bytes | SHA-256 |
 | :---- | ----: | :---- |
-| `Restorage Drift.pdf` | 663,233 | `776400110cb600f3418e7030361abf814e7bb3fbcdedf1a20f053964279be387` |
-| `Restorage Drift.docx` | 331,518 | `ca7d47c7116c591cb24ba9dc31ff11abd4b0f48f6552d36a7a235c9e3939cb1a` |
-| `Iterative-Summarization Protocol.pdf` | 302,433 | `644271371ec12e3f8d72fc5190fa43ab87f12aedf368b927d44d2dcb9d1654fc` |
-| `Iterative-Summarization Protocol.docx` | 50,149 | `45bdee410246751d4043f971599b7479fbcccec621d1f8f63e3c6fcfba54ecb5` |
+| `Restorage Drift.pdf` | 664,339 | `19ae18bad55a7a8f373dbe27de6a481e29a31422fda797d48a204b9f78c40e1c` |
+| `Restorage Drift.docx` | 331,719 | `fc0d820c64deaf49996fc4ec26a0c8b07804c8a8fa5503cfa2ec9c82d1681cca` |
+| `Iterative-Summarization Protocol.pdf` | 303,154 | `82891cc621cf48628826aff8c9094396e846e753dd2ee2c558983d1f0ac5d7ca` |
+| `Iterative-Summarization Protocol.docx` | 50,306 | `c929a12909eeda9932bf59237b5b53fc2bb1ec75f5fb392d3f8e385105e453de` |
 
 `check_thresholds.py` holds each of the four files to its size and digest on every plain run,
 which is the check to make at the tag. A build's own passes use `--build` and skip that
